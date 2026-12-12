@@ -1,0 +1,29 @@
+# TASKS — SPEC-01 (Swarm Core + Shop Desk + Swarm Console)
+
+**STATUS: `READY`** · Split 2026-12-13 by Originex · One task = one branch = one pull request ([AGENTS.md](../AGENTS.md))
+
+Lanes: **A** = Aurelian (Codex) · **G** = Gemini lane (Antigravity, Account 1) · **O** = Originex (Claude)
+Review: A↔G cross-review · **O reviews every task marked 🔒**
+**Dispatch:** each task is a GitHub issue. Originex's scheduled run posts `@codex <task>` on the issue, which starts a Codex cloud task (same as the Legends repos, [archon WORKFLOW](https://github.com/Javacom710/archon/blob/main/docs/WORKFLOW.md) §2). Fallback when the GitHub integration fails: Codex CLI on Himmy's PC. Himmy does not relay prompts. · Founder approves only the release package (T16).
+
+| # | Lane | Task | Depends on | Covers tests | 🔒 |
+|---|---|---|---|---|---|
+| T01 | A | Repo setup: confirm `Javacom710/Lookasquare-Agentic-Development` (report anything already in it first), clone outside OneDrive, add `AGENTS.md`, `CLAUDE.md` (`@AGENTS.md`), `docs/specs/SPEC-01.md`, `docs/LOOP-TEMPLATE.md`, `docs/TASKS.md`, `PROJECT-STATE.md`; lint + test runner in CI; Supabase project linked (Mumbai region); nightly database dump to private storage; Cloudflare Pages connected to the repo; step list for Founder's Supabase/Cloudflare setup | Founder creates Supabase + Cloudflare accounts | — | |
+| T02 | A | Business schema: `orgs, operators, contacts, opportunities`, per-org pick-lists with LookaSquare defaults (SPEC-01 §3); RLS on every table; RLS tests | T01 | T2, T12 | 🔒 |
+| T03 | A | Core schema: `agents, agent_versions, tools, approvals, events` (append-only by DB permission), `usage, caps, loop_runs, feedback, outcomes` | T02 | T14 | 🔒 |
+| T04 | A | Tool layer: registry, permission check in code before every call, idempotency keys, caps (tokens, calls, retries, ₹ per day/month) with manual-mode fallback | T03 | T6, T9, T13 | 🔒 |
+| T05 | A | Model adapter: Gemini API (Account 1 credit) primary, OpenRouter backup; JSON-schema validation of every output; cost + latency logged to `usage` | T03 | T8 | 🔒 |
+| T06 | G | Fictional data: demo org 0 seed + **20 FICTIONAL test enquiries** (English, Banglish, Hinglish, edge cases) with expected fields; accuracy harness that scores field-level accuracy | T02 | accuracy gate | |
+| T07 | A | Model pick: run the 20 cases on 2–3 models through T05; report accuracy and ₹ per call; **Founder approves the model** | T05, T06 | ≥ 90% gate | |
+| T08 | A | Loop runner (LOOP-TEMPLATE stages, per-agent config, revision cap 3, gates by risk) + Shop Desk v0 config and versioned prompts: capture, update, follow-up rule, look-ups | T04, T05 | T1, T3, T4, T5, T13, T20 | 🔒 |
+| T09 | A | Approval queue + agent version flow: draft → approved → active → paused; Founder-only approval; 24 h expiry | T04 | T10 | 🔒 |
+| T10 | A | Digests and numbers: 09:00 IST morning digest, Monday 09:00 numbers (pg_cron), fixed query tools, CSV export (daily + on demand) | T08 | T11, T15 | |
+| T11 | G | Console shell: installable web app (React + Vite + TS), Google sign-in via Supabase Auth, blocked-account screen, 4-tab navigation, 360 px phone-first layout; works against mocked API until T08 lands | T01 | T7, T17 | |
+| T12 | G | Desk screen: chat to Shop Desk, record cards ✅ / ✏️ / ❌, edits send before/after + comment to `feedback`, offline "not saved — retry" | T08, T11 | T18, T19 | |
+| T13 | G | Records, Approvals and Today screens (search/edit through the same checks; approve/reject; digest, numbers card, spend vs cap) | T09, T10, T11 | — | |
+| T14 | G | Web Push for digest and approvals; Android first, iPhone after home-screen install | T10, T11 | T16 | |
+| T15 | G | README: architecture diagram, loop template, approval gate, test results (demo data only) | T13 | — | |
+| T16 | O | Security review of 🔒 tasks, full acceptance run T1–T20 on org 0, release package for Founder approval | all | all | |
+
+**Start now (no blockers):** T01 (A). T11 can start in parallel once T01 exists (G).
+**Founder actions before T01/T05:** create Supabase + Cloudflare accounts (T01 step list) · Account 1 AI Studio credit + API key ([BUILD-CAPACITY-PLAN](BUILD-CAPACITY-PLAN.md) §8) · tell Originex which Gmail is Account 1–4 · Android or iPhone.
