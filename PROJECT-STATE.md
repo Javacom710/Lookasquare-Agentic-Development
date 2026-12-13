@@ -2,6 +2,14 @@
 
 Durable status record. Conversation history is temporary; this file is not. Newest entry on top.
 
+## 2026-12-13 (19:15 IST, scheduled) · Originex · Judge run on `claude/originex-2026-12-13-judge`
+
+- **Checked:** main at `5aa643d`; no PRs; issues #1–#17 open. The T01 `@codex` dispatch on #1 (12 Dec, 19:09 UTC) got one reply from the Codex connector: "create an environment for this repo". So the GitHub integration works; the Codex cloud environment is missing.
+- **Changed (docs only):** `docs/DECISIONS.md` OD-03 narrowed to the one remaining step (create the Codex environment); `docs/ROADMAP.md` W1 marked at risk with reason, date unchanged.
+- **Not done, by rule:** no new dispatch (Codex limit until ~16 Dec, archon OD-13, and no environment). Gemini-lane T11/T06 wait on T01/T02, so nothing to hand to Codex either. No feature code.
+- **Verification:** docs diff read back; no CI exists yet (T01 adds `scripts/ci-local.sh`).
+- **Next:** Himmy creates the Codex environment (OD-03) and the Supabase/Cloudflare accounts (OD-01). Next Judge run: if the environment exists, re-post the T01 `@codex` comment on #1; otherwise keep W1 at risk and move its date on 16 Dec if T01 still hasn't started.
+
 ## 2026-12-13 (00:45 IST, live with Himmy) · Claude (Originex) · initial scaffold on `main`
 
 - **Repo checked:** it held only the initial README commit; nothing was overwritten.
