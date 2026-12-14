@@ -2,6 +2,13 @@
 
 Durable status record. Conversation history is temporary; this file is not. Newest entry on top.
 
+## 2026-12-14 (19:14 IST, scheduled) · Originex · Judge run on `claude/originex-2026-12-13-judge`
+
+- **Checked:** main still `5aa643d`; only PR is this one (#18, head `5a9a752`, no reviews); issues #1–#17 unchanged. #1 has no new Codex activity since its 12 Dec "create an environment" reply, so OD-03 is still open.
+- **Not done, by rule:** no merge (no CI exists until T01, no second reviewer); no dispatch or re-ping of T01 (Codex limit until ~16 Dec, archon OD-13, and no environment). No feature code.
+- **Milestones:** W1 stays **at risk**, date unchanged; W2, W3 on track.
+- **Next:** 16 Dec run: if Himmy has created the Codex environment, re-post the T01 `@codex` comment on #1; if T01 still can't start that day, move W1's date with the reason.
+
 ## 2026-12-13 (19:15 IST, scheduled) · Originex · Judge run on `claude/originex-2026-12-13-judge`
 
 - **Checked:** main at `5aa643d`; no PRs; issues #1–#17 open. The T01 `@codex` dispatch on #1 (12 Dec, 19:09 UTC) got one reply from the Codex connector: "create an environment for this repo". So the GitHub integration works; the Codex cloud environment is missing.
