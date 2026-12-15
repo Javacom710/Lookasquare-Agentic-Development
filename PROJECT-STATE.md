@@ -2,6 +2,14 @@
 
 Durable status record. Conversation history is temporary; this file is not. Newest entry on top.
 
+## 2026-12-15 (23:10 IST, live with Himmy) · Claude (Originex) · `claude/records-2026-12-15-od01-od02`
+
+- **OD-01 done:** Himmy created the Supabase and Cloudflare accounts.
+- **OD-02 done (key):** Himmy created the Account 1 Gemini API key. It stays with him until T05, then he enters it as a Supabase secret. Credit claim / billing link still to confirm.
+- **New OD-07:** builder access to Supabase at T02 (revocable token as a Codex environment secret, entered by Himmy).
+- **T01:** still no Codex response on #1 (re-posted 12:20 IST); Codex limit expected back ~16 Dec. 19:13 Judge run made no change.
+- **Next:** 16 Dec Judge run merges this records PR, re-posts T01 once if still silent after the reset.
+
 ## 2026-12-15 (16:20 IST, live with Himmy) · Claude (Originex) · `claude/originex-2026-12-13-judge`
 
 - **OD-03 done:** Codex cloud environment created and published (Himmy's permission, 15 Dec). T01 re-posted to `@codex` on #1 at 12:20 IST; no reaction by 16:20 — most likely Codex's limit until ~16 Dec.
