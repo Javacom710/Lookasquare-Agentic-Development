@@ -14,6 +14,12 @@ Everything is wired in code. Himmy only types secret values into the pages below
 | 6 | `GEMINI_API_KEY` | Supabase → your project → Edge Functions → Secrets (Manage secrets) |
 | 7 | `DEEPINFRA_API_KEY` | Supabase → your project → Edge Functions → Secrets. Needed only before real shop data (W2) |
 
+## Status (16 Dec 2026, 00:20 IST)
+
+- **Supabase is live** (project `kvloupbqlngzjaebnxnu`, region **Tokyo** — see OD-09). Originex applied both migrations and deployed `system-check` through the Supabase connector, so the Supabase side does not wait for GitHub Actions.
+- **#6 `GEMINI_API_KEY` is in.** `system-check` sees it, and one fictional ping returned `OK` from `gemini-3.5-flash-lite` (HTTP 200).
+- Still to enter: #1–#5 (only needed for the automatic deploy once Actions is back) and #7 (before W2).
+
 ## What happens after
 
 - **Every merge to `main`** runs `.github/workflows/deploy.yml`: database migrations and Edge Functions go to Supabase, then the Swarm Console builds and deploys to Cloudflare Pages (project `swarm-console`, address `swarm-console.pages.dev` unless the name is taken).

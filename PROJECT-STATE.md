@@ -2,6 +2,15 @@
 
 Durable status record. Conversation history is temporary; this file is not. Newest entry on top.
 
+## 2026-12-16 (00:20 IST, live with Himmy) · Claude (Originex) · `claude/supabase-wired-2026-12-16`
+
+- **Supabase connected** (Himmy linked the Supabase connector). Project `kvloupbqlngzjaebnxnu` "Lookasquare Agentic Swarm", Postgres 17, status healthy.
+- **Applied:** migration `20261215000000_init` (`swarm_meta`, RLS on) and new `20261216000000_lock_rls_auto_enable` (revokes client access to Supabase's auto-RLS helper; clears security lints 0028/0029). Migration history versions repaired to match the repo filenames, so a later `supabase db push` sees both as applied.
+- **Deployed:** Edge Function `system-check` v1 (`verify_jwt` on). GET → 200, `GEMINI_API_KEY` present. POST fictional ping → `OK` from `gemini-3.5-flash-lite`, 6.1 s (cold start + Tokyo).
+- **Advisors:** only the expected info lint (RLS on `swarm_meta` with no policies — intentional).
+- **Found:** the project is in **Tokyo**, not Mumbai as SPEC-01 says → OD-09. Recreating it in Mumbai was blocked by auto mode; waiting on Himmy.
+- **Next:** OD-09 answer. Cloudflare Pages deploy of the Console still waits on Actions (1 Jan) or a local deploy from Himmy's PC.
+
 ## 2026-12-15 (23:55 IST, live with Himmy) · Claude (Originex) · `claude/T01-setup-and-wiring`
 
 - **T01 done by Originex** (Himmy: "do all the setup, config and code; I only type the secrets"). Codex is told on #1 not to start T01.
