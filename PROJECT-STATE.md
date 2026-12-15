@@ -2,6 +2,13 @@
 
 Durable status record. Conversation history is temporary; this file is not. Newest entry on top.
 
+## 2026-12-16 (01:30 IST, live) · Claude (Originex) · `claude/project-thread-bfr939`
+
+- **Owner decision (Himmy, 16 Dec 01:12 IST call):** CMO (content, marketing, ads) moves from ~April to January, built in parallel with SPEC-01; build order otherwise kept (OD-10). Spend rule: Originex proposes every budget, each spend waits for Himmy's yes/no (OD-11). New OD-09: Meta ad account + first ads budget.
+- **Changed (docs only):** docs/ROADMAP.md CMO track C0–C3 (20 Dec spec + hand-post calendar, 9 Jan CMO on phone, 12 Jan first ads after his yes) with the Codex risk; SPEC-01 §0 parallel exception; DECISIONS OD-09–OD-11. Plain-language roadmap doc updated to match.
+- **Verification:** `bash scripts/ci-local.sh` (see PR).
+- **Next:** Judge loop writes SPEC-03 CMO v0 + content brief + first 2-week calendar by 20 Dec for Himmy's yes; dispatches CMO tasks to Codex after the shared core tasks from 19 Dec.
+
 ## 2026-12-15 (23:55 IST, live with Himmy) · Claude (Originex) · `claude/T01-setup-and-wiring`
 
 - **T01 done by Originex** (Himmy: "do all the setup, config and code; I only type the secrets"). Codex is told on #1 not to start T01.

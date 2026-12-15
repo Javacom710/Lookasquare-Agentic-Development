@@ -9,7 +9,22 @@
 | W3 | SPEC-01 exit test passed — 14 days of real use, numbers ready for the case study | ~~24 Jan~~ **11 Feb** | W2 | moved 15 Dec: Himmy is in Delhi 14–28 Jan (university immersion), so the 14-day real-use window runs 29 Jan–11 Feb |
 | W4 | SPEC-02 RAIIA starts | after W3 | W3 | — |
 
+### CMO track — in parallel with SPEC-01 (owner, 16 Dec 2026)
+
+Himmy, 16 Dec 01:12 IST: April is too late for content and ads; he needs marketing in January for cash flow. The build order stays; SPEC-03 (CMO: content, marketing, ads) is now built **alongside** SPEC-01 instead of after RAIIA. Estimates, set 16 Dec.
+
+| # | What you get | Target | Depends on | Status |
+|---|---|---|---|---|
+| C0 | SPEC-03 CMO v0 written for your yes, with the shop's content brief and a first 2-week post calendar you can post by hand straight away | 20 Dec | Originex only (docs, no Codex) | on track |
+| C1 | CMO on your phone: it drafts the shop's posts from the calendar, you approve each one and post it yourself | 9 Jan | C0 approved; core T03–T05, T08, T09 (schema, tools, model adapter, loop runner, approval queue); Codex | **at risk** (16 Dec): Codex is the only builder until ~1 Jan and now carries both tracks — see "Codex risk" below |
+| C2 | First paid ads: the CMO drafts the ad, audience and a budget; nothing is spent until you say yes, then you launch it | 12 Jan (before Delhi, 14 Jan) | C1; OD-09 (Meta ad account + budget yes/no) | at risk (follows C1) |
+| C3 | CMO keeps drafting through the Delhi trip; you approve from the phone | 14–31 Jan | C1 | — |
+
+**Codex risk (16 Dec):** Codex is back on Sat 19 Dec and is the only builder until the Gemini lane joins (~1 Jan). SPEC-01 needs ~9 Codex tasks (T02–T10) and the CMO adds ~4, so at about one merged task a day both tracks land around 1–6 Jan with almost no slack before 9 Jan. Codex's weekly limit is shared with Archon, Munshi, Kosh and Planwright and ran out last week; one more run-out costs about a week, which pushes C1/C2 and W1/W2 past the 14 Jan Delhi departure. Order inside Codex's queue: shared core first (the CMO needs it), then the CMO tasks, then the Console polish screens. Fallback: if C1 can't land by 9 Jan, Originex keeps writing the post calendar by hand (C0 format) so marketing never waits on code.
+
+**Spend rule (owner, 16 Dec):** Originex proposes every budget (ads included) with the numbers behind it; each spend waits for Himmy's yes or no. Agents never spend or buy credit themselves.
+
 If a target slips, change it only with the reason written next to it.
 
 ## Build order (Business KB D1-049)
-01 Core + Shop Desk + Console → 02 RAIIA → 03 CMO (draft-only) → 04 CEO → 05 Company Secretary → 06 CSIO. One spec in build at a time.
+01 Core + Shop Desk + Console → 02 RAIIA → 03 CMO (draft-only) → 04 CEO → 05 Company Secretary → 06 CSIO. One spec in build at a time, **except SPEC-03 CMO, which is built in parallel with SPEC-01 from 16 Dec** (owner decision, see CMO track above). RAIIA still starts after W3.
