@@ -9,7 +9,8 @@ Durable status record. Conversation history is temporary; this file is not. Newe
 - **Deployed:** Edge Function `system-check` v1 (`verify_jwt` on). GET → 200, `GEMINI_API_KEY` present. POST fictional ping → `OK` from `gemini-3.5-flash-lite`, 6.1 s (cold start + Tokyo).
 - **Advisors:** only the expected info lint (RLS on `swarm_meta` with no policies — intentional).
 - **Found:** the project is in **Tokyo**, not Mumbai as SPEC-01 says → OD-09. Recreating it in Mumbai was blocked by auto mode; waiting on Himmy.
-- **Next:** OD-09 answer. Cloudflare Pages deploy of the Console still waits on Actions (1 Jan) or a local deploy from Himmy's PC.
+- **Cloudflare connected (00:30 IST):** Console build passes with the live Supabase address. Chosen route: Cloudflare Pages Git integration (Cloudflare builds on push to `main`; avoids the Actions block and the two Cloudflare GitHub secrets). Project creation refused until Himmy authorizes GitHub in Cloudflare Pages once (error 8000011).
+- **Next:** OD-09 answer; Himmy's one Cloudflare→GitHub click; then Originex creates `swarm-console` and checks the first build.
 
 ## 2026-12-15 (23:55 IST, live with Himmy) · Claude (Originex) · `claude/T01-setup-and-wiring`
 

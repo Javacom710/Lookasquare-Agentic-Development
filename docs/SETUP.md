@@ -18,7 +18,8 @@ Everything is wired in code. Himmy only types secret values into the pages below
 
 - **Supabase is live** (project `kvloupbqlngzjaebnxnu`, region **Tokyo** — see OD-09). Originex applied both migrations and deployed `system-check` through the Supabase connector, so the Supabase side does not wait for GitHub Actions.
 - **#6 `GEMINI_API_KEY` is in.** `system-check` sees it, and one fictional ping returned `OK` from `gemini-3.5-flash-lite` (HTTP 200).
-- Still to enter: #1–#5 (only needed for the automatic deploy once Actions is back) and #7 (before W2).
+- **Cloudflare connected** (Cloudflare connector, account of mitra.sumita@gmail.com, no Pages projects yet). Plan: Cloudflare Pages builds the Console itself from this repo on every push to `main` (Git integration) — no GitHub Actions needed, so **#4 and #5 are no longer needed**. Blocked on one owner step: connect GitHub to Cloudflare Pages once (Cloudflare → Workers & Pages → Create → Pages → Connect to Git → authorize the `Javacom710` GitHub account, this repo only). The API refused project creation until then (error 8000011).
+- Still to enter: #7 before W2. #1–#3 only matter for automatic database deploys once Actions is back.
 
 ## What happens after
 
