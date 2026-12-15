@@ -10,6 +10,8 @@ Inputs: [00-CURRENT-STATE] (Business KB, OneDrive) · [D1-030 → D1-033, D1-047
 
 **Purpose (owner, 12 Dec 2026):** the swarm is a proof of skill for an AI-development business and Himmy's personal brand. It is not tied to any one business.
 
+**Update (owner, 15 Dec 2026):** the swarm is also the first product of Himmy's solo income engine — custom or ready-made agentic swarms for local and regional businesses. The LookaSquare shop is its first client. Multi-org data (§2-A1) and the demo org are therefore product requirements, not extras. Build order unchanged.
+
 **Originex call:** a proof only counts if it does real work on real data. So the swarm runs on the LookaSquare shop as its first live user, and it is built for many businesses from day 1 (one database, separate data per business) so it can be shown and reused.
 
 | Spec | System | Reason |
