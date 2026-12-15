@@ -2,6 +2,29 @@
 
 Durable status record. Conversation history is temporary; this file is not. Newest entry on top.
 
+## 2026-12-15 (16:20 IST, live with Himmy) · Claude (Originex) · `claude/originex-2026-12-13-judge`
+
+- **OD-03 done:** Codex cloud environment created and published (Himmy's permission, 15 Dec). T01 re-posted to `@codex` on #1 at 12:20 IST; no reaction by 16:20 — most likely Codex's limit until ~16 Dec.
+- **Owner update recorded:** the swarm is also the first product of Himmy's solo income engine (agentic swarms for local/regional businesses); LookaSquare shop = client one. Added to SPEC-01 §0; build order unchanged.
+- **Merged #18** (records only; Himmy approved the merge in chat).
+- **Open:** OD-01 (Himmy doing Supabase + Cloudflare), OD-02, OD-04, OD-05; dates of Himmy's January Delhi trip (may move W2/W3).
+- **Next:** if #1 still has no Codex response after the 16 Dec reset, re-post T01 once; if Codex still doesn't start by 17 Dec, move W1 with the reason.
+
+## 2026-12-14 (19:14 IST, scheduled) · Originex · Judge run on `claude/originex-2026-12-13-judge`
+
+- **Checked:** main still `5aa643d`; only PR is this one (#18, head `5a9a752`, no reviews); issues #1–#17 unchanged. #1 has no new Codex activity since its 12 Dec "create an environment" reply, so OD-03 is still open.
+- **Not done, by rule:** no merge (no CI exists until T01, no second reviewer); no dispatch or re-ping of T01 (Codex limit until ~16 Dec, archon OD-13, and no environment). No feature code.
+- **Milestones:** W1 stays **at risk**, date unchanged; W2, W3 on track.
+- **Next:** 16 Dec run: if Himmy has created the Codex environment, re-post the T01 `@codex` comment on #1; if T01 still can't start that day, move W1's date with the reason.
+
+## 2026-12-13 (19:15 IST, scheduled) · Originex · Judge run on `claude/originex-2026-12-13-judge`
+
+- **Checked:** main at `5aa643d`; no PRs; issues #1–#17 open. The T01 `@codex` dispatch on #1 (12 Dec, 19:09 UTC) got one reply from the Codex connector: "create an environment for this repo". So the GitHub integration works; the Codex cloud environment is missing.
+- **Changed (docs only):** `docs/DECISIONS.md` OD-03 narrowed to the one remaining step (create the Codex environment); `docs/ROADMAP.md` W1 marked at risk with reason, date unchanged.
+- **Not done, by rule:** no new dispatch (Codex limit until ~16 Dec, archon OD-13, and no environment). Gemini-lane T11/T06 wait on T01/T02, so nothing to hand to Codex either. No feature code.
+- **Verification:** docs diff read back; no CI exists yet (T01 adds `scripts/ci-local.sh`).
+- **Next:** Himmy creates the Codex environment (OD-03) and the Supabase/Cloudflare accounts (OD-01). Next Judge run: if the environment exists, re-post the T01 `@codex` comment on #1; otherwise keep W1 at risk and move its date on 16 Dec if T01 still hasn't started.
+
 ## 2026-12-13 (00:45 IST, live with Himmy) · Claude (Originex) · initial scaffold on `main`
 
 - **Repo checked:** it held only the initial README commit; nothing was overwritten.
