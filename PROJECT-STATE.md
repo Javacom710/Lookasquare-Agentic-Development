@@ -9,7 +9,8 @@ Durable status record. Conversation history is temporary; this file is not. Newe
 - **Checked live (23:10 IST):** Antigravity 2.41.1 is installed on Himmy's PC (OD-05); Gemini lane joins after Google's 31 Dec Jules/Antigravity update, so gemini tasks go to Codex until then. Phone = Android. Himmy is in Delhi 14–28 Jan → W3 moved to 11 Feb (W2 stays 10 Jan). Model backup route = DeepInfra (existing credit) then OpenRouter.
 - **New OD-07:** builder access to Supabase at T02 (revocable token as a Codex environment secret, entered by Himmy).
 - **T01:** still no Codex response on #1 (re-posted 12:20 IST); Codex limit expected back ~16 Dec. 19:13 Judge run made no change.
-- **Next:** 16 Dec Judge run merges this records PR, re-posts T01 once if still silent after the reset.
+- **Codex limit (Himmy, 15 Dec 23:18):** Codex's weekly limit resets **Saturday 19 Dec, ~10 AM IST** (not 16 Dec). The Judge prompt was updated to match.
+- **Next:** 16 Dec Judge run merges this records PR. First run after the 19 Dec reset re-posts T01 once if #1 is still silent, then re-checks W1 (27 Dec).
 
 ## 2026-12-15 (16:20 IST, live with Himmy) · Claude (Originex) · `claude/originex-2026-12-13-judge`
 
