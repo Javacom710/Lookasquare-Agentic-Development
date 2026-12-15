@@ -2,6 +2,24 @@
 
 Durable status record. Conversation history is temporary; this file is not. Newest entry on top.
 
+## 2026-12-15 (23:55 IST, live with Himmy) · Claude (Originex) · `claude/T01-setup-and-wiring`
+
+- **T01 done by Originex** (Himmy: "do all the setup, config and code; I only type the secrets"). Codex is told on #1 not to start T01.
+- **Added:** npm workspace; `app/` Swarm Console shell (React + Vite, installable, system-check screen); `supabase/` config, baseline migration (`swarm_meta`, RLS on), `system-check` Edge Function; `_shared/modelRoute.ts` model policy + tests; `scripts/ci-local.sh`; `ci.yml` (PRs) and `deploy.yml` (main → Supabase migrations + functions → Cloudflare Pages); `docs/SETUP.md` (secrets checklist), `docs/TESTING.md`, PR template.
+- **Owner rule (15 Dec):** Gemini key = free tier, no billing, fictional data only; real data → DeepInfra only. Enforced in code and tests.
+- **Verification:** `bash scripts/ci-local.sh` → `Result: passed.` (9 tests). Deploy not run: GitHub Actions can't start jobs on the account (OD-08), and secrets aren't in yet.
+- **Next:** Himmy enters the 7 secrets (docs/SETUP.md). Deploy runs when Actions is back. Codex starts T02 after the 19 Dec reset.
+
+## 2026-12-15 (23:10 IST, live with Himmy) · Claude (Originex) · `claude/records-2026-12-15-od01-od02`
+
+- **OD-01 done:** Himmy created the Supabase and Cloudflare accounts.
+- **OD-02 done (key):** Himmy created the Account 1 Gemini API key. It stays with him until T05, then he enters it as a Supabase secret. Credit claim / billing link still to confirm.
+- **Checked live (23:10 IST):** Antigravity 2.41.1 is installed on Himmy's PC (OD-05); Gemini lane joins after Google's 31 Dec Jules/Antigravity update, so gemini tasks go to Codex until then. Phone = Android. Himmy is in Delhi 14–28 Jan → W3 moved to 11 Feb (W2 stays 10 Jan). Model backup route = DeepInfra (existing credit) then OpenRouter.
+- **New OD-07:** builder access to Supabase at T02 (revocable token as a Codex environment secret, entered by Himmy).
+- **T01:** still no Codex response on #1 (re-posted 12:20 IST); Codex limit expected back ~16 Dec. 19:13 Judge run made no change.
+- **Codex limit (Himmy, 15 Dec 23:18):** Codex's weekly limit resets **Saturday 19 Dec, ~10 AM IST** (not 16 Dec). The Judge prompt was updated to match.
+- **Next:** 16 Dec Judge run merges this records PR. First run after the 19 Dec reset re-posts T01 once if #1 is still silent, then re-checks W1 (27 Dec).
+
 ## 2026-12-15 (16:20 IST, live with Himmy) · Claude (Originex) · `claude/originex-2026-12-13-judge`
 
 - **OD-03 done:** Codex cloud environment created and published (Himmy's permission, 15 Dec). T01 re-posted to `@codex` on #1 at 12:20 IST; no reaction by 16:20 — most likely Codex's limit until ~16 Dec.
