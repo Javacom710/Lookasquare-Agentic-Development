@@ -6,6 +6,7 @@ Durable status record. Conversation history is temporary; this file is not. Newe
 
 - **OD-01 done:** Himmy created the Supabase and Cloudflare accounts.
 - **OD-02 done (key):** Himmy created the Account 1 Gemini API key. It stays with him until T05, then he enters it as a Supabase secret. Credit claim / billing link still to confirm.
+- **Checked live (23:10 IST):** Antigravity 2.41.1 is installed on Himmy's PC (OD-05); Gemini lane joins after Google's 31 Dec Jules/Antigravity update, so gemini tasks go to Codex until then. Phone = Android. Himmy is in Delhi 14–28 Jan → W3 moved to 11 Feb (W2 stays 10 Jan). Model backup route = DeepInfra (existing credit) then OpenRouter.
 - **New OD-07:** builder access to Supabase at T02 (revocable token as a Codex environment secret, entered by Himmy).
 - **T01:** still no Codex response on #1 (re-posted 12:20 IST); Codex limit expected back ~16 Dec. 19:13 Judge run made no change.
 - **Next:** 16 Dec Judge run merges this records PR, re-posts T01 once if still silent after the reset.
