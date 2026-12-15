@@ -1,0 +1,16 @@
+# Supabase CLI config for the Agentic Swarm.
+# The remote project is chosen at deploy time with SUPABASE_PROJECT_REF (a GitHub secret);
+# nothing project-specific or secret lives in this file.
+project_id = "agentic-swarm"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public"]
+
+[db]
+port = 54322
+major_version = 17
+
+[functions.system-check]
+verify_jwt = true

@@ -1,0 +1,21 @@
+{
+  "name": "agentic-swarm",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "app"
+  ],
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.shared.json && npm run typecheck -w app",
+    "test": "vitest run",
+    "build": "npm run build -w app",
+    "check": "npm run typecheck && npm test && npm run build"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
