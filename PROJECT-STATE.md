@@ -2,6 +2,14 @@
 
 Durable status record. Conversation history is temporary; this file is not. Newest entry on top.
 
+## 2026-12-15 (23:55 IST, live with Himmy) · Claude (Originex) · `claude/T01-setup-and-wiring`
+
+- **T01 done by Originex** (Himmy: "do all the setup, config and code; I only type the secrets"). Codex is told on #1 not to start T01.
+- **Added:** npm workspace; `app/` Swarm Console shell (React + Vite, installable, system-check screen); `supabase/` config, baseline migration (`swarm_meta`, RLS on), `system-check` Edge Function; `_shared/modelRoute.ts` model policy + tests; `scripts/ci-local.sh`; `ci.yml` (PRs) and `deploy.yml` (main → Supabase migrations + functions → Cloudflare Pages); `docs/SETUP.md` (secrets checklist), `docs/TESTING.md`, PR template.
+- **Owner rule (15 Dec):** Gemini key = free tier, no billing, fictional data only; real data → DeepInfra only. Enforced in code and tests.
+- **Verification:** `bash scripts/ci-local.sh` → `Result: passed.` (9 tests). Deploy not run: GitHub Actions can't start jobs on the account (OD-08), and secrets aren't in yet.
+- **Next:** Himmy enters the 7 secrets (docs/SETUP.md). Deploy runs when Actions is back. Codex starts T02 after the 19 Dec reset.
+
 ## 2026-12-15 (23:10 IST, live with Himmy) · Claude (Originex) · `claude/records-2026-12-15-od01-od02`
 
 - **OD-01 done:** Himmy created the Supabase and Cloudflare accounts.

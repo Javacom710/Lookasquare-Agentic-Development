@@ -8,7 +8,7 @@ Review: A↔G cross-review · **O reviews every task marked 🔒**
 
 | # | Lane | Task | Depends on | Covers tests | 🔒 |
 |---|---|---|---|---|---|
-| T01 | A | Repo setup: confirm `Javacom710/Lookasquare-Agentic-Development` (report anything already in it first), clone outside OneDrive, add `AGENTS.md`, `CLAUDE.md` (`@AGENTS.md`), `docs/specs/SPEC-01.md`, `docs/LOOP-TEMPLATE.md`, `docs/TASKS.md`, `PROJECT-STATE.md`; lint + test runner in CI; Supabase project linked (Mumbai region); nightly database dump to private storage; Cloudflare Pages connected to the repo; step list for Founder's Supabase/Cloudflare setup | Founder creates Supabase + Cloudflare accounts | — | |
+| T01 | **O** ✅ | Repo setup: confirm `Javacom710/Lookasquare-Agentic-Development` (report anything already in it first), clone outside OneDrive, add `AGENTS.md`, `CLAUDE.md` (`@AGENTS.md`), `docs/specs/SPEC-01.md`, `docs/LOOP-TEMPLATE.md`, `docs/TASKS.md`, `PROJECT-STATE.md`; lint + test runner in CI; Supabase project linked (Mumbai region); nightly database dump to private storage; Cloudflare Pages connected to the repo; step list for Founder's Supabase/Cloudflare setup | Founder creates Supabase + Cloudflare accounts | — | |
 | T02 | A | Business schema: `orgs, operators, contacts, opportunities`, per-org pick-lists with LookaSquare defaults (SPEC-01 §3); RLS on every table; RLS tests | T01 | T2, T12 | 🔒 |
 | T03 | A | Core schema: `agents, agent_versions, tools, approvals, events` (append-only by DB permission), `usage, caps, loop_runs, feedback, outcomes` | T02 | T14 | 🔒 |
 | T04 | A | Tool layer: registry, permission check in code before every call, idempotency keys, caps (tokens, calls, retries, ₹ per day/month) with manual-mode fallback | T03 | T6, T9, T13 | 🔒 |
