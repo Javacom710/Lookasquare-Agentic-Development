@@ -8,7 +8,7 @@ Review: A↔G cross-review · **O reviews every task marked 🔒**
 
 | # | Lane | Task | Depends on | Covers tests | 🔒 |
 |---|---|---|---|---|---|
-| T01 | **O** ✅ | Repo setup: confirm `Javacom710/Lookasquare-Agentic-Development` (report anything already in it first), clone outside OneDrive, add `AGENTS.md`, `CLAUDE.md` (`@AGENTS.md`), `docs/specs/SPEC-01.md`, `docs/LOOP-TEMPLATE.md`, `docs/TASKS.md`, `PROJECT-STATE.md`; lint + test runner in CI; Supabase project linked (Mumbai region); nightly database dump to private storage; Cloudflare Pages connected to the repo; step list for Founder's Supabase/Cloudflare setup | Founder creates Supabase + Cloudflare accounts | — | |
+| T01 | **O** ✅ | **Done 15 Dec by Originex** (PR "T01 setup and wiring"): workspace, Console shell, Supabase baseline + `system-check`, model policy, CI + deploy workflows, docs/SETUP.md. **Nightly database dump moved to T10** (needs Actions). Original scope — Repo setup: confirm `Javacom710/Lookasquare-Agentic-Development` (report anything already in it first), clone outside OneDrive, add `AGENTS.md`, `CLAUDE.md` (`@AGENTS.md`), `docs/specs/SPEC-01.md`, `docs/LOOP-TEMPLATE.md`, `docs/TASKS.md`, `PROJECT-STATE.md`; lint + test runner in CI; Supabase project linked (Mumbai region); nightly database dump to private storage; Cloudflare Pages connected to the repo; step list for Founder's Supabase/Cloudflare setup | Founder creates Supabase + Cloudflare accounts | — | |
 | T02 | A | Business schema: `orgs, operators, contacts, opportunities`, per-org pick-lists with LookaSquare defaults (SPEC-01 §3); RLS on every table; RLS tests | T01 | T2, T12 | 🔒 |
 | T03 | A | Core schema: `agents, agent_versions, tools, approvals, events` (append-only by DB permission), `usage, caps, loop_runs, feedback, outcomes` | T02 | T14 | 🔒 |
 | T04 | A | Tool layer: registry, permission check in code before every call, idempotency keys, caps (tokens, calls, retries, ₹ per day/month) with manual-mode fallback | T03 | T6, T9, T13 | 🔒 |
@@ -17,7 +17,7 @@ Review: A↔G cross-review · **O reviews every task marked 🔒**
 | T07 | A | Model pick: run the 20 cases on 2–3 models through T05; report accuracy and ₹ per call; **Founder approves the model** | T05, T06 | ≥ 90% gate | |
 | T08 | A | Loop runner (LOOP-TEMPLATE stages, per-agent config, revision cap 3, gates by risk) + Shop Desk v0 config and versioned prompts: capture, update, follow-up rule, look-ups | T04, T05 | T1, T3, T4, T5, T13, T20 | 🔒 |
 | T09 | A | Approval queue + agent version flow: draft → approved → active → paused; Founder-only approval; 24 h expiry | T04 | T10 | 🔒 |
-| T10 | A | Digests and numbers: 09:00 IST morning digest, Monday 09:00 numbers (pg_cron), fixed query tools, CSV export (daily + on demand) | T08 | T11, T15 | |
+| T10 | A | Nightly database dump to private storage (from T01); digests and numbers: 09:00 IST morning digest, Monday 09:00 numbers (pg_cron), fixed query tools, CSV export (daily + on demand) | T08 | T11, T15 | |
 | T11 | G | Console shell: installable web app (React + Vite + TS), Google sign-in via Supabase Auth, blocked-account screen, 4-tab navigation, 360 px phone-first layout; works against mocked API until T08 lands | T01 | T7, T17 | |
 | T12 | G | Desk screen: chat to Shop Desk, record cards ✅ / ✏️ / ❌, edits send before/after + comment to `feedback`, offline "not saved — retry" | T08, T11 | T18, T19 | |
 | T13 | G | Records, Approvals and Today screens (search/edit through the same checks; approve/reject; digest, numbers card, spend vs cap) | T09, T10, T11 | — | |
