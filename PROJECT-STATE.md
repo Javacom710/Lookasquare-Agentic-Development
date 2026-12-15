@@ -2,6 +2,13 @@
 
 Durable status record. Conversation history is temporary; this file is not. Newest entry on top.
 
+## 2026-12-16 (00:40 IST, live with Himmy) · Claude (Originex) · `claude/supabase-wired-2026-12-16`
+
+- **OD-09 done:** Himmy and Claude Duet created the Mumbai project `ldvtgyfhyoktqjniguyz` and deleted Tokyo (`kvloupbqlngzjaebnxnu` is gone).
+- **Verified by Originex:** `swarm_meta` present (RLS on, 1 row); both migrations applied — history versions repaired to `20261215000000` / `20261216000000` to match the repo; `system-check` v4 source identical to the repo, `verify_jwt` on; advisors show only the expected info lint.
+- **Live test:** GET → 200, `GEMINI_API_KEY` and `DEEPINFRA_API_KEY` both present. POST fictional ping → `OK`, Gemini 0.8 s model time.
+- **Next:** Himmy's one Cloudflare→GitHub click; then Originex creates `swarm-console` (Pages, Git integration, env `VITE_SUPABASE_URL`/`VITE_SUPABASE_PUBLISHABLE_KEY` for the Mumbai project) and checks the first build.
+
 ## 2026-12-16 (00:20 IST, live with Himmy) · Claude (Originex) · `claude/supabase-wired-2026-12-16`
 
 - **Supabase connected** (Himmy linked the Supabase connector). Project `kvloupbqlngzjaebnxnu` "Lookasquare Agentic Swarm", Postgres 17, status healthy.
