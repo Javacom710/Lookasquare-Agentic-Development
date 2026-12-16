@@ -4,7 +4,7 @@ Durable status record. Conversation history is temporary; this file is not. Newe
 
 ## 2026-12-16 (00:40 IST, live with Himmy) · Claude (Originex) · `claude/supabase-wired-2026-12-16`
 
-- **OD-09 done:** Himmy and Claude Duet created the Mumbai project `ldvtgyfhyoktqjniguyz` and deleted Tokyo (`kvloupbqlngzjaebnxnu` is gone).
+- **OD-13 done:** Himmy and Claude Duet created the Mumbai project `ldvtgyfhyoktqjniguyz` and deleted Tokyo (`kvloupbqlngzjaebnxnu` is gone).
 - **Verified by Originex:** `swarm_meta` present (RLS on, 1 row); both migrations applied — history versions repaired to `20261215000000` / `20261216000000` to match the repo; `system-check` v4 source identical to the repo, `verify_jwt` on; advisors show only the expected info lint.
 - **Live test:** GET → 200, `GEMINI_API_KEY` and `DEEPINFRA_API_KEY` both present. POST fictional ping → `OK`, Gemini 0.8 s model time.
 - **Next:** Himmy's one Cloudflare→GitHub click; then Originex creates `swarm-console` (Pages, Git integration, env `VITE_SUPABASE_URL`/`VITE_SUPABASE_PUBLISHABLE_KEY` for the Mumbai project) and checks the first build.
@@ -15,9 +15,9 @@ Durable status record. Conversation history is temporary; this file is not. Newe
 - **Applied:** migration `20261215000000_init` (`swarm_meta`, RLS on) and new `20261216000000_lock_rls_auto_enable` (revokes client access to Supabase's auto-RLS helper; clears security lints 0028/0029). Migration history versions repaired to match the repo filenames, so a later `supabase db push` sees both as applied.
 - **Deployed:** Edge Function `system-check` v1 (`verify_jwt` on). GET → 200, `GEMINI_API_KEY` present. POST fictional ping → `OK` from `gemini-3.5-flash-lite`, 6.1 s (cold start + Tokyo).
 - **Advisors:** only the expected info lint (RLS on `swarm_meta` with no policies — intentional).
-- **Found:** the project is in **Tokyo**, not Mumbai as SPEC-01 says → OD-09. Recreating it in Mumbai was blocked by auto mode; waiting on Himmy.
+- **Found:** the project is in **Tokyo**, not Mumbai as SPEC-01 says → OD-13. Recreating it in Mumbai was blocked by auto mode; waiting on Himmy.
 - **Cloudflare connected (00:30 IST):** Console build passes with the live Supabase address. Chosen route: Cloudflare Pages Git integration (Cloudflare builds on push to `main`; avoids the Actions block and the two Cloudflare GitHub secrets). Project creation refused until Himmy authorizes GitHub in Cloudflare Pages once (error 8000011).
-- **Next:** OD-09 answer; Himmy's one Cloudflare→GitHub click; then Originex creates `swarm-console` and checks the first build.
+- **Next:** OD-13 answer; Himmy's one Cloudflare→GitHub click; then Originex creates `swarm-console` and checks the first build.
 
 ## 2026-12-15 (23:55 IST, live with Himmy) · Claude (Originex) · `claude/T01-setup-and-wiring`
 
