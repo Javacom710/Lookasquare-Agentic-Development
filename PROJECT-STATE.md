@@ -8,7 +8,7 @@ Durable status record. Conversation history is temporary; this file is not. Newe
 - **Already in place:** `scripts/ci-local.sh` and `ci.yml` calling it came with T01 (#20), so no new script was needed.
 - **Deploy check (Mumbai, live):** migrations `20261215000000_init` and `20261216000000_lock_rls_auto_enable` both applied; `system-check` v4 active with `verify_jwt` on; security advisors show only the expected info lint on `swarm_meta`. Nothing pending, so nothing was deployed. Note: the second migration is live but its file is still only on open PR #22.
 - **Cloudflare:** no Pages projects and no Workers on the account. The Console still waits on Himmy's one Cloudflare to GitHub authorization (see #22's SETUP note).
-- **Found:** OD-09 is used twice, by #22 (Supabase region) and #23 (Meta ad account). Renumber one before both merge.
+- **Fixed:** OD-09 was used twice, by #22 (Supabase region) and #23 (Meta ad account). On Himmy's word, #22's region decision is now OD-13, since #23 uses OD-09 to OD-12.
 - **Next:** Judge merges #21, #22, #23 and this PR on posted local CI evidence; after Himmy's Cloudflare click, Originex creates `swarm-console`.
 
 ## 2026-12-15 (23:55 IST, live with Himmy) · Claude (Originex) · `claude/T01-setup-and-wiring`
