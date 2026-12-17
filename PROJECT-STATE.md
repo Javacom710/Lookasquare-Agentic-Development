@@ -2,6 +2,15 @@
 
 Durable status record. Conversation history is temporary; this file is not. Newest entry on top.
 
+## 2026-12-16 (12:40 IST) · Claude (Originex) · `claude/project-thread-3hhh8v`
+
+- **Owner decision (Himmy, 16 Dec):** until Actions is back on 1 Jan (OD-08), local CI is the gate, the Judge may merge on posted `scripts/ci-local.sh` output for the PR's head, and Originex deploys directly after local CI passes. Written into `docs/WORKFLOW.md` ("While GitHub Actions is blocked").
+- **Already in place:** `scripts/ci-local.sh` and `ci.yml` calling it came with T01 (#20), so no new script was needed.
+- **Deploy check (Mumbai, live):** migrations `20261215000000_init` and `20261216000000_lock_rls_auto_enable` both applied; `system-check` v4 active with `verify_jwt` on; security advisors show only the expected info lint on `swarm_meta`. Nothing pending, so nothing was deployed. Note: the second migration is live but its file is still only on open PR #22.
+- **Cloudflare:** no Pages projects and no Workers on the account. The Console still waits on Himmy's one Cloudflare to GitHub authorization (see #22's SETUP note).
+- **Fixed:** OD-09 was used twice, by #22 (Supabase region) and #23 (Meta ad account). On Himmy's word, #22's region decision is now OD-13, since #23 uses OD-09 to OD-12.
+- **Next:** Judge merges #21, #22, #23 and this PR on posted local CI evidence; after Himmy's Cloudflare click, Originex creates `swarm-console`.
+
 ## 2026-12-16 (01:30 IST, live) · Claude (Originex) · `claude/project-thread-bfr939`
 
 - **Owner decision (Himmy, 16 Dec 01:12 IST call):** CMO (content, marketing, ads) moves from ~April to January, built in parallel with SPEC-01; build order otherwise kept (OD-10). Spend rule: Originex proposes every budget, each spend waits for Himmy's yes/no (OD-11). New OD-09: Meta ad account + first ads budget.
