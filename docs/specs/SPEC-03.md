@@ -1,6 +1,6 @@
 # SPEC-03 — CMO v0 ("Content Desk"): human-approved content and ads for the LookaSquare shop
 
-**STATUS: `DRAFT` rev 2, 2026-12-18 — owner rules set (18 Dec, 00:10 IST call, below); M1 to M12 waiting for Founder approval** · Drafted by Originex (Claude) · Build: Aurelian (Codex) after approval, in parallel with SPEC-01 (OD-10) · Milestones: docs/ROADMAP.md "CMO track" (C0 20 Dec, C1 9 Jan, C2 12 Jan, C3 14–31 Jan)
+**STATUS: `APPROVED` rev 2, 2026-12-18 — Founder said yes to M1 to M12 and to merging (18 Dec, 00:13 IST call); owner rules in §0; OD-14 decided (shop content stays on DeepInfra); OD-15 and OD-16 open** · Drafted by Originex (Claude) · Build: Aurelian (Codex) after approval, in parallel with SPEC-01 (OD-10) · Milestones: docs/ROADMAP.md "CMO track" (C0 20 Dec, C1 9 Jan, C2 12 Jan, C3 14–31 Jan)
 
 Inputs: [SPEC-01](SPEC-01.md) (core it reuses) · [LOOP-TEMPLATE](../LOOP-TEMPLATE.md) (the Founder's "Creative Content Production Algorithmic suite", all 13 stages) · docs/DECISIONS.md OD-09, OD-10, OD-11 · Business KB (OneDrive, not readable from the build loop — see §11)
 
@@ -129,7 +129,7 @@ Status: `drafted → proposed → approved_to_launch → launched → ended` · 
 
 ## 5. Models and spend (estimates)
 
-- **Model route:** the owner rule stands (SPEC-01 §4, `modelRoute.ts`): org 1 work goes to **DeepInfra**; the Gemini free tier is for demo org 0 only. The CMO reads no customer records, but it still runs as org 1, so it follows the same route. Changing that is OD-14 (below), not this spec.
+- **Model route:** the owner rule stands (SPEC-01 §4, `modelRoute.ts`): org 1 work goes to **DeepInfra**; the Gemini free tier is for demo org 0 only. The CMO reads no customer records, but it still runs as org 1, so it follows the same route. OD-14 was decided 18 Dec: no change, shop content stays on DeepInfra. What replaces DeepInfra after its credit is used up is OD-16 (docs/DECISIONS.md).
 - **AI calls:** CMO cap ₹300/month for org 1 (estimate: ~60 drafts and revisions a month at about ₹1–3 each), inside a combined org 1 cap the Founder approves (M5).
 - **Ads:** no budget is set by this spec. The first ads budget is proposed separately as OD-09 with its numbers; every spend waits for Himmy's yes (OD-11).
 - **Infrastructure:** ₹0 (same Supabase and Cloudflare free plans).
@@ -206,7 +206,7 @@ Nothing publishes without Himmy's final tap, so a bad draft never reaches the pu
 
 **New open decision OD-15:** connect the shop's Instagram professional account and Facebook page to a Meta app for publishing and reading metrics. Himmy does the logins and types the tokens into Supabase secrets; Originex gives the step list. Recommended: yes, by about 2 Jan so auto-publishing is live for C1 (9 Jan). Whether Meta's app review is needed for the shop's own accounts is **unknown** until checked against Meta's current docs.
 
-**New open decision OD-14 (recommended default: no change):** may org 1 content drafts that contain no customer data use the Gemini free tier? Default **no**: the owner rule says Gemini free tier is for fictional data only, and shop plans and prices are still the business's data.
+**OD-14 (DECIDED 18 Dec, Himmy: no change, DeepInfra for now):** may org 1 content drafts that contain no customer data use the Gemini free tier? Default **no**: the owner rule says Gemini free tier is for fictional data only, and shop plans and prices are still the business's data.
 
 ---
 
