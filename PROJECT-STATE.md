@@ -2,6 +2,24 @@
 
 Durable status record. Conversation history is temporary; this file is not. Newest entry on top.
 
+## 2026-12-17 (22:55 IST) · Claude (Originex, Judge pass) · `claude/project-thread-3hj0td`
+
+- **Run:** the 19:13 scheduled run got 403 on this repo, so this pass ran from a thread in the swarm channel (on Himmy's yes). From now on each nightly pass runs in that thread.
+- **Merged:** #21 to #24 earlier today (Himmy's "Merge all four"). This PR (#25, Console records) brought up to date with `main` (both PROJECT-STATE entries kept), local CI once, merged by the Judge as an Originex records-only PR.
+- **Deploy:** nothing deployable changed; Mumbai Supabase already holds both repo migrations. Console builds from `main` on Cloudflare Pages.
+- **C0 piece 1:** SPEC-03 CMO v0 "Content Desk" (draft-only) opened as draft PR #26 for Himmy's yes; new OD-14 (default: org 1 stays on DeepInfra). C0 on track: content brief and 2-week calendar next, after Himmy's answers in SPEC-03 §11.
+- **Codex:** Himmy said on 17 Dec (~22:53 IST) that Codex's limit has already reset. Dispatched T02 (#2, business schema, 🔒) and T11 (#11, Console shell; gemini lane not live, so to Codex). Two tasks in flight.
+- **Next:** review Codex's T02/T11 draft PRs; record once in DECISIONS if no Codex response within 24 h; content brief (C0 piece 2).
+
+## 2026-12-17 (16:30 IST) · Claude (Originex) · `claude/project-thread-3hj0td`
+
+- **Swarm Console is live on Cloudflare Pages:** project `swarm-console` (free plan), Git-connected to this repo, production branch `main`, address `https://swarm-console.pages.dev`.
+- **Build settings:** root = repo root, build `npm run build`, output `app/dist`, `NODE_VERSION=22`. Build variables `VITE_SUPABASE_URL` (Mumbai, `ldvtgyfhyoktqjniguyz`) and `VITE_SUPABASE_PUBLISHABLE_KEY` (publishable key, public by design) set for production and preview. No custom domain.
+- **Previews:** every pushed branch gets a preview build on Pages (Cloudflare's default).
+- **Verification:** first production deploy from `f14515e` passed all stages; the page loads in a browser and the system check reads both model keys as present from Mumbai Supabase. The AI test button was not pressed.
+- **Note:** `deploy.yml` still runs `wrangler pages deploy` on merges once Actions is back (OD-08). That would deploy the Console a second time; drop the Pages job from `deploy.yml` then, since Pages now builds `main` itself.
+- **Next:** none for Pages.
+
 ## 2026-12-16 (12:40 IST) · Claude (Originex) · `claude/project-thread-3hhh8v`
 
 - **Owner decision (Himmy, 16 Dec):** until Actions is back on 1 Jan (OD-08), local CI is the gate, the Judge may merge on posted `scripts/ci-local.sh` output for the PR's head, and Originex deploys directly after local CI passes. Written into `docs/WORKFLOW.md` ("While GitHub Actions is blocked").
