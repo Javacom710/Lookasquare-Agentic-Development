@@ -14,6 +14,13 @@ Everything is wired in code. Himmy only types secret values into the pages below
 | 6 | `GEMINI_API_KEY` | Supabase → your project → Edge Functions → Secrets (Manage secrets) |
 | 7 | `DEEPINFRA_API_KEY` | Supabase → your project → Edge Functions → Secrets. Needed only before real shop data (W2) |
 
+## Status (16 Dec 2026, 00:40 IST)
+
+- **Supabase is live in Mumbai** (project `ldvtgyfhyoktqjniguyz` "Lookasquare Agentic Swarm Mumbai", ap-south-1). Created with Claude Duet; the Tokyo project is deleted (OD-13 done). Both migrations applied (history versions match the repo filenames) and `system-check` deployed with `verify_jwt` on.
+- **#6 `GEMINI_API_KEY` and #7 `DEEPINFRA_API_KEY` are in.** Fictional ping → `OK` from `gemini-3.5-flash-lite` in 0.8 s model time (Tokyo was 6.1 s).
+- **Cloudflare connected** (Cloudflare connector, account of mitra.sumita@gmail.com, no Pages projects yet). Plan: Cloudflare Pages builds the Console itself from this repo on every push to `main` (Git integration) — no GitHub Actions needed, so **#4 and #5 are no longer needed**. Blocked on one owner step: connect GitHub to Cloudflare Pages once (Cloudflare → Workers & Pages → Create → Pages → Connect to Git → authorize the `Javacom710` GitHub account, this repo only). The API refused project creation until then (error 8000011).
+- Still to enter: #1–#3, only for automatic database deploys once Actions is back (Originex deploys through the Supabase connector until then). `SUPABASE_PROJECT_REF` is now `ldvtgyfhyoktqjniguyz`.
+
 ## What happens after
 
 - **Every merge to `main`** runs `.github/workflows/deploy.yml`: database migrations and Edge Functions go to Supabase, then the Swarm Console builds and deploys to Cloudflare Pages (project `swarm-console`, address `swarm-console.pages.dev` unless the name is taken).
