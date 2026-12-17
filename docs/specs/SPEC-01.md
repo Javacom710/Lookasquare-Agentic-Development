@@ -26,6 +26,8 @@ Inputs: [00-CURRENT-STATE] (Business KB, OneDrive) · [D1-030 → D1-033, D1-047
 
 **Rule:** one spec in build at a time. SPEC-02 starts only when SPEC-01's exit test (§7) passes.
 
+**Exception (owner, 16 Dec 2026, OD-10):** SPEC-03 CMO v0 (content, marketing, ads drafts; Himmy approves every post and every spend) is built in parallel with SPEC-01 so it is usable in January. It reuses SPEC-01's core (approval gate, event log, caps, model adapter). See docs/ROADMAP.md, CMO track.
+
 ---
 
 ## 1. Development contract
