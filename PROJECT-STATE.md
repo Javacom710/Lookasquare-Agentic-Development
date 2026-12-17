@@ -2,6 +2,15 @@
 
 Durable status record. Conversation history is temporary; this file is not. Newest entry on top.
 
+## 2026-12-18 (00:20 IST) · Claude (Originex, Judge) · `claude/project-thread-7md7jr`
+
+- **Owner decision (Himmy, 00:13 IST call):** yes to SPEC-03 rev 2 (M1 to M12) and to merging it, with shop posts kept off the free Gemini key. SPEC-03 marked `APPROVED`; PR #26 merged.
+- **OD-14 decided:** no change. All org 1 (shop) content stays on DeepInfra; the Gemini free tier stays fictional org 0 only. `modelRoute.ts` unchanged.
+- **OD-16 raised:** what replaces DeepInfra once its credit is used up. Himmy's plan is OpenRouter; that is paid, so Originex proposes one route with a monthly estimate before the credit runs low and switches only on his yes. Credit balance unknown until checked.
+- **Still open:** OD-15 (connect the shop's Instagram and Facebook page, about 2 Jan), the five content-brief answers (SPEC-03 §11), OD-09 ads budget.
+- **Verification:** `bash scripts/ci-local.sh` on this head, output posted on PR #26.
+- **Next:** C0 pieces 2 and 3 (content brief, 2-week calendar) once Himmy answers §11; split T17 to T21 into issues after the core tasks in flight.
+
 ## 2026-12-17 (22:55 IST) · Claude (Originex, Judge pass) · `claude/project-thread-3hj0td`
 
 - **Run:** the 19:13 scheduled run got 403 on this repo, so this pass ran from a thread in the swarm channel (on Himmy's yes). From now on each nightly pass runs in that thread.
