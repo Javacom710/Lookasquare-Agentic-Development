@@ -2,6 +2,15 @@
 
 Durable status record. Conversation history is temporary; this file is not. Newest entry on top.
 
+## 2026-12-17 (16:30 IST) · Claude (Originex) · `claude/project-thread-3hj0td`
+
+- **Swarm Console is live on Cloudflare Pages:** project `swarm-console` (free plan), Git-connected to this repo, production branch `main`, address `https://swarm-console.pages.dev`.
+- **Build settings:** root = repo root, build `npm run build`, output `app/dist`, `NODE_VERSION=22`. Build variables `VITE_SUPABASE_URL` (Mumbai, `ldvtgyfhyoktqjniguyz`) and `VITE_SUPABASE_PUBLISHABLE_KEY` (publishable key, public by design) set for production and preview. No custom domain.
+- **Previews:** every pushed branch gets a preview build on Pages (Cloudflare's default).
+- **Verification:** first production deploy from `f14515e` passed all stages; the page loads in a browser and the system check reads both model keys as present from Mumbai Supabase. The AI test button was not pressed.
+- **Note:** `deploy.yml` still runs `wrangler pages deploy` on merges once Actions is back (OD-08). That would deploy the Console a second time; drop the Pages job from `deploy.yml` then, since Pages now builds `main` itself.
+- **Next:** none for Pages.
+
 ## 2026-12-15 (23:55 IST, live with Himmy) · Claude (Originex) · `claude/T01-setup-and-wiring`
 
 - **T01 done by Originex** (Himmy: "do all the setup, config and code; I only type the secrets"). Codex is told on #1 not to start T01.
