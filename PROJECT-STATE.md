@@ -11,6 +11,37 @@ Durable status record. Conversation history is temporary; this file is not. Newe
 - **Fixed:** OD-09 was used twice, by #22 (Supabase region) and #23 (Meta ad account). On Himmy's word, #22's region decision is now OD-13, since #23 uses OD-09 to OD-12.
 - **Next:** Judge merges #21, #22, #23 and this PR on posted local CI evidence; after Himmy's Cloudflare click, Originex creates `swarm-console`.
 
+## 2026-12-16 (01:30 IST, live) · Claude (Originex) · `claude/project-thread-bfr939`
+
+- **Owner decision (Himmy, 16 Dec 01:12 IST call):** CMO (content, marketing, ads) moves from ~April to January, built in parallel with SPEC-01; build order otherwise kept (OD-10). Spend rule: Originex proposes every budget, each spend waits for Himmy's yes/no (OD-11). New OD-09: Meta ad account + first ads budget.
+- **Changed (docs only):** docs/ROADMAP.md CMO track C0–C3 (20 Dec spec + hand-post calendar, 9 Jan CMO on phone, 12 Jan first ads after his yes) with the Codex risk; SPEC-01 §0 parallel exception; DECISIONS OD-09–OD-11. Plain-language roadmap doc updated to match.
+- **Verification:** `bash scripts/ci-local.sh` (see PR).
+- **Next:** Judge loop writes SPEC-03 CMO v0 + content brief + first 2-week calendar by 20 Dec for Himmy's yes; dispatches CMO tasks to Codex after the shared core tasks from 19 Dec.
+
+## 2026-12-16 (00:40 IST, live with Himmy) · Claude (Originex) · `claude/supabase-wired-2026-12-16`
+
+- **OD-13 done:** Himmy and Claude Duet created the Mumbai project `ldvtgyfhyoktqjniguyz` and deleted Tokyo (`kvloupbqlngzjaebnxnu` is gone).
+- **Verified by Originex:** `swarm_meta` present (RLS on, 1 row); both migrations applied — history versions repaired to `20261215000000` / `20261216000000` to match the repo; `system-check` v4 source identical to the repo, `verify_jwt` on; advisors show only the expected info lint.
+- **Live test:** GET → 200, `GEMINI_API_KEY` and `DEEPINFRA_API_KEY` both present. POST fictional ping → `OK`, Gemini 0.8 s model time.
+- **Next:** Himmy's one Cloudflare→GitHub click; then Originex creates `swarm-console` (Pages, Git integration, env `VITE_SUPABASE_URL`/`VITE_SUPABASE_PUBLISHABLE_KEY` for the Mumbai project) and checks the first build.
+
+## 2026-12-16 (00:20 IST, live with Himmy) · Claude (Originex) · `claude/supabase-wired-2026-12-16`
+
+- **Supabase connected** (Himmy linked the Supabase connector). Project `kvloupbqlngzjaebnxnu` "Lookasquare Agentic Swarm", Postgres 17, status healthy.
+- **Applied:** migration `20261215000000_init` (`swarm_meta`, RLS on) and new `20261216000000_lock_rls_auto_enable` (revokes client access to Supabase's auto-RLS helper; clears security lints 0028/0029). Migration history versions repaired to match the repo filenames, so a later `supabase db push` sees both as applied.
+- **Deployed:** Edge Function `system-check` v1 (`verify_jwt` on). GET → 200, `GEMINI_API_KEY` present. POST fictional ping → `OK` from `gemini-3.5-flash-lite`, 6.1 s (cold start + Tokyo).
+- **Advisors:** only the expected info lint (RLS on `swarm_meta` with no policies — intentional).
+- **Found:** the project is in **Tokyo**, not Mumbai as SPEC-01 says → OD-13. Recreating it in Mumbai was blocked by auto mode; waiting on Himmy.
+- **Cloudflare connected (00:30 IST):** Console build passes with the live Supabase address. Chosen route: Cloudflare Pages Git integration (Cloudflare builds on push to `main`; avoids the Actions block and the two Cloudflare GitHub secrets). Project creation refused until Himmy authorizes GitHub in Cloudflare Pages once (error 8000011).
+- **Next:** OD-13 answer; Himmy's one Cloudflare→GitHub click; then Originex creates `swarm-console` and checks the first build.
+
+## 2026-12-15 (23:35 IST, live with Himmy) · Claude (Originex) · `claude/records-2026-12-15-corrections`
+
+- **Merged #20** (T01 + records) at Himmy's yes, as `f14515e`; closed #19 (superseded).
+- **Owner corrections:** Gemini key = free tier only, no Cloud credit, no billing (SPEC-01 §4/§5, BUILD-CAPACITY-PLAN C3, OD-02 updated). GitHub Actions billing left alone; wait for 1 Jan reset (OD-08 decided).
+- **W1 moved to 5 Jan** (no deploys possible before 1 Jan). **W2 at risk** (Delhi trip from 14 Jan).
+- **Next:** Himmy enters the secrets; Codex takes T02 after 19 Dec; first deploy after 1 Jan.
+
 ## 2026-12-15 (23:55 IST, live with Himmy) · Claude (Originex) · `claude/T01-setup-and-wiring`
 
 - **T01 done by Originex** (Himmy: "do all the setup, config and code; I only type the secrets"). Codex is told on #1 not to start T01.
