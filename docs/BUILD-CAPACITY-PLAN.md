@@ -16,7 +16,7 @@
 | **Google Antigravity** (desktop app + `agy` command line) | Agentic coding with Gemini models; quota refreshes every 5 hours up to a weekly cap. Each account has its own quota | Verified (Google). Users report Pro-model quota running out fast; Flash-class models last longer |
 | **Jules** | Being folded into Antigravity — tasks now draw from the Antigravity quota; Jules is going read-only. **Do not build on Jules** | Verified (Google staff reply, 2 Nov 2026) |
 | **Gemini CLI** | Shut down for AI Pro on 18 Jun 2026. Still works **only with a paid Gemini API key** | Verified |
-| **$10/month Google Cloud credit per account** | Pays for Gemini API calls on the **paid tier**, which does not train on prompts. Claimed inside Google AI Studio | Verified (Google, Nov 2026). Billing-account setup needed; payment method acceptance in India to verify on setup |
+| **$10/month Google Cloud credit per account** | **Not used (owner, 15 Dec):** the Gemini key stays on the free tier with no credit and no billing | Verified (Google, Nov 2026). Billing-account setup needed; payment method acceptance in India to verify on setup |
 | Cost to Himmy | ₹0 extra — Jio offer, free for 18 months **while each SIM stays on a Jio unlimited 5G plan ≥ ₹349** | Verified (Jio). ₹1,950/month is the list value, not what he pays |
 
 **Risk:** this free capacity ends 18 months after each activation. Nothing in the swarm may *depend* on it — the model adapter keeps OpenRouter as the fallback.
@@ -26,7 +26,7 @@
 **Originex call:** each Google account works **one lane** and stays there.
 Reason: rotating several accounts on the same work to get round limits risks breaching Google's terms and losing the accounts; one lane per account also keeps each Antigravity workspace's context clean.
 
-| Account | Lane | Antigravity (build) | $10 Cloud credit (Gemini API) |
+| Account | Lane | Antigravity (build) | Gemini API (free tier) |
 |---|---|---|---|
 | **1** | **Agentic Swarm** | Console screens, tests, seed data, docs | **Swarm runtime** — Shop Desk's model calls on real data (paid tier). Fixes the go-live gate in SPEC-01 §4 without the international card |
 | 2 | Munshi | Bounded Munshi tasks | Overflow: Gemini CLI with API key when Antigravity quota is out |
@@ -70,7 +70,7 @@ The Gemini lane can take a name in the Legends roster whenever Himmy wants; noth
 |---|---|
 | C1 | Add the Gemini lane (Antigravity, Account 1) to the swarm build team with the ownership in §4 |
 | C2 | One Google account per lane (§3); no account rotation on the same work |
-| C3 | Swarm runtime model = Gemini API paid tier on Account 1's credit; OpenRouter stays as backup |
+| C3 | ~~Gemini paid tier on Account 1's credit~~ **Revised 15 Dec (owner):** Gemini API free tier, no credit, no billing, fictional data only; real data → DeepInfra |
 | C4 | Cross-review between Aurelian and Gemini; Originex reviews only security/money diffs + acceptance |
 | C5 | No Jules, no Gemini CLI without an API key |
 | C6 | No new paid subscriptions until the §6 measures say so |
@@ -79,6 +79,6 @@ The Gemini lane can take a name in the Legends roster whenever Himmy wants; noth
 
 1. Note which Gmail is Account 1–4 (tell Originex in chat).
 2. Account 1: install Google Antigravity on the laptop, sign in, open the swarm repo folder.
-3. Account 1: Google AI Studio → claim the monthly Cloud credit → link a billing account → create an API key → store it **only** as a Supabase secret (Aurelian's step list). Report whether the payment-method step accepts your card/UPI.
+3. Account 1: Google AI Studio → create an API key on the free tier (no credit, no billing) → Himmy enters it in Supabase → Edge Functions → Secrets as `GEMINI_API_KEY` (docs/SETUP.md). **Done 15 Dec.**
 4. Accounts 2–4: sign in to Antigravity per lane when that project next needs it — not today.
 5. Copy `AGENTS.md` (draft in this folder) into the repo root when the repo is set up.

@@ -19,6 +19,13 @@ Durable status record. Conversation history is temporary; this file is not. Newe
 - **Cloudflare connected (00:30 IST):** Console build passes with the live Supabase address. Chosen route: Cloudflare Pages Git integration (Cloudflare builds on push to `main`; avoids the Actions block and the two Cloudflare GitHub secrets). Project creation refused until Himmy authorizes GitHub in Cloudflare Pages once (error 8000011).
 - **Next:** OD-13 answer; Himmy's one Cloudflare→GitHub click; then Originex creates `swarm-console` and checks the first build.
 
+## 2026-12-15 (23:35 IST, live with Himmy) · Claude (Originex) · `claude/records-2026-12-15-corrections`
+
+- **Merged #20** (T01 + records) at Himmy's yes, as `f14515e`; closed #19 (superseded).
+- **Owner corrections:** Gemini key = free tier only, no Cloud credit, no billing (SPEC-01 §4/§5, BUILD-CAPACITY-PLAN C3, OD-02 updated). GitHub Actions billing left alone; wait for 1 Jan reset (OD-08 decided).
+- **W1 moved to 5 Jan** (no deploys possible before 1 Jan). **W2 at risk** (Delhi trip from 14 Jan).
+- **Next:** Himmy enters the secrets; Codex takes T02 after 19 Dec; first deploy after 1 Jan.
+
 ## 2026-12-15 (23:55 IST, live with Himmy) · Claude (Originex) · `claude/T01-setup-and-wiring`
 
 - **T01 done by Originex** (Himmy: "do all the setup, config and code; I only type the secrets"). Codex is told on #1 not to start T01.
