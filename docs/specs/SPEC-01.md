@@ -126,13 +126,13 @@ Each record has one home (D1-032). Fields marked † are pick-lists stored per o
 | Repo | Private `Javacom710/Lookasquare-Agentic-Development` (created 22 Oct), cloned outside OneDrive | Already exists per the Nov notes; Aurelian confirms it and reports anything already in it before writing |
 | Agent context | Canonical `AGENTS.md`; `CLAUDE.md` contains `@AGENTS.md`; this spec copied to `docs/specs/SPEC-01.md` | D1-033 |
 | Secrets | Supabase secrets / env only — never in repo, logs or prompts | 13-TECH architecture rules |
-| Model | One low-cost model with structured output. Aurelian runs the 20 test enquiries on 2–3 models and logs accuracy and ₹ per call; Founder approves the pick as part of the release package. **Rev 5 (owner, 15 Dec): Gemini API on the free tier, no billing — fictional (demo org) data only.** **Real customer data: DeepInfra only** (open-weight model; no training, no storage of inputs), **then OpenRouter** as a later option (already funded and attached to Himmy's other autonomous projects; use its credit first, owner 15 Dec), then **OpenRouter**, through the same model adapter. See [BUILD-CAPACITY-PLAN](../BUILD-CAPACITY-PLAN.md). **Go-live gate:** real customer data (org 1) only goes to a paid model route that does not train on inputs; free models and free tiers are for the demo org only | Part 1 R&D method: cheaper models only after passing the same tests; DPDP |
+| Model | One low-cost model with structured output. Aurelian runs the 20 test enquiries on 2–3 models and logs accuracy and ₹ per call; Founder approves the pick as part of the release package. **Rev 5 (owner, 15 Dec): Gemini API on the free tier — no Cloud credit, no billing — for fictional (demo org) data only. Real customer data: DeepInfra only** (open-weight model; no training, no storage of inputs; already funded), OpenRouter as a later option, all through the same model adapter. Enforced in `supabase/functions/_shared/modelRoute.ts` | DPDP; free-tier inputs may be used by Google to improve its products |
 
 ---
 
 ## 5. Spend ceiling (estimates)
 
-- **AI calls:** hard cap ₹500/month for org 1, ₹100/month for the demo org. Expected actual: under ₹200/month at about 10 messages a day — **estimate**, check against the week-1 cost log.
+- **AI calls:** hard cap ₹500/month for org 1 (DeepInfra); demo org on the Gemini free tier costs ₹0. Expected actual: under ₹200/month at about 10 messages a day — **estimate**, check against the week-1 cost log.
 - **Infrastructure:** ₹0 (Supabase free tier, Cloudflare Pages free plan, Web Push free). Any paid upgrade needs Founder approval.
 
 ---
