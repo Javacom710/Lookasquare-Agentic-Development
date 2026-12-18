@@ -2,6 +2,13 @@
 
 Durable status record. Conversation history is temporary; this file is not. Newest entry on top.
 
+## 2026-12-18 (19:20 IST) · Claude (Originex) · `claude/project-thread-mt2jrj`
+
+- **C0 pieces 2 and 3:** content brief v1 (`docs/content/LOOKASQUARE-CONTENT-BRIEF.md`) written from Himmy's SPEC-03 §11 answers (19:03 IST call): IG, FB page, Google Business profile, WhatsApp status (YouTube later); LVT first, plywood and hardware after; stock on hand, own fitting team, area covered, timings, quality assurance and warranties; English + Bengali + Hindi; at least 4 photo pieces + 4 clips a week. First calendar `docs/content/CALENDAR-2026-12-21.md` (21 Dec to 3 Jan, 16 pieces).
+- **Not invented:** handles, phone, map link, localities, timings, LVT brands, price bands and warranty terms are TO FILL in the brief; no post states them. Three extras (free home visit, before/after of real jobs, fitting-time promise) are proposals waiting on his yes.
+- **Verification:** `bash scripts/ci-local.sh` on this head (docs only).
+- **Next:** Himmy approves each piece before it posts; fill the brief's TO FILL list; load the brief into `content_brief` when T17 lands.
+
 ## 2026-12-18 (00:20 IST) · Claude (Originex, Judge) · `claude/project-thread-7md7jr`
 
 - **Owner decision (Himmy, 00:13 IST call):** yes to SPEC-03 rev 2 (M1 to M12) and to merging it, with shop posts kept off the free Gemini key. SPEC-03 marked `APPROVED`; PR #26 merged.
