@@ -19,6 +19,8 @@ Lines marked **TO FILL** are facts Himmy has not given yet. Until he fills them,
 
 Start with four. **YouTube later**, once the content has some traction and the system is ready (Himmy's call).
 
+Setup steps, bios and image sizes for each page: [PAGE-SETUP-PACK.md](PAGE-SETUP-PACK.md).
+
 | Platform | Handle / name | How it is published now | After OD-15 |
 |---|---|---|---|
 | Instagram (professional account) | **TO FILL** | Himmy posts by hand from the approved card | CMO auto-publishes after his approval |
