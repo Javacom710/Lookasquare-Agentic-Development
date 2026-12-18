@@ -15,7 +15,7 @@ Himmy, 16 Dec 01:12 IST: April is too late for content and ads; he needs marketi
 
 | # | What you get | Target | Depends on | Status |
 |---|---|---|---|---|
-| C0 | SPEC-03 CMO v0 written for your yes, with the shop's content brief and a first 2-week post calendar you can post by hand straight away | 20 Dec | Originex only (docs, no Codex) | on track |
+| C0 | SPEC-03 CMO v0 written for your yes, with the shop's content brief and a first 2-week post calendar you can post by hand straight away | 20 Dec | Originex only (docs, no Codex) | on track (18 Dec): SPEC-03 approved and merged (#26); content brief, first 2-week calendar and page setup pack in draft #27 for your yes |
 | C1 | CMO on your phone: it drafts the shop's posts from the calendar, you approve each one and post it yourself | 9 Jan | C0 approved; core T03–T05, T08, T09 (schema, tools, model adapter, loop runner, approval queue); Codex | **at risk** (16 Dec): Codex is the only builder until ~1 Jan and now carries both tracks — see "Codex risk" below |
 | C2 | First paid ads: the CMO drafts the ad, audience and a budget; nothing is spent until you say yes, then you launch it | 12 Jan (before Delhi, 14 Jan) | C1; OD-09 (Meta ad account + budget yes/no) | at risk (follows C1) |
 | C3 | CMO keeps drafting through the Delhi trip; you approve from the phone | 14–31 Jan | C1 | — |

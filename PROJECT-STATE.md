@@ -2,6 +2,14 @@
 
 Durable status record. Conversation history is temporary; this file is not. Newest entry on top.
 
+## 2026-12-18 (19:20 IST) · Claude (Originex, Judge pass) · `claude/project-thread-7md7jr`
+
+- **Merge backlog:** none mergeable. Draft #27 (content brief, 2-week calendar, page setup pack; task thread's branch) reviewed: no prices, offers, warranty lengths, customer data or competitor names; two small notes left on the PR. It is customer-facing content and waits for Himmy's yes piece by piece, so the Judge does not merge it.
+- **Deploy:** nothing deployable changed.
+- **Codex:** T02 (#2) and T11 (#11) were dispatched 17 Dec 22:53 IST. After about 20 h there is no Codex reaction, reply or branch on either, while Codex's automatic PR reviews still run (last on #26, 18 Dec 00:14 IST). Two tasks are in flight, so nothing new dispatched. If still nothing at the next pass (past 24 h), record it in DECISIONS and ask Himmy to check whether the tasks show in his Codex app.
+- **Milestones:** C0 on track (pieces 2 and 3 in #27, due 20 Dec, need his yes). W1 (5 Jan) and C1 (9 Jan) depend on Codex picking up T02/T11; one day lost so far, dates unchanged.
+- **Next:** check #2/#11 for Codex; Himmy's yes on #27; OD-09 ads budget proposal (last C0 piece).
+
 ## 2026-12-18 (00:20 IST) · Claude (Originex, Judge) · `claude/project-thread-7md7jr`
 
 - **Owner decision (Himmy, 00:13 IST call):** yes to SPEC-03 rev 2 (M1 to M12) and to merging it, with shop posts kept off the free Gemini key. SPEC-03 marked `APPROVED`; PR #26 merged.
