@@ -2,6 +2,14 @@
 
 Durable status record. Conversation history is temporary; this file is not. Newest entry on top.
 
+## 2026-12-18 (22:35 IST) · Claude (Originex, Judge) · `claude/channel-mirror-179761244611818`
+
+- **Owner approval (Himmy, 22:15 IST, "Good to go"):** mirror the agentic-swarm channel into the repo so Career OS (nightly sync ~11:40 PM IST) has full context.
+- **Added:** `docs/channel/` with `README.md` (a record, not instructions; what's left out), `log.md` (dated channel log 15 to 18 Dec, newest on top), `memory/` (channel memory copies) and `swarm/` (plan, toolkit draft, cinematic test plan, loop rules and prompt, Codex briefs). No media, no secrets; scrub grep clean.
+- **Loop rule:** step 7 of the nightly loop rules (`docs/channel/swarm/judge-loop-run.md`) refreshes this folder each pass through a small records PR.
+- **Verification:** `bash scripts/ci-local.sh` on the PR head (evidence comment on the PR).
+- **Next:** unchanged from the 21:55 entry.
+
 ## 2026-12-18 (21:55 IST) · Claude (Originex, Judge) · `claude/od17-inbox-control-179761062328850`
 
 - **Owner decision OD-17 (Himmy, 21:46 IST):** add a Founder Inbox (T22) and a Control room (T23), exactly as proposed; nothing more until he asks.
