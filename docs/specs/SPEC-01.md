@@ -74,6 +74,8 @@ Inputs: [00-CURRENT-STATE] (Business KB, OneDrive) · [D1-030 → D1-033, D1-047
 
 Four screens, nothing more in v0:
 
+> **Amended 18 Dec 2026 (OD-17, Himmy's yes):** two additions on top of the four screens: a Founder Inbox "+" on every tab (TASKS T22) and a Founder-only Control room opened from the header (TASKS T23). Nothing else is added.
+
 | Screen | What it does |
 |---|---|
 | **Desk** | Chat box to the Shop Desk agent; record cards with ✅ / ✏️ / ❌ |

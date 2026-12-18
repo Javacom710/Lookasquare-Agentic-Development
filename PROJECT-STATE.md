@@ -2,6 +2,14 @@
 
 Durable status record. Conversation history is temporary; this file is not. Newest entry on top.
 
+## 2026-12-18 (21:55 IST) · Claude (Originex, Judge) · `claude/od17-inbox-control-179761062328850`
+
+- **Owner decision OD-17 (Himmy, 21:46 IST):** add a Founder Inbox (T22) and a Control room (T23), exactly as proposed; nothing more until he asks.
+- **Recorded:** DECISIONS OD-17, TASKS T22/T23 (both 🔒, Codex lane), ROADMAP queue order, SPEC-01 §2-C amendment note.
+- **Queue:** briefs `codex-queue/T22.md` (part A pasted once T03 merges, part B after T05 + T08) and `codex-queue/T23.md` (after T09 + T10). T03 and T06 are still the two in flight.
+- **Open:** the Storage upload size limit for T22 must be checked against the free plan before the brief goes to Codex. C1 (9 Jan) stays at risk.
+- **Next:** Himmy pastes T03 and T06; review their PRs; OD-09 ads budget proposal (due 20 Dec); #27 waits on Himmy's yes.
+
 ## 2026-12-18 · Codex (Aurelian) · `codex/T11-console-shell`
 
 - Extended the Console with Google sign-in through Supabase Auth, a mock operator allow-list, and four routed placeholder screens. Kept System check reachable and preserved the manifest and service worker.
