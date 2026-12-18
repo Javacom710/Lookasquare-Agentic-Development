@@ -8,6 +8,12 @@ Durable status record. Conversation history is temporary; this file is not. Newe
 - Verified OAuth initiation, blocked accounts and tab routing in Vitest. Chromium verified 360 px layouts with fictional sessions, browser back navigation, and installability diagnostics. Live Google sign-in and phone installation remain for release verification.
 - Next: Originex reviews the PR. T02/T08 will supply the production access and data API.
 
+## 2026-12-18 · Codex (Aurelian) · `codex/T02-business-schema`
+
+- Added the T02 business migration with org-scoped contacts, opportunities and pick-lists. Seeded LookaSquare defaults, with only the org record for the fictional demo.
+- Added offline PostgreSQL tests for T2 phone reuse and T12 cross-org isolation, plus allow-list and constraint checks. The suite runs through `bash scripts/ci-local.sh`.
+- Next: Originex reviews RLS and the local CI evidence before merge and deployment.
+
 ## 2026-12-18 (19:20 IST) · Claude (Originex, Judge pass) · `claude/project-thread-7md7jr`
 
 - **Merge backlog:** none mergeable. Draft #27 (content brief, 2-week calendar, page setup pack; task thread's branch) reviewed: no prices, offers, warranty lengths, customer data or competitor names; two small notes left on the PR. It is customer-facing content and waits for Himmy's yes piece by piece, so the Judge does not merge it.
