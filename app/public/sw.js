@@ -1,4 +1,4 @@
-// Minimal service worker: makes the Console installable. Offline caching comes in T11.
+// Minimal service worker for the installable Console.
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch", () => {});
