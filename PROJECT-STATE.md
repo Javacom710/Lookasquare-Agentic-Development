@@ -14,6 +14,16 @@ Durable status record. Conversation history is temporary; this file is not. Newe
 - Added offline PostgreSQL tests for T2 phone reuse and T12 cross-org isolation, plus allow-list and constraint checks. The suite runs through `bash scripts/ci-local.sh`.
 - Next: Originex reviews RLS and the local CI evidence before merge and deployment.
 
+## 2026-12-18 (21:35 IST) · Claude (Originex, Judge) · `claude/project-thread-7md7jr`
+
+- **Codex delivered** T02 (#29) and T11 (#30) from briefs Himmy pasted into the Codex app (`@codex` issue comments are still ignored; stopgap in the loop rules since 19:30 IST).
+- **Reviewed and merged:** #29 at `8db1946` (Originex 🔒 review passed; RLS, grants, composite keys, PGlite tests for T2/T12) → `3fccf12`. #30 at `6b91b15` reviewed (PKCE Google sign-in, mock allow-list, 4 tabs); main merged into it with both PROJECT-STATE entries kept and the lockfile refreshed, local CI passed on `1dc3d3b`, merged → `3a690b7`.
+- **Deployed:** `20261218000000_business_schema` applied to Mumbai (`ldvtgyfhyoktqjniguyz`); history version repaired to the repo filename. Verified: migration list shows all three versions; RLS on for all 8 new tables with their policies; `anon` has no select on them and can't run `current_org_id()`; seeds 2 orgs + 29 pick-list rows, 0 operators/contacts/opportunities; security advisors show only the existing `swarm_meta` info lint. Console redeploys from `main` through Cloudflare Pages.
+- **Release checks for T16:** Supabase Auth must allow Google sign-in only (or require email confirmation) before the first real `operators` row; Google provider + Pages redirect URL; live sign-in and install on Himmy's phone.
+- **Queued for the Codex app:** T03 core schema (`codex-queue/T03.md`) and T06 fictional data + accuracy harness (`codex-queue/T06.md`; Gemini lane offline, so Codex). Issues #3 and #6 noted.
+- **Milestones:** W1 on track (T02 + T11 done). C1 still at risk (needs T03–T05, T08, T09).
+- **Next:** Himmy pastes T03 and T06; review their PRs (T03 🔒); OD-09 ads budget proposal (last C0 piece, due 20 Dec); #27 waits on Himmy's yes.
+
 ## 2026-12-18 (19:20 IST) · Claude (Originex, Judge pass) · `claude/project-thread-7md7jr`
 
 - **Merge backlog:** none mergeable. Draft #27 (content brief, 2-week calendar, page setup pack; task thread's branch) reviewed: no prices, offers, warranty lengths, customer data or competitor names; two small notes left on the PR. It is customer-facing content and waits for Himmy's yes piece by piece, so the Judge does not merge it.
