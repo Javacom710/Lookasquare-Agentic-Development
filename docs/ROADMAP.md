@@ -4,7 +4,7 @@
 
 | # | What you get | Target | Depends on | Status |
 |---|---|---|---|---|
-| W1 | The Swarm Console on your phone, running on fictional demo data | ~~27 Dec~~ **5 Jan** | Himmy's secrets (docs/SETUP.md); Actions back (1 Jan); Codex back (19 Dec) | **moved 15 Dec:** Himmy chose to wait for GitHub Actions' monthly reset (OD-08), so nothing can deploy before 1 Jan. T01 done 15 Dec. **On track (18 Dec):** T02 business database live in Mumbai, T11 sign-in shell merged. **19 Dec:** T03 core database and T06 demo data live (built by Originex on Himmy's word); left: T16 release checks on his phone |
+| W1 | The Swarm Console on your phone, running on fictional demo data | ~~27 Dec~~ **5 Jan** | Himmy's secrets (docs/SETUP.md); Actions back (1 Jan); Codex back (19 Dec) | **moved 15 Dec:** Himmy chose to wait for GitHub Actions' monthly reset (OD-08), so nothing can deploy before 1 Jan. T01 done 15 Dec. **On track (18 Dec):** T02 business database live in Mumbai, T11 sign-in shell merged. **19 Dec:** T03 core database and T06 demo data live (built by Originex on Himmy's word); T22 part A (Founder Inbox "+" and phone share) and T04 tool layer merged and live the same evening; left: T16 release checks on his phone |
 | W2 | Shop Desk live on real shop enquiries: type what came in, tap ✅, get the 9 am digest | 10 Jan | W1, DeepInfra key, OD-06 | **at risk** (15 Dec): only 5 days after W1, and Himmy leaves for Delhi on 14 Jan. If it can't land by 13 Jan it moves to 29 Jan, with W3 after it |
 | W3 | SPEC-01 exit test passed — 14 days of real use, numbers ready for the case study | ~~24 Jan~~ **11 Feb** | W2 | moved 15 Dec: Himmy is in Delhi 14–28 Jan (university immersion), so the 14-day real-use window runs 29 Jan–11 Feb |
 | W4 | SPEC-02 RAIIA starts | after W3 | W3 | — |
@@ -16,7 +16,7 @@ Himmy, 16 Dec 01:12 IST: April is too late for content and ads; he needs marketi
 | # | What you get | Target | Depends on | Status |
 |---|---|---|---|---|
 | C0 | SPEC-03 CMO v0 written for your yes, with the shop's content brief and a first 2-week post calendar you can post by hand straight away | 20 Dec | Originex only (docs, no Codex) | on track (18 Dec): SPEC-03 approved and merged (#26); content brief, first 2-week calendar and page setup pack in draft #27 for your yes; **19 Dec:** first ads budget proposal (OD-09) in draft #34 for your yes, so all C0 pieces are with you |
-| C1 | CMO on your phone: it drafts the shop's posts from the calendar, you approve each one and post it yourself | 9 Jan | C0 approved; core T03–T05, T08, T09 (schema, tools, model adapter, loop runner, approval queue); Codex | **at risk** (16 Dec): Codex is the only builder until ~1 Jan and now carries both tracks — see "Codex risk" below |
+| C1 | CMO on your phone: it drafts the shop's posts from the calendar, you approve each one and post it yourself | 9 Jan | C0 approved; core T03–T05, T08, T09 (schema, tools, model adapter, loop runner, approval queue); Codex | **at risk** (16 Dec): Codex is the only builder until ~1 Jan and now carries both tracks — see "Codex risk" below. **19 Dec:** Originex is building the queued jobs on Himmy's word; T03 and T04 done, T05, T08, T09 left |
 | C2 | First paid ads: the CMO drafts the ad, audience and a budget; nothing is spent until you say yes, then you launch it | 12 Jan (before Delhi, 14 Jan) | C1; OD-09 (Meta ad account + budget yes/no) | at risk (follows C1) |
 | C3 | CMO keeps drafting through the Delhi trip; you approve from the phone | 14–31 Jan | C1 | — |
 
