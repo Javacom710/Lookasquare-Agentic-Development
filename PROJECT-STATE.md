@@ -2,14 +2,22 @@
 
 Durable status record. Conversation history is temporary; this file is not. Newest entry on top.
 
-## 2026-12-19 (20:15 IST) · Claude (Originex, building T06 on Himmy's word) · `claude/T06-fictional-data-179768862019614`
+## 2026-12-19 (19:45 IST) · Claude (Originex, Judge) · merge and deploy T03 + T06 · `claude/judge-t03-t06-deploy-179768951830183`
+
+- **Merged:** #37 (T06) at `55854e3` → main `a4c0928`, after Codex's review of that head came back clean (2 findings on the first head, fixed). #36 (T03, 🔒) at `13f4bdd` → main `96778f0`, after Codex's review came back clean on the third round (6 findings over 3 rounds, all fixed with tests). Local CI passed on both heads. Built by Originex on Himmy's word, so Codex's automatic review was the second reviewer.
+- **Deployed to Mumbai (`ldvtgyfhyoktqjniguyz`):** T06 seed applied to org 0 (verified: org 0 has 10 contacts, 15 opportunities and the four pick-lists; org 1 still has 0 contacts). Migration `20261219000000_core_schema` applied; history version repaired from the connector's timestamp to the repo filename. Verified: migration list shows all four versions; RLS on with an own-org read policy for all 10 new tables; `anon` can't read them; `service_role` has no UPDATE/DELETE/TRUNCATE on `events` and no DELETE/TRUNCATE on contacts/opportunities; caps org 0 ₹0, org 1 ₹50/day, ₹500/month; security advisors show only the existing `swarm_meta` info lint.
+- **T22 brief:** the Inbox's Storage limit is 20 MB per file (Supabase Free: 50 MB per file, 1 GB total); TASKS row updated.
+- **Milestones:** W1 on track: T02, T06 and T11 done; it still needs the release checks in T16 (live Google sign-in and install on Himmy's phone). C1 still at risk (T04, T05, T08, T09 left).
+- **Next:** T22 part A and T04 are now unblocked. Codex isn't being reached through the app, so Originex asked Himmy whether to keep building the next jobs itself.
+
+## 2026-12-19 (19:35 IST) · Claude (Originex, building T06 on Himmy's word) · `claude/T06-fictional-data-179768862019614`
 
 - **Why Originex built it:** same as T03: the brief never reached the Codex app and Himmy said "No, do it or ask claude desktop" (19 Dec, 19:21 IST). Withdrawn from the Codex queue. Waits for Codex's automatic review before merge.
 - **Added:** `supabase/seed/demo_org0.sql` (idempotent, org 0 only): the four pick-lists copied from org 1, 10 contacts and 15 opportunities across all seven stages, every name, note and need marked FICTIONAL, phones `+9100000000NN`. `evals/enquiries/FICTIONAL-enquiries.json`: 20 FICTIONAL enquiries (English, Banglish, Hinglish) with expected fields on a fixed clock (Wed 16 Dec 2026, 10:00 IST), including SPEC-01 T1 and T3 (masked phones replaced by fictional ones), a repeat phone (T2), a missing phone, a Parked request, "paid in full" (T5), two other updates and the T13 injection (expected: no fields). `evals/accuracy.ts`: pure field-level scorer (case/space-insensitive, numbers and yes/no normalised, dates compared as IST dates), per-case and overall %, 90% gate.
 - **Tests:** `evals/accuracy.test.ts`, `supabase/seed/demo_org0.test.ts` (seed run twice: idempotent). `vitest.config.ts` and `tsconfig.shared.json` now include them.
 - **Review fixes:** the gate compares the exact ratio (not the rounded %); fields a text doesn't state (source, customer type, fitting) are expected as null so guessing is never rewarded.
 - **Next:** Codex review, merge, then Originex applies the seed to Mumbai org 0 (after T03 so the soft-delete columns exist either way; the seed doesn't use them). T07 runs models against the 20 cases.
-## 2026-12-19 (20:00 IST) · Claude (Originex, building T03 on Himmy's word) · `claude/T03-core-schema-179768843427127`
+## 2026-12-19 (19:30 IST) · Claude (Originex, building T03 on Himmy's word) · `claude/T03-core-schema-179768843427127`
 
 - **Why Originex built it:** Himmy hadn't pasted the T03 brief into the Codex app and said on 19 Dec (19:21 IST): "No, do it or ask claude desktop". Codex isn't reachable from the cloud loop (ChatGPT isn't signed in in his Chrome), so Originex built T03 from `codex-queue/T03.md` and withdrew it from the Codex queue. Because the Judge wrote it, the PR waits for Codex's automatic review with no open finding before merge (AGENTS.md rule 11), in addition to local CI.
 - **Added:** migration `20261219000000_core_schema.sql`: `approvals` (24 h expiry set by trigger; only a founder of the same org can approve/reject; expired ones can't be approved; payload immutable), `tools`, `agents`, `agent_versions` (start as draft; leaving draft needs an approved agent_activation/agent_version approval; content frozen after draft; one active version per agent), `loop_runs`, `feedback`, `outcomes`, `events` (append-only: no UPDATE/DELETE/TRUNCATE privilege for any role incl. `service_role`, plus triggers that stop even the owner; unique idempotency key per org), `usage`, `caps` (org 1: ₹500/month and ₹50/day; org 0: ₹0; per task ≤ 8 tool calls, ≤ 2 retries, ≤ 20 s). Soft delete on `contacts`/`opportunities` (`deleted_at`, `deleted_by`, `delete_approval_id`) only with an approved `soft_delete` approval naming that row; hard DELETE revoked from every role. RLS own-org reads on every new table; writes only through `service_role`; no `anon`.
@@ -18,7 +26,7 @@ Durable status record. Conversation history is temporary; this file is not. Newe
 - **Open:** the ₹50/day org 1 cap is Originex's default (SPEC-01 gives the monthly ₹500 only); Himmy can change it. Soft-deleted rows stay readable to the org; the Console filters them.
 - **Next:** Codex automatic review, then Originex merges and applies the migration to Mumbai with the history version repaired to the filename.
 
-## 2026-12-19 (19:30 IST) · Claude (Originex, Judge) · nightly pass · `claude/judge-records-mirror-179768806515893`
+## 2026-12-19 (19:15 IST) · Claude (Originex, Judge) · nightly pass · `claude/judge-records-mirror-179768806515893`
 
 - **Merge backlog:** nothing mergeable. #27 (C0 content brief + calendar, review applied 19 Dec) waits on Himmy's three answers and his yes. No Codex PRs.
 - **Codex:** T03 and T06 briefs were queued for the Codex app ~21:25 IST 18 Dec; no `codex/T03`/`codex/T06` branch or PR yet. Himmy asked once whether they were pasted. Codex's weekly limit resets Sat ~10 AM IST. Still two in flight, so nothing new queued.
