@@ -232,6 +232,8 @@ describe("core schema", () => {
 
   it("T10: a version leaves draft only with a Founder approval and is frozen after", () => inTransaction(async () => {
     const founder = await operator(1, "founder@example.test", "founder");
+    // Server code does all of this as service_role, so the test does too.
+    await db.exec("set role service_role");
     const agent = (await db.query<{ id: string }>("insert into agents (org_id, name) values (1, 'Shop Desk') returning id")).rows[0].id;
     const version = (await db.query<{ id: string }>(
       `insert into agent_versions (org_id, agent_id, version, mandate, model, prompt_version)
@@ -254,9 +256,9 @@ describe("core schema", () => {
        values (1, $1, 2, 'FICTIONAL other', 'model-a', 'p1') returning id`, [agent],
     )).rows[0].id;
     const otherApproval = await approval(1, "agent_version", { agent_version_id: other });
-    const decide = (id: string) => asService(() => db.query(
+    const decide = (id: string) => db.query(
       "update approvals set status = 'approved', decided_by = $2, decided_at = now() where id = $1", [id, founder],
-    ));
+    );
     await decide(otherApproval);
     await fails(() => db.query("update agent_versions set status = 'approved', approval_id = $2 where id = $1", [version, otherApproval]), "42501");
 

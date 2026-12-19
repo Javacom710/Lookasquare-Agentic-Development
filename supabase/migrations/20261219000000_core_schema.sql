@@ -42,6 +42,12 @@ as $$
     'caps', caps, 'prompt_version', prompt_version)::text)
 $$;
 
+-- Server code (service_role) inserts agent approvals and promotes versions; both
+-- triggers call this helper, so that role needs the schema and the function.
+revoke all on function swarm_private.agent_version_hash(text, text[], text, jsonb, text) from public;
+grant usage on schema swarm_private to service_role;
+grant execute on function swarm_private.agent_version_hash(text, text[], text, jsonb, text) to service_role;
+
 create function swarm_private.approvals_on_insert()
 returns trigger
 language plpgsql
