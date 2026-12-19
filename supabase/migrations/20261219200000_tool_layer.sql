@@ -199,20 +199,19 @@ begin
     return swarm_private.tool_call_denied(p_org_id, actor, p_tool, p_idempotency_key, run.id, 'retry_cap');
   end if;
 
-  -- ₹ spent: recorded usage plus what running calls reserved (a call stuck for an hour
-  -- stops counting, so a crashed worker can't hold the budget forever).
+  -- ₹ spent: recorded usage plus what every running call reserved, whichever day it
+  -- started (its cost lands when it finishes, so in this period). A call stuck for an
+  -- hour stops counting, so a crashed worker can't hold the budget forever.
   day_start := date_trunc('day', now() at time zone 'Asia/Kolkata') at time zone 'Asia/Kolkata';
   month_start := date_trunc('month', now() at time zone 'Asia/Kolkata') at time zone 'Asia/Kolkata';
   select coalesce(sum(cost_inr) filter (where created_at >= day_start), 0),
          coalesce(sum(cost_inr), 0)
     into spent_day, spent_month
   from public.usage where org_id = p_org_id and created_at >= month_start;
-  select spent_day + coalesce(sum(reserved_inr) filter (where started_at >= day_start), 0),
-         spent_month + coalesce(sum(reserved_inr), 0)
+  select spent_day + coalesce(sum(reserved_inr), 0), spent_month + coalesce(sum(reserved_inr), 0)
     into spent_day, spent_month
   from public.tool_calls
-  where org_id = p_org_id and status = 'running'
-    and started_at >= greatest(month_start, now() - interval '1 hour');
+  where org_id = p_org_id and status = 'running' and started_at >= now() - interval '1 hour';
 
   if spent_month + p_estimated_inr > monthly_cap or (monthly_cap > 0 and spent_month >= monthly_cap) then
     cap_kind := 'monthly';

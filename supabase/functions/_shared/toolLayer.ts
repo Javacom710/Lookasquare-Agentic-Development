@@ -241,7 +241,11 @@ export async function callTool<O = unknown>(
     }
     return { status: "done", callId: begin.call_id, output: result.output as O };
   }
-  const finish: FinishRequest = { orgId: request.orgId, callId: begin.call_id, ok: false, result: error!, latencyMs };
+  // A tool that failed or ran past the deadline may still have been charged (aborting
+  // doesn't undo a provider call), so it keeps the ₹ it reserved; a late result is dropped.
+  const finish: FinishRequest = {
+    orgId: request.orgId, callId: begin.call_id, ok: false, result: error!, costInr: estimatedInr, latencyMs,
+  };
   if (!await record(ledger, finish)) return { status: "unrecorded", callId: begin.call_id, ran: "failed", finish };
   return { status: "failed", callId: begin.call_id, error: error! };
 }

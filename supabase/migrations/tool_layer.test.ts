@@ -213,6 +213,17 @@ describe("tool layer checks (T04)", () => {
       { result: "cap_hit: daily ₹ cap; agents in manual mode" },
       { result: "cap_hit: monthly ₹ cap; agents in manual mode" },
     ]);
+    // Every running call's reservation counts, whenever it started (one from before
+    // midnight IST is charged when it finishes, so today): ₹10 + ₹9.5 already reserved.
+    await db.query("delete from usage where org_id = 1");
+    const fresh = await activeRun(1, ["parse_enquiry"]);
+    const early = await begin(1, fresh.runId, "parse_enquiry", "n1", { inr: 10 });
+    expect(early.decision).toBe("allow");
+    await db.query("update tool_calls set started_at = now() - interval '30 minutes' where idempotency_key = 'n1'");
+    const late = await activeRun(1, ["parse_enquiry"]);
+    expect(await begin(1, late.runId, "parse_enquiry", "n2", { inr: 31 })).toMatchObject({ decision: "manual_mode" });
+    expect((await begin(1, late.runId, "parse_enquiry", "n3", { inr: 30 })).decision).toBe("allow");
+
     // Manual commands don't go through the tool layer and keep working.
     await asService(() => db.query("insert into contacts (org_id, name, phone) values (1, 'FICTIONAL Ravi', '+910000000001')"));
     expect((await db.query("select count(*)::int as n from contacts where org_id = 1")).rows).toEqual([{ n: 1 }]);

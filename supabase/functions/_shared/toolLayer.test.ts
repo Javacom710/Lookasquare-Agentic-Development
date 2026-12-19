@@ -75,7 +75,7 @@ describe("callTool", () => {
     const broken = { ...echo, run: async () => { throw new Error("FICTIONAL secret detail"); } };
     expect(await callTool(new ToolRegistry([broken]), ledger, { ...base, input: { text: "x" } }))
       .toEqual({ status: "failed", callId: "call-1", error: "tool error" });
-    expect(finishes).toEqual([expect.objectContaining({ ok: false, result: "tool error" })]);
+    expect(finishes).toEqual([expect.objectContaining({ ok: false, result: "tool error", costInr: 0.25 })]);
   });
 
   it("stops a tool at the task deadline and aborts it", async () => {
@@ -94,7 +94,8 @@ describe("callTool", () => {
       await vi.advanceTimersByTimeAsync(1_001);
       expect(await pending).toEqual({ status: "failed", callId: "call-1", error: "timed out" });
       expect(aborted).toBe(true);
-      expect(finishes).toEqual([expect.objectContaining({ ok: false, result: "timed out" })]);
+      // It keeps the ₹ it reserved: an aborted provider call may still be charged.
+      expect(finishes).toEqual([expect.objectContaining({ ok: false, result: "timed out", costInr: 0.25 })]);
     } finally {
       vi.useRealTimers();
     }
