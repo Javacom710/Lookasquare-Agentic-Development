@@ -202,6 +202,11 @@ describe("core schema", () => {
             await db.exec("reset role");
     }
 
+    // A row can't be born soft-deleted.
+    await fails(() => asService(() => db.query(
+      "insert into contacts (org_id, phone, deleted_at, deleted_by) values (1, '+12025550125', now(), $1)", [founder],
+    )), "42501");
+
     // Operators can't reach the soft-delete columns at all.
     await operator(1, "op@example.test", "operator");
     await signIn("op@example.test");
@@ -238,20 +243,33 @@ describe("core schema", () => {
     ), "42501");
 
     const pending = await approval(1, "agent_activation", { agent_version_id: version });
-        await fails(() => db.query("update agent_versions set status = 'approved', approval_id = $2 where id = $1", [version, pending]), "42501");
-    
-    // An approval for another version can't release this one.
-    const otherVersion = await approval(1, "agent_version", { agent_version_id: "00000000-0000-4000-8000-0000000000ff" });
-    await asService(() => db.query(
-      "update approvals set status = 'approved', decided_by = $2, decided_at = now() where id = $1", [otherVersion, founder],
-    ));
-    await fails(() => db.query("update agent_versions set status = 'approved', approval_id = $2 where id = $1", [version, otherVersion]), "42501");
+    await fails(() => db.query("update agent_versions set status = 'approved', approval_id = $2 where id = $1", [version, pending]), "42501");
 
-    await db.query("update agent_versions set prompt_version = 'p2' where id = $1", [version]);
-    await asService(() => db.query(
-      "update approvals set status = 'approved', decided_by = $2, decided_at = now() where id = $1", [pending, founder],
+    // An agent approval must name a real draft version of the same org.
+    await fails(() => approval(1, "agent_version", { agent_version_id: "00000000-0000-4000-8000-0000000000ff" }), "42501");
+
+    // An approval for another version can't release this one.
+    const other = (await db.query<{ id: string }>(
+      `insert into agent_versions (org_id, agent_id, version, mandate, model, prompt_version)
+       values (1, $1, 2, 'FICTIONAL other', 'model-a', 'p1') returning id`, [agent],
+    )).rows[0].id;
+    const otherApproval = await approval(1, "agent_version", { agent_version_id: other });
+    const decide = (id: string) => asService(() => db.query(
+      "update approvals set status = 'approved', decided_by = $2, decided_at = now() where id = $1", [id, founder],
     ));
-    await db.query("update agent_versions set status = 'approved', approval_id = $2 where id = $1", [version, pending]);
+    await decide(otherApproval);
+    await fails(() => db.query("update agent_versions set status = 'approved', approval_id = $2 where id = $1", [version, otherApproval]), "42501");
+
+    // Content edited after the Founder approved it voids that approval, even in the same update.
+    await decide(pending);
+    await fails(() => db.query("update agent_versions set prompt_version = 'p2', status = 'approved', approval_id = $2 where id = $1", [version, pending]), "42501");
+    await db.query("update agent_versions set prompt_version = 'p2' where id = $1", [version]);
+    await fails(() => db.query("update agent_versions set status = 'approved', approval_id = $2 where id = $1", [version, pending]), "42501");
+
+    // A fresh approval of the edited draft releases it.
+    const fresh = await approval(1, "agent_version", { agent_version_id: version });
+    await decide(fresh);
+    await db.query("update agent_versions set status = 'approved', approval_id = $2 where id = $1", [version, fresh]);
     await db.query("update agent_versions set status = 'active' where id = $1", [version]);
     await fails(() => db.query("update agent_versions set prompt_version = 'p3' where id = $1", [version]), "42501");
     await fails(() => db.query("update agent_versions set status = 'draft' where id = $1", [version]), "42501");

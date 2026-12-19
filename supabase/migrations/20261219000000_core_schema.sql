@@ -30,6 +30,18 @@ create table public.approvals (
 
 create index approvals_pending_idx on public.approvals (org_id, expires_at) where status = 'pending';
 
+create function swarm_private.agent_version_hash(
+  mandate text, allowed_tools text[], model text, caps jsonb, prompt_version text)
+returns text
+language sql
+immutable
+set search_path = ''
+as $$
+  select md5(jsonb_build_object(
+    'mandate', mandate, 'allowed_tools', to_jsonb(allowed_tools), 'model', model,
+    'caps', caps, 'prompt_version', prompt_version)::text)
+$$;
+
 create function swarm_private.approvals_on_insert()
 returns trigger
 language plpgsql
@@ -39,6 +51,20 @@ begin
   -- Every approval starts pending, so a decision always passes the update guard below.
   if new.status <> 'pending' or new.decided_by is not null or new.decided_at is not null then
     raise exception 'a new approval starts as pending, undecided' using errcode = '42501';
+  end if;
+  -- An agent approval names one draft version and records the hash of the content the
+  -- Founder is shown, so a later edit to that draft voids the approval.
+  if new.kind in ('agent_activation', 'agent_version') then
+    select jsonb_set(new.payload, '{content_hash}', to_jsonb(swarm_private.agent_version_hash(
+             v.mandate, v.allowed_tools, v.model, v.caps, v.prompt_version)))
+      into new.payload
+    from public.agent_versions v
+    where v.id::text = new.payload ->> 'agent_version_id' and v.org_id = new.org_id
+      and v.status = 'draft';
+    if new.payload ->> 'content_hash' is null then
+      raise exception 'an agent approval must name a draft version of the same org'
+        using errcode = '42501';
+    end if;
   end if;
   new.expires_at := new.created_at + interval '24 hours';
   return new;
@@ -141,7 +167,8 @@ create unique index agent_versions_one_active on public.agent_versions (agent_id
 -- New versions start as drafts. Past 'draft' a version's content is frozen (a change
 -- means a new draft version, T10), and leaving 'draft' needs an approved Founder
 -- approval of kind agent_activation or agent_version for the same org whose payload
--- names this exact version ({"agent_version_id": "..."}) (D1-031).
+-- names this exact version ({"agent_version_id": "..."}) and whose recorded content hash
+-- still matches the version's content (D1-031).
 create function swarm_private.agent_versions_guard()
 returns trigger
 language plpgsql
@@ -182,6 +209,8 @@ begin
       where a.id = new.approval_id and a.org_id = new.org_id and a.status = 'approved'
         and a.kind in ('agent_activation', 'agent_version')
         and a.payload ->> 'agent_version_id' = new.id::text
+        and a.payload ->> 'content_hash' = swarm_private.agent_version_hash(
+              new.mandate, new.allowed_tools, new.model, new.caps, new.prompt_version)
     ) then
       raise exception 'agent version % needs an approved Founder approval', old.id
         using errcode = '42501';
@@ -332,7 +361,7 @@ alter table public.contacts
   add column delete_approval_id uuid,
   add foreign key (org_id, deleted_by) references public.operators (org_id, id),
   add foreign key (org_id, delete_approval_id) references public.approvals (org_id, id),
-  add check ((deleted_at is null) = (deleted_by is null and delete_approval_id is null));
+  add check ((deleted_at is null) = (deleted_by is null) and (deleted_at is null) = (delete_approval_id is null));
 
 alter table public.opportunities
   add column deleted_at timestamptz,
@@ -340,7 +369,7 @@ alter table public.opportunities
   add column delete_approval_id uuid,
   add foreign key (org_id, deleted_by) references public.operators (org_id, id),
   add foreign key (org_id, delete_approval_id) references public.approvals (org_id, id),
-  add check ((deleted_at is null) = (deleted_by is null and delete_approval_id is null));
+  add check ((deleted_at is null) = (deleted_by is null) and (deleted_at is null) = (delete_approval_id is null));
 
 -- Setting deleted_at needs an approved soft_delete approval whose payload names this
 -- exact row ({"table": "...", "record_id": "..."}); once set it can't be changed back.
@@ -350,6 +379,12 @@ language plpgsql
 set search_path = ''
 as $$
 begin
+  if tg_op = 'INSERT' then
+    if new.deleted_at is not null or new.deleted_by is not null or new.delete_approval_id is not null then
+      raise exception 'a new % row starts undeleted', tg_table_name using errcode = '42501';
+    end if;
+    return new;
+  end if;
   if old.deleted_at is not null and (
        new.deleted_at is distinct from old.deleted_at
        or new.deleted_by is distinct from old.deleted_by
@@ -371,11 +406,11 @@ end
 $$;
 
 create trigger soft_delete_guard
-before update on public.contacts
+before insert or update on public.contacts
 for each row execute function swarm_private.soft_delete_guard();
 
 create trigger soft_delete_guard
-before update on public.opportunities
+before insert or update on public.opportunities
 for each row execute function swarm_private.soft_delete_guard();
 
 -- Hard deletes (DELETE and TRUNCATE) are gone for every client and server role:
