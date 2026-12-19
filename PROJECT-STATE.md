@@ -2,6 +2,14 @@
 
 Durable status record. Conversation history is temporary; this file is not. Newest entry on top.
 
+## 2026-12-19 (20:15 IST) · Claude (Originex, Judge) · merge and deploy T22 A + T04 · `claude/records-t22a-t04-179769128318093`
+
+- **Merged:** #39 (T22 part A, 🔒) at `2aa8e09` → main `57c4f16`, after 3 Codex review rounds (4 findings, all fixed with tests: share survives sign-in, StrictMode replays and a blocked account; an oversized shared file shows the 20 MB message). #40 (T04, 🔒) at `e0e1202` → main `e7a8d32`, after 4 rounds (6 findings, all fixed with tests: approvals bound to the input hash, finish takes the per-org lock, write-back failures kept apart, failed calls keep their reserved ₹ unless they never started, reservations count across IST day/month). Codex was clean on both final heads; local CI passed on each pushed head. Built by Originex on Himmy's word.
+- **Deployed to Mumbai (`ldvtgyfhyoktqjniguyz`):** `20261219100000_founder_inbox` and `20261219200000_tool_layer`, history versions repaired to the repo filenames. Verified: bucket `references` private, 20 MB, image/video only; 3 own-org policies on `reference_items` and read/upload policies on its Storage folder; `anon` can't read references; clients can update only `status`; `tool_calls` RLS on with an own-org read, no direct writes for any client role or `service_role`; the three tool-call functions execute for `service_role` only. Security advisors show only the existing `swarm_meta` info lint.
+- **Codex queue:** T22 brief marked part A done (part B still waits for T05 and T08).
+- **Milestones:** W1 on track (only the T16 phone checks left). C1 still at risk but closer: T03 and T04 done; T05 (model adapter), T08 (loop runner) and T09 (approval queue) left.
+- **Next:** T05 is now unblocked. The Inbox runs on the mock API until T08 wires real data; the "+" and share target ship with the next Console deploy.
+
 ## 2026-12-19 (20:00 IST) · Claude (Originex, building T04 on Himmy's word) · `claude/T04-tool-layer-17976900312502`
 
 - **Why Originex built it:** same word as T22 part A (coordinator relay 19:43 IST, "Inbox, then the tool layer"). Codex's automatic review is the second reviewer before merge. Built from TASKS T04 and SPEC-01 §2-A4/A6/A7/A8 (no Codex brief existed).
