@@ -2,6 +2,14 @@
 
 Durable status record. Conversation history is temporary; this file is not. Newest entry on top.
 
+## 2026-12-19 (19:45 IST) · Claude (Originex, Judge) · merge and deploy T03 + T06 · `claude/judge-t03-t06-deploy-179768951830183`
+
+- **Merged:** #37 (T06) at `55854e3` → main `a4c0928`, after Codex's review of that head came back clean (2 findings on the first head, fixed). #36 (T03, 🔒) at `13f4bdd` → main `96778f0`, after Codex's review came back clean on the third round (6 findings over 3 rounds, all fixed with tests). Local CI passed on both heads. Built by Originex on Himmy's word, so Codex's automatic review was the second reviewer.
+- **Deployed to Mumbai (`ldvtgyfhyoktqjniguyz`):** T06 seed applied to org 0 (verified: org 0 has 10 contacts, 15 opportunities and the four pick-lists; org 1 still has 0 contacts). Migration `20261219000000_core_schema` applied; history version repaired from the connector's timestamp to the repo filename. Verified: migration list shows all four versions; RLS on with an own-org read policy for all 10 new tables; `anon` can't read them; `service_role` has no UPDATE/DELETE/TRUNCATE on `events` and no DELETE/TRUNCATE on contacts/opportunities; caps org 0 ₹0, org 1 ₹50/day, ₹500/month; security advisors show only the existing `swarm_meta` info lint.
+- **T22 brief:** the Inbox's Storage limit is 20 MB per file (Supabase Free: 50 MB per file, 1 GB total); TASKS row updated.
+- **Milestones:** W1 on track: T02, T06 and T11 done; it still needs the release checks in T16 (live Google sign-in and install on Himmy's phone). C1 still at risk (T04, T05, T08, T09 left).
+- **Next:** T22 part A and T04 are now unblocked. Codex isn't being reached through the app, so Originex asked Himmy whether to keep building the next jobs itself.
+
 ## 2026-12-19 (20:15 IST) · Claude (Originex, building T06 on Himmy's word) · `claude/T06-fictional-data-179768862019614`
 
 - **Why Originex built it:** same as T03: the brief never reached the Codex app and Himmy said "No, do it or ask claude desktop" (19 Dec, 19:21 IST). Withdrawn from the Codex queue. Waits for Codex's automatic review before merge.
