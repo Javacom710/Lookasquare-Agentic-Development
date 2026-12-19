@@ -30,20 +30,24 @@ create table public.approvals (
 
 create index approvals_pending_idx on public.approvals (org_id, expires_at) where status = 'pending';
 
-create function swarm_private.approvals_set_expiry()
+create function swarm_private.approvals_on_insert()
 returns trigger
 language plpgsql
 set search_path = ''
 as $$
 begin
+  -- Every approval starts pending, so a decision always passes the update guard below.
+  if new.status <> 'pending' or new.decided_by is not null or new.decided_at is not null then
+    raise exception 'a new approval starts as pending, undecided' using errcode = '42501';
+  end if;
   new.expires_at := new.created_at + interval '24 hours';
   return new;
 end
 $$;
 
-create trigger approvals_set_expiry
+create trigger approvals_on_insert
 before insert on public.approvals
-for each row execute function swarm_private.approvals_set_expiry();
+for each row execute function swarm_private.approvals_on_insert();
 
 -- Decisions: only pending rows change; only a founder of the same org approves or
 -- rejects; an approval past its 24 h window can only become 'expired' (= rejected).
@@ -136,7 +140,8 @@ create unique index agent_versions_one_active on public.agent_versions (agent_id
 
 -- New versions start as drafts. Past 'draft' a version's content is frozen (a change
 -- means a new draft version, T10), and leaving 'draft' needs an approved Founder
--- approval of kind agent_activation or agent_version for the same org (D1-031).
+-- approval of kind agent_activation or agent_version for the same org whose payload
+-- names this exact version ({"agent_version_id": "..."}) (D1-031).
 create function swarm_private.agent_versions_guard()
 returns trigger
 language plpgsql
@@ -176,6 +181,7 @@ begin
       select 1 from public.approvals a
       where a.id = new.approval_id and a.org_id = new.org_id and a.status = 'approved'
         and a.kind in ('agent_activation', 'agent_version')
+        and a.payload ->> 'agent_version_id' = new.id::text
     ) then
       raise exception 'agent version % needs an approved Founder approval', old.id
         using errcode = '42501';
@@ -372,8 +378,9 @@ create trigger soft_delete_guard
 before update on public.opportunities
 for each row execute function swarm_private.soft_delete_guard();
 
--- Hard deletes are gone for every client and server role: records are only soft-deleted.
-revoke delete on public.contacts, public.opportunities from public, anon, authenticated, service_role;
+-- Hard deletes (DELETE and TRUNCATE) are gone for every client and server role:
+-- records are only soft-deleted.
+revoke delete, truncate on public.contacts, public.opportunities from public, anon, authenticated, service_role;
 
 -- ---------------------------------------------------------------- grants and RLS
 do $$

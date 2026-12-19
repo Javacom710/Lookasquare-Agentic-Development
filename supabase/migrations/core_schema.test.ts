@@ -144,6 +144,12 @@ describe("core schema", () => {
       "select extract(epoch from expires_at - created_at)::int / 3600 as hours from approvals where id = $1", [id],
     )).rows).toEqual([{ hours: 24 }]);
 
+    // An approval can't be born decided, so inserts can't skip the decision checks.
+    await fails(() => asService(() => db.query(
+      `insert into approvals (org_id, kind, payload, requested_by, status, decided_by, decided_at)
+       values (1, 'bulk_edit', '{}', 'FICTIONAL agent', 'approved', $1, now())`, [shopOperator],
+    )), "42501");
+
     for (const decider of [shopOperator, demoFounder]) {
             await fails(() => asService(() => db.query(
         "update approvals set status = 'approved', decided_by = $2, decided_at = now() where id = $1", [id, decider],
@@ -192,6 +198,7 @@ describe("core schema", () => {
     for (const role of ["service_role", "authenticated"]) {
             await db.exec(`set role ${role}`);
       await fails(() => db.query("delete from contacts"), "42501");
+      await fails(() => db.query("truncate contacts cascade"), "42501");
             await db.exec("reset role");
     }
 
@@ -233,6 +240,13 @@ describe("core schema", () => {
     const pending = await approval(1, "agent_activation", { agent_version_id: version });
         await fails(() => db.query("update agent_versions set status = 'approved', approval_id = $2 where id = $1", [version, pending]), "42501");
     
+    // An approval for another version can't release this one.
+    const otherVersion = await approval(1, "agent_version", { agent_version_id: "00000000-0000-4000-8000-0000000000ff" });
+    await asService(() => db.query(
+      "update approvals set status = 'approved', decided_by = $2, decided_at = now() where id = $1", [otherVersion, founder],
+    ));
+    await fails(() => db.query("update agent_versions set status = 'approved', approval_id = $2 where id = $1", [version, otherVersion]), "42501");
+
     await db.query("update agent_versions set prompt_version = 'p2' where id = $1", [version]);
     await asService(() => db.query(
       "update approvals set status = 'approved', decided_by = $2, decided_at = now() where id = $1", [pending, founder],
