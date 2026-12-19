@@ -2,6 +2,8 @@ import { createClient, type Session } from "@supabase/supabase-js";
 import { useEffect, useState } from "react";
 import { tabs, type ConsoleApi, type Tab } from "./api/console";
 import { mockConsoleApi } from "./api/mock";
+import { takeSharedItem, type SharedItem } from "./inbox";
+import { InboxButton } from "./InboxSheet";
 import { readConfig } from "./systemCheck";
 import { SystemCheck } from "./SystemCheckScreen";
 
@@ -13,6 +15,7 @@ const supabase = config
 function readRoute(): Tab | "system-check" {
   const hash = window.location.hash.slice(1);
   if (hash === "system-check") return hash;
+  if (hash === "inbox") return "desk";
   return tabs.find(({ id }) => id === hash)?.id ?? "desk";
 }
 
@@ -57,6 +60,26 @@ function TabScreen({ tab, api }: { tab: Tab; api: ConsoleApi }) {
   );
 }
 
+/**
+ * Reads a waiting "Share to Swarm" item once. It checks the share cache on every
+ * signed-in start, not only when the share URL is present, so a share made while
+ * signed out survives the Google sign-in redirect. A replayed effect (StrictMode)
+ * can't lose it: a read that finds nothing never clears one that found it.
+ */
+function useSharedItem(enabled: boolean) {
+  const [shared, setShared] = useState<SharedItem | null>(null);
+  useEffect(() => {
+    // Only an allowed account takes the share; a blocked or failed check leaves it
+    // waiting for the right account.
+    if (!enabled) return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.has("share-target")) window.history.replaceState(null, "", `${window.location.pathname}#desk`);
+    if (!("caches" in window)) return;
+    void takeSharedItem(window.caches).then((item) => { if (item) setShared(item); }, () => {});
+  }, [enabled]);
+  return [shared, () => setShared(null)] as const;
+}
+
 export function ConsoleSession({
   email, route, onSignOut, busy, api = mockConsoleApi,
 }: {
@@ -67,6 +90,7 @@ export function ConsoleSession({
   api?: ConsoleApi;
 }) {
   const [access, setAccess] = useState<"checking" | "allowed" | "blocked" | "error">("checking");
+  const [shared, clearShared] = useSharedItem(access === "allowed");
 
   useEffect(() => {
     let active = true;
@@ -97,6 +121,7 @@ export function ConsoleSession({
     <>
       <TabScreen key={route} tab={route} api={api} />
       <button className="secondary" onClick={onSignOut} disabled={busy}>Sign out</button>
+      <InboxButton api={api} shared={shared} onSharedUsed={clearShared} />
       <nav className="tab-bar" aria-label="Console">
         {tabs.map(({ id, label }) => (
           <a key={id} href={`#${id}`} aria-current={route === id ? "page" : undefined}>{label}</a>
