@@ -150,6 +150,17 @@ describe("Founder Inbox (T22 part A)", () => {
     expect(window.location.search).toBe("");
   });
 
+  it("leaves a share waiting while a blocked account is signed in", async () => {
+    const store = stubShareCache();
+    window.history.replaceState(null, "", "/?share-target=1#inbox");
+    await act(async () => root.render(createElement(ConsoleSession, {
+      email: "unlisted@example.test", route: "desk", onSignOut() {}, busy: false, api: createMockConsoleApi(),
+    })));
+    await act(async () => { await new Promise((resolve) => setTimeout(resolve, 0)); });
+    expect(container.querySelector("h2")?.textContent).toBe("Account blocked");
+    expect(store.size).toBe(2);
+  });
+
   it("stays closed when nothing was shared", async () => {
     stubShareCache().clear();
     await render();

@@ -66,14 +66,17 @@ function TabScreen({ tab, api }: { tab: Tab; api: ConsoleApi }) {
  * signed out survives the Google sign-in redirect. A replayed effect (StrictMode)
  * can't lose it: a read that finds nothing never clears one that found it.
  */
-function useSharedItem() {
+function useSharedItem(enabled: boolean) {
   const [shared, setShared] = useState<SharedItem | null>(null);
   useEffect(() => {
+    // Only an allowed account takes the share; a blocked or failed check leaves it
+    // waiting for the right account.
+    if (!enabled) return;
     const params = new URLSearchParams(window.location.search);
     if (params.has("share-target")) window.history.replaceState(null, "", `${window.location.pathname}#desk`);
     if (!("caches" in window)) return;
     void takeSharedItem(window.caches).then((item) => { if (item) setShared(item); }, () => {});
-  }, []);
+  }, [enabled]);
   return [shared, () => setShared(null)] as const;
 }
 
@@ -87,7 +90,7 @@ export function ConsoleSession({
   api?: ConsoleApi;
 }) {
   const [access, setAccess] = useState<"checking" | "allowed" | "blocked" | "error">("checking");
-  const [shared, clearShared] = useSharedItem();
+  const [shared, clearShared] = useSharedItem(access === "allowed");
 
   useEffect(() => {
     let active = true;
