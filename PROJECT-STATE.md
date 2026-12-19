@@ -2,6 +2,13 @@
 
 Durable status record. Conversation history is temporary; this file is not. Newest entry on top.
 
+## 2026-12-19 (20:15 IST) · Claude (Originex, building T06 on Himmy's word) · `claude/T06-fictional-data-179768862019614`
+
+- **Why Originex built it:** same as T03: the brief never reached the Codex app and Himmy said "No, do it or ask claude desktop" (19 Dec, 19:21 IST). Withdrawn from the Codex queue. Waits for Codex's automatic review before merge.
+- **Added:** `supabase/seed/demo_org0.sql` (idempotent, org 0 only): the four pick-lists copied from org 1, 10 contacts and 15 opportunities across all seven stages, every name, note and need marked FICTIONAL, phones `+9100000000NN`. `evals/enquiries/FICTIONAL-enquiries.json`: 20 FICTIONAL enquiries (English, Banglish, Hinglish) with expected fields on a fixed clock (Wed 16 Dec 2026, 10:00 IST), including SPEC-01 T1 and T3 (masked phones replaced by fictional ones), a repeat phone (T2), a missing phone, a Parked request, "paid in full" (T5), two other updates and the T13 injection (expected: no fields). `evals/accuracy.ts`: pure field-level scorer (case/space-insensitive, numbers and yes/no normalised, dates compared as IST dates), per-case and overall %, 90% gate.
+- **Tests:** `evals/accuracy.test.ts`, `supabase/seed/demo_org0.test.ts` (seed run twice: idempotent). `vitest.config.ts` and `tsconfig.shared.json` now include them.
+- **Next:** Codex review, merge, then Originex applies the seed to Mumbai org 0 (after T03 so the soft-delete columns exist either way; the seed doesn't use them). T07 runs models against the 20 cases.
+
 ## 2026-12-19 (19:30 IST) · Claude (Originex, Judge) · nightly pass · `claude/judge-records-mirror-179768806515893`
 
 - **Merge backlog:** nothing mergeable. #27 (C0 content brief + calendar, review applied 19 Dec) waits on Himmy's three answers and his yes. No Codex PRs.
