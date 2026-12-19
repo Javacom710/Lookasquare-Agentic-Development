@@ -86,3 +86,45 @@ button:disabled { opacity: 0.5; }
   font-weight: 700;
 }
 :where(a, button):focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+.fab {
+  position: fixed;
+  right: 16px;
+  bottom: calc(76px + env(safe-area-inset-bottom));
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--navy);
+  font-size: 2rem;
+  line-height: 1;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 30%);
+  z-index: 20;
+}
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgb(0 0 0 / 45%);
+  display: flex;
+  align-items: flex-end;
+  z-index: 30;
+}
+.sheet {
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  margin: 0;
+  background: Canvas;
+  border-radius: 16px 16px 0 0;
+}
+.sheet .page-title button { width: auto; padding: 0 16px; }
+.sheet form { display: grid; gap: 12px; }
+.sheet label { display: grid; gap: 4px; }
+.sheet input[type="url"], .sheet textarea { font: inherit; padding: 10px; border-radius: 8px; border: 1px solid color-mix(in srgb, CanvasText 25%, transparent); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; border: 0; padding: 0; margin: 0; }
+.chips legend { margin-bottom: 4px; }
+.chip { display: flex !important; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--gold); }
+.reference-list { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 8px; }
+.reference-list li { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; }
+.reference-list .label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.reference-list .kind, .reference-list .status { font-size: 0.8rem; color: color-mix(in srgb, CanvasText 70%, transparent); }
