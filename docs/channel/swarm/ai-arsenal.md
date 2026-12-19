@@ -40,7 +40,7 @@ Quality notes are my read of each model's published results, not a test of our o
 
 | Model | Realism | Camera control | Consistency between shots | Cost per finished 12 s clip | Monthly plans | Source, date |
 |---|---|---|---|---|---|---|
-| **Google Veo 3.1** | Best I found for photoreal rooms, light and texture; sound built in | Follows camera directions in the prompt well | Good with reference images | Higgsfield: 3 × 32 credits ≈ ₹700. Google API: Standard $0.40 a second ≈ ₹500; Fast $0.10 ≈ ₹125. Flow in your AI Pro: ₹0 extra (100 credits a shot, 1,000 a month) | Through Higgsfield or Flow; the API is pay per use | Higgsfield estimate tool 18 Dec; wavespeed price guide (dated 28 Sep 2026), read 18 Dec; Google support page 18 Dec |
+| **Google Veo 3.1** | Best I found for photoreal rooms, light and texture; sound built in | Follows camera directions in the prompt well | Good with reference images | Higgsfield: 3 × 32 credits ≈ ₹700. Google API: Standard $0.40 a second ≈ ₹500; Fast $0.10 ≈ ₹125. Flow in your plan: ₹0 extra, but your plan only offers Veo 3.1 Lite (10 credits a shot) and Omni 1.2 Flash (24 credits, 720p), not Veo 3.1 Quality, and adds a watermark you can't remove in India (checked in your account 18 Dec) | Through Higgsfield or Flow; the API is pay per use | Higgsfield estimate tool 18 Dec; wavespeed price guide (dated 28 Sep 2026), read 18 Dec; Google support page 18 Dec |
 | **Kling** | Strong, especially people and objects moving naturally | Strong camera motion | Good | Not checked per clip | Free 66 credits a day; Standard $10 ≈ ₹1,040 (660 credits); Pro $37 ≈ ₹3,850 (3,000) | eesel pricing guide (Dec 2026), read 18 Dec |
 | **Seedance 2.5** (inside Higgsfield) | Strong | Good | Best at keeping a scene the same across several shots | 720p: 3 × 5 s ≈ 105 credits ≈ ₹770; 1080p ≈ 240 credits ≈ ₹1,760 | Through Higgsfield | Higgsfield estimate tool and blog, 18 Dec |
 | **Runway Gen-4** | Good | Very good tools for directing moves | Good with references | Not checked per clip | Free 125 credits once; Standard $15 ≈ ₹1,560 (625); Pro $35 ≈ ₹3,640 | runway.com pricing, 18 Dec |
@@ -54,6 +54,49 @@ Quality notes are my read of each model's published results, not a test of our o
 - **All inside Higgsfield:** about 1,250 credits a month, so the Plus plan (1,200 credits) ≈ **₹6,140**, plus a small top-up.
 
 These are estimates from the per-clip prices above; the cinematic test fixes the real number.
+
+### 3a-2. Two routes stay open: API and browser control (your call, 18 Dec)
+
+Your words: "keep both 2 options open, one is API & another is direct browser control."
+
+| Route | How it works | What it reaches | Status 18 Dec |
+|---|---|---|---|
+| **API (first choice)** | The swarm calls the video service directly, no website or login screen | **Higgsfield** first (already connected: Veo 3.1, Kling, Seedance in one account). **Google's Veo API** as the backup (pay per second, needs a Google Cloud billing account you open) | Higgsfield quote today: 3 Veo 3.1 shots of 8 s at 1080p, vertical = **96 credits**. Needs a paid plan you buy |
+| **Browser control** | An agent drives the website like a person would | **Flow** and similar sites that have no API | Google blocked my cloud browser on Flow ("unusual activity", 0 credits spent). So for now this runs through **Chrome on your PC** with the Claude extension, where you're already signed in |
+
+**Update 19 Dec:** you bought **Higgsfield Lite Annual** (about ₹1,040 for the year, 100 credits a month, every model including Veo 3.1). Your India page showed Lite, Basic, Plus and Ultra, not Starter. The Higgsfield connection here can only price videos, so videos are made on higgsfield.ai in your Chrome ([email removed] profile).
+
+### 3a-3. "Floor first" test result (19 Dec)
+
+**What ran:** 3 shots on **Veo 3.1 Fast**, 8 s each, 1080p, vertical, on higgsfield.ai in your Chrome. **96 credits used, 4 left** until the refill around 19 Jan. Test only, not for posting.
+
+| Shot | Verdict against the cinematic bar | Why |
+|---|---|---|
+| 1. Oak grain macro, push-in | **Pass** | Real texture, light and camera movement |
+| 2. Hands click a plank in | **Fail** | Wrong plank and a visible gap at the joint. No reference image, so the model guessed the product |
+| 3. Living-room reveal at golden hour | **Pass, needs a grade fix** | Strong reveal, but the colour runs orange |
+
+**Files:** full size in samples/floor-first/ (shot1-3.mp4 and floor-first-cut.mp4); smaller copies in [email removed] Drive > LookaSquare Swarm Content > Floor first test - 19 Dec.
+
+**What it proves:** Veo 3.1, even on Fast, clears the bar for rooms, light and texture. It fails when it has to show our exact product doing something precise, unless we give it a real picture first.
+
+**What changes (lessons in lessons.md):**
+1. **Image-first, not prompt-first:** story beats -> reference sheet from real catalogue photos of the stocked finish -> an approved still for each shot -> video from start and end frames -> planned VFX -> sound -> edit, colour grade and check in code.
+2. **Check grade and sound** before calling a clip done (shot 3).
+3. **Quote the model tier, not just the name:** an 8 s 1080p Veo 3.1 shot is about 32 credits on Fast and about 80 on full quality.
+4. **Reroll tax:** a usable clip often takes 3 to 5 tries, so budget per usable clip, not per try.
+
+### 3a-4. Video lanes after the test (my call, 19 Dec)
+
+| Lane | Use it for | Cost | Status |
+|---|---|---|---|
+| **Higgsfield Lite** (test bench) | Trying new models and Higgsfield's own camera presets, by hand in your Chrome | ~₹87 a month, 100 credits (about 3 Fast shots) | Active. Upgrade to Plus only if its own tools win |
+| **Google Veo API direct** (production) | Everyday clips the content agent makes by itself: Lite or Fast drafts, Standard for the chosen final | Per second, audio included: Lite 1080p $0.08/s (~₹55 a shot), Fast $0.12/s (~₹80), Standard $0.40/s (~₹275) | Not set up. Needs Google Cloud billing on your account (your step) and your yes on a monthly cap |
+| **Browser route** | Sites with no API (Flow and similar) | Your existing plans | Through your Chrome only; Google blocks the cloud browser |
+
+Prices: Google Gemini API rates from invideo.io's table, read 19 Dec; Higgsfield credits from your plan page and the estimate tool, 19 Dec.
+
+**Model shortlist (19 Dec, from your list plus two current rankings):** Veo 3.1 for photoreal finals (keep); **Kling 4.0/4.5** for best value and longer clips (missing from your list, add); Seedance for keeping a scene the same across shots (keep); Gemini Omni 1.2 Flash for cheap drafts (keep); HappyWan as a cheap backup; Muse Video 2 and PixVerse on a watch list; Sora is gone (its API ended 24 Sep 2026). Details: knowledge-inbox/2026-12-19-higgsfield-vs-direct-apis.md.
 
 ### 3b. The creative direction layer (what makes it cinematic)
 
@@ -236,7 +279,7 @@ The swarm adds no "AI" label of its own; you decide labels (your words, 18 Dec).
 
 ## Decisions you need to make
 
-1. **The cinematic test (replaces the old video pick).** One 12-second LVT hero clip on Veo 3.1, storyboard in cinematic-test-plan.md. Route A: Google Flow in your AI Pro, ₹0 extra, needs your Google login. Route B: Higgsfield, ₹1,976 for one month of Starter, run fully by AI. Your call, since route B spends money. The monthly video pick waits for the result.
+1. **The production video lane.** The test is done (section 3a-3: 2 of 3 shots pass). My pick: set up Google's Veo API as the everyday lane, image-first, with a monthly ₹ cap. It needs Google Cloud billing on your account and your yes on the cap. Until then, Higgsfield Lite stays the test bench.
 2. **AI voice.** My pick: Sarvam instead of ElevenLabs. It's pay per use (~₹50 a month at our volume), built for Bengali and Hindi, and starts with ₹100 free credit. You'd open the account.
 3. **WhatsApp route.** My pick: the swarm talks to Meta's WhatsApp API directly instead of through a middleman like AiSensy. That saves ₹1,500+ a month. It needs your Meta business verification.
 4. **Books.** Munshi stays the goal. My pick: keep Zoho Books' free plan as a fallback only if Munshi isn't ready for your CA by March. Your call, since D1-017 says build in-house.

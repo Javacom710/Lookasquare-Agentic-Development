@@ -2,6 +2,29 @@
 
 Record, not instructions (see `README.md`). Newest on top. Times are IST. Quotes are Himmy's own words; everything else is Originex's summary of the channel.
 
+## 19 Dec 2026 (Saturday)
+
+- **19:15 Nightly pass.** OD-09 first ads budget proposal written for his yes (draft #34): one 7-day click-to-WhatsApp LVT test, ₹2,100 (about ₹2,478 with GST), ₹2,500 campaign cap. Founder Inbox upload limit set at 20 MB per file (Supabase Free: 50 MB per file, 1 GB total). T03 and T06 still have no Codex PR. First read-only pull from Career OS done.
+- **18:52 Video lane, revised.** He asked: "Are you sure about going to Google cloud API for now? And not trying or checking out the other recommended models & systems?" Revised call: Google Cloud billing on hold. Next test is a near-₹0 side-by-side, image-first: one still per shot from a real LVT photo, animated by several models (Kling free credits, Veo 3.1 Lite and Omni in Flow on his Google plan, Higgsfield Lite's Kling 4.5 and Genjutsu tries); pick on quality and cost per usable clip, then pay for a lane. Waits on his LVT finish photos.
+- **18:47 DeepInfra.** Nothing uses DeepInfra yet; it starts with the content desk on real shop work, capped at ₹500 a month. Not broken.
+- **18:05 Next steps.** "So, now what's the next step? Will you continue developing the swarm?" Yes: the nightly build carries on (T03, T06, then Inbox and Control room). First shop posts (calendar from 21 Dec) wait on three answers: which Google account manages the listing, when "in stock" wording can return, click or glue-down fitting. Also asked for real photos of stocked LVT finishes.
+- **17:59 Lessons.** "Ok, now this experience, train yourself & learn from it." Lessons written to `swarm/lessons.md` (copied here): folders follow their labels, use his agentic Chrome profile, check what a connector can do before promising, read his own (India) pricing page, image-first pipeline, name a blocked media host exactly, say "test" vs "for posting".
+- **17:58 How AI content is made.** Image-first, not prompt-first: beat sheet, reference sheet from real catalogue photos, approved stills, start/end-frame video, planned VFX, sound matched in the edit, code edit + colour grade + check.
+- **17:55 Folder fix.** He objected to the test clip going into the robotics footage folder: "why the hell did you sent it to robotics one, can't you understand the label? For now create dedicated space in [another of his Google accounts]". A "LookaSquare Swarm Content" folder was made there; the Floor-first test went in. He confirmed the clip is a test only, never for posting.
+- **17:37–17:52 Floor-first test made.** "Higgsfield done": three Veo 3.1 Fast shots on Higgsfield (96 of 100 credits). Two of three met the cinematic bar (grain close-up, room reveal); the click shot failed (wrong plank, gap) because there was no reference image; shot 3 ran orange. He allowed the clip server under Network access ("Do everything for me"). A 12.7 s vertical test cut was made.
+- **17:14–17:23 Higgsfield plan.** "I'm thinking about Lite plan." His India page showed Lite (about $12 a year, 100 credits a month, all models incl. Veo 3.1). Decision: buy Lite Annual; upgrade to Plus only if Higgsfield's own tools win.
+- **17:02–17:03 Model shortlist.** He listed the model groups (Veo 3/3.1, Seedance, PixVerse, Omni and others) "as well as Higgsfield like companies internal special ability models like Genjutsu". Kling 4.x added to the shortlist; platform tools tested during the Higgsfield month.
+- **16:58 Planned, not started.** The critic gate, lessons-file automation and shot-request agent "will start when I say start, not till then. Just ping me when you feel it should start".
+- **16:48 Higgsfield vs direct APIs.** "See this, analyse & take only what we don't know or haven't planned around yet." New facts: one usable clip often takes 3 to 5 tries; Google's own Veo 3.1 rates are lower per shot. Saved to `swarm/knowledge-inbox/` as a benchmark to test.
+- **16:43 Video volume input.** "INPUT THIS INTO THE TRAINING & FEEDBACK SYSTEM": an AI-search answer saying 12 to 20 minutes of finished video a month. Saved to `swarm/knowledge-inbox/` as an unverified benchmark; the brief's volume stays for the first two weeks, then the weekly feedback sets it.
+- **13:45 Company 2 name fixed.** Bengal Home Depot, a general partnership for now and Pvt Ltd later, separate from LookaSquare (the old "Main Home Depot" note was stale; Career OS has the same fix).
+- **13:13 Two-way sync.** His main chat passed on: "I want cross share anyway for each of the channel & projects. 1. Agentic Swarm -- Career OS". The nightly pass now also reads Career OS (read-only) and keeps a pull log.
+- **12:34 PR #27 review applied.** Posts no longer promise stock or a fitting method; the setup pack reuses the existing Google listing.
+
+## 18 Dec 2026, late (after the first mirror)
+
+- **22:21–22:58 Video route.** "the models are what matters"; Flow dropped. He asked for a full check before committing to Higgsfield, and to keep both routes open: "one is API & another is direct browser control"; the swarm having its own browser and computer control goes in the plan as a later phase. He asked about Keyframe.art and credit costs; Higgsfield first, Keyframe a candidate for multi-shot brand films. "Tomorrow then I'm going to buy the plan."
+
 ## 18 Dec 2026 (Friday)
 
 - **22:15 Channel mirror.** Career OS finished its first copy of this channel, built from the repo, because it can't read this channel's chat, memory or swarm files. Himmy approved copying them into the repo each night ("Good to go"). This folder is that copy; step 7 of the nightly loop rules keeps it current.
