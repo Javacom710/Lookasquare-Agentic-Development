@@ -47,7 +47,7 @@ Shop and trust posts that aren't about one product carry `C0-SHOP`.
 
 ## 4. What sets the shop apart (Himmy, 18 Dec: "all of these are true")
 
-1. **Stock on hand in Durgapur:** the customer sees and takes the product here, no waiting on a city order.
+1. **Stock on hand in Durgapur:** the customer sees and takes the product here, no waiting on a city order. *(Review 19 Dec: posts don't say "in stock" or "take it home", and don't name a fitting method, until the exact product and lot are checked and Himmy clears the wording. Until then they say "see it at the shop" and ask for area, room size and current floor.)*
 2. **Own fitting team:** supply and fitting from one shop.
 3. **Area covered:** Durgapur and nearby (localities TO FILL).
 4. **Clear timings:** the shop is open when it says (timings TO FILL).

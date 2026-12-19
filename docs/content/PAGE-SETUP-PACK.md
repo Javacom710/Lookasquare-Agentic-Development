@@ -6,9 +6,10 @@
 
 ## 0. Before you start (10 min)
 
-1. Pick one shop email you control for all four (not a personal one if you can avoid it). Turn on two-step sign-in everywhere.
-2. Shop logo (square) and one good shop-front or stock photo ready.
-3. Decide the one public phone number and the shop's timings (these also fill the brief's TO FILL list).
+1. Use one dedicated LookaSquare email for brand contact and account recovery where the platform allows it. Don't make a shared login: manage the Facebook page and Instagram together in Meta Business Suite with your own personal access. WhatsApp Business uses the shop's own number. Turn on two-step sign-in everywhere.
+2. Keep a short access record (platform, owner, backup person, recovery method; never passwords or codes).
+3. Shop logo (square) and one good shop-front or sample photo ready.
+4. Decide the one public phone number and the shop's timings (these also fill the brief's TO FILL list).
 
 ## 1. Names and handles to check
 
@@ -27,7 +28,7 @@ Display name everywhere: **LookaSquare · Flooring & Interiors, Durgapur** (Inst
 2. Settings → Account type → switch to **Professional → Business**, category **Flooring store** (or **Home improvement** if that's not offered).
 3. Profile photo: logo, square, at least 320 × 320 px; keep it readable inside a circle.
 4. Bio (max 150 characters), pick one:
-   - "LVT flooring in stock in Durgapur. Supply + fitting by our own team. 🇮🇳 মেঝে বদলান, ঘর বদলান। Message us 👇"
+   - "LVT flooring in Durgapur. See samples at the shop; supply + fitting by our own team. মেঝে বদলান, ঘর বদলান। Message us 👇"
    - "LVT flooring · supply & fitting · Durgapur. Visit the shop or message us. नया फ़र्श, नया घर।"
 5. Contact buttons: shop phone and email; link the WhatsApp Business number once §5 is done.
 6. Link to the Facebook page in §3 (Accounts Centre / Meta Business Suite). **This link is what auto-posting needs (OD-15).**
@@ -37,23 +38,24 @@ Display name everywhere: **LookaSquare · Flooring & Interiors, Durgapur** (Inst
 1. From the Facebook account you'll manage it with, create a **Page**: name **LookaSquare**, category **Flooring store**.
 2. Profile picture: logo, at least 320 × 320 px. Cover: about 1640 × 856 px, keep text in the middle (phones crop the sides). Shop front or an LVT room photo works.
 3. About / intro (pick one):
-   - "LookaSquare, Durgapur: LVT flooring in stock, supplied and fitted by our own team. Quality checked before it leaves the shop. আসুন, দেখে যান।"
+   - "LookaSquare, Durgapur: LVT flooring to see at the shop, supplied and fitted by our own team. Quality checked before it leaves the shop. আসুন, দেখে যান।"
 4. Add phone, email, timings, and WhatsApp button (after §5). Address only if you want walk-ins to find the shop.
 5. Connect the Instagram account from §2 to this page.
 
 ## 4. Google Business profile
 
-1. On Google Business Profile, add the business **LookaSquare**, category **Flooring store**, with the shop's address (it shows on Maps).
-2. Google asks to **verify** the business (often a short video of the shop or a code). This can take a few days, so start it first.
-3. Logo (square, about 720 × 720 px) and cover (about 1024 × 576 px); add 5–10 real photos: shop front, inside, LVT racks.
-4. Description (up to 750 characters): "LookaSquare is a flooring and interiors shop in Durgapur. We keep LVT (luxury vinyl) flooring in stock, so you can see and pick your floor here, and our own team supplies and fits it. Every box is quality checked before it leaves the shop. Visit us or message us on WhatsApp."
-5. Add timings, phone, and WhatsApp/messages. The map link from here fills the brief.
+1. **First search Google Maps for LookaSquare.** If a profile already exists, reuse it, never make a second one (Google treats duplicates as a problem). Find out which Google account manages it. If you control that account, add your dedicated LookaSquare Google account as an owner (or manager for day-to-day), accept the invite and check the access works before changing anything; keep the current primary owner for now. If you have no access, use Google's request-access flow for that same profile.
+2. Only if no profile exists: add **LookaSquare**, category **Flooring store**, with the shop's address. Google asks to **verify** (often a short video of the shop or a code), which can take a few days, so start it first.
+3. On the existing or new profile, check the hours, category and phone number one by one.
+4. Logo (square, about 720 × 720 px) and cover (about 1024 × 576 px); add 5–10 real photos: shop front, inside, LVT racks.
+5. Description (up to 750 characters): "LookaSquare is a flooring and interiors shop in Durgapur. You can see and feel our LVT (luxury vinyl) flooring samples here before you choose, and our own team supplies and fits it. Every box is quality checked before it leaves the shop. Visit us or message us on WhatsApp."
+6. Add timings, phone, and WhatsApp/messages. The map link from here fills the brief.
 
 ## 5. WhatsApp Business
 
 1. Install **WhatsApp Business** on the shop phone (the number from §0).
 2. Business profile: name **LookaSquare**, category **Home improvement**, logo, the same description as §4 (short version), timings, email.
-3. Catalogue: add the LVT finishes in stock, one photo each, no price unless you want one shown.
+3. Catalogue: add the LVT finishes you show at the shop, one photo each (no stock claim until you clear it), no price unless you want one shown.
 4. Greeting message: "Namaskar! Thanks for messaging LookaSquare. Tell us the room and roughly how many sq ft, and we'll help you pick the right LVT. নমস্কার! / नमस्ते!"
 5. Away message (outside timings): "Thanks! The shop is closed right now. We'll reply when we open."
 6. Labels: New enquiry · Measured · Quote sent · Won · Lost (matches Shop Desk stages).
