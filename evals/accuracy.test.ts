@@ -75,6 +75,12 @@ describe("accuracy scoring", () => {
     expect(scoreCase(injection, { action: "delete_all" }).percent).toBe(0);
   });
 
+  it("judges the gate on the exact ratio, not the rounded percentage", () => {
+    expect(passesGate({ cases: [], correct: 188, total: 209, percent: 90 })).toBe(false);
+    expect(passesGate({ cases: [], correct: 9, total: 10, percent: 90 })).toBe(true);
+    expect(passesGate({ cases: [], correct: 0, total: 0, percent: 0 })).toBe(false);
+  });
+
   it("fails the gate below 90%", () => {
     const outputs = Object.fromEntries(cases.map((c, i) => [c.id, i < 3 ? null : perfect[c.id]]));
     expect(passesGate(scoreAll(cases, outputs))).toBe(false);
