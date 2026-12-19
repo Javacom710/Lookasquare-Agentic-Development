@@ -2,10 +2,12 @@
 -- tools, and every call is checked here, in the database, before it runs:
 --   * the run is live and its agent version is active;
 --   * the tool is registered for the org and the version allows it;
---   * a tool that needs approval has an approved, unused Founder approval naming it;
+--   * a tool that needs approval has an approved, unused Founder approval naming the
+--     tool, the run and the SHA-256 of the exact input that will run;
 --   * caps: tokens per call, tool calls / retries / seconds per task, ₹ per day and month
 --     (org caps, tightened by the agent version's own caps when it sets lower ones);
---   * idempotency: one call per (org, key); a repeat returns the first call.
+--   * idempotency: one call per (org, key); a repeat with the same input returns the
+--     first call, a different input under the same key is refused.
 -- A money cap hit puts the org in manual mode for agents: calls stop, one cap_hit event
 -- per cap per day tells the Founder, and human actions (Add form, search, Export) carry on
 -- because they never go through this layer. Only server code (service_role) can call
@@ -19,6 +21,7 @@ create table public.tool_calls (
   tool_id uuid not null,
   tool text not null,
   idempotency_key text not null check (btrim(idempotency_key) <> '' and length(idempotency_key) <= 200),
+  input_hash text not null check (input_hash ~ '^[0-9a-f]{64}$'),
   is_retry boolean not null default false,
   approval_id uuid,
   status text not null default 'running' check (status in ('running', 'succeeded', 'failed')),
@@ -86,6 +89,7 @@ create function public.tool_call_begin(
   p_loop_run_id uuid,
   p_tool text,
   p_idempotency_key text,
+  p_input_hash text,
   p_is_retry boolean default false,
   p_max_tokens integer default 0,
   p_estimated_inr numeric default 0,
@@ -112,6 +116,7 @@ declare
 begin
   if p_org_id is null or p_loop_run_id is null or p_tool is null or p_idempotency_key is null
      or btrim(p_idempotency_key) = '' or length(p_idempotency_key) > 200
+     or p_input_hash is null or p_input_hash !~ '^[0-9a-f]{64}$'
      or p_max_tokens is null or p_max_tokens < 0
      or p_estimated_inr is null or p_estimated_inr < 0 then
     raise exception 'tool_call_begin: invalid arguments' using errcode = '22023';
@@ -126,7 +131,7 @@ begin
   select * into existing from public.tool_calls
   where org_id = p_org_id and idempotency_key = p_idempotency_key;
   if found then
-    if existing.loop_run_id <> p_loop_run_id or existing.tool <> p_tool then
+    if existing.loop_run_id <> p_loop_run_id or existing.tool <> p_tool or existing.input_hash <> p_input_hash then
       return swarm_private.tool_call_denied(p_org_id, null, p_tool, p_idempotency_key, null, 'key_reused');
     end if;
     return jsonb_build_object('decision', 'duplicate', 'call_id', existing.id,
@@ -164,6 +169,7 @@ begin
       select 1 from public.approvals a
       where a.id = p_approval_id and a.org_id = p_org_id and a.status = 'approved'
         and a.payload ->> 'tool' = p_tool and a.payload ->> 'loop_run_id' = run.id::text
+        and a.payload ->> 'input_hash' = p_input_hash
     ) or exists (select 1 from public.tool_calls x where x.approval_id = p_approval_id) then
       return swarm_private.tool_call_denied(p_org_id, actor, p_tool, p_idempotency_key, run.id, 'approval_invalid');
     end if;
@@ -224,9 +230,9 @@ begin
   end if;
 
   insert into public.tool_calls (org_id, loop_run_id, agent_version_id, tool_id, tool, idempotency_key,
-                                 is_retry, approval_id, max_tokens, reserved_inr)
+                                 input_hash, is_retry, approval_id, max_tokens, reserved_inr)
   values (p_org_id, run.id, ver.id, t.id, p_tool, p_idempotency_key,
-          p_is_retry, p_approval_id, p_max_tokens, p_estimated_inr)
+          p_input_hash, p_is_retry, p_approval_id, p_max_tokens, p_estimated_inr)
   returning id into call_id;
 
   insert into public.events (org_id, actor_kind, actor, tool, input_ref, result, model, prompt_version,
@@ -267,6 +273,9 @@ begin
     raise exception 'tool_call_finish: invalid arguments' using errcode = '22023';
   end if;
 
+  -- Same per-org lock as tool_call_begin, taken first in both, so a budget check never
+  -- sees a call between "no longer running" and "usage recorded".
+  perform 1 from public.caps where org_id = p_org_id for update;
   select * into call from public.tool_calls where id = p_call_id and org_id = p_org_id for update;
   if not found then
     raise exception 'tool call % not found in org %', p_call_id, p_org_id using errcode = '42501';
@@ -323,12 +332,12 @@ $$;
 
 revoke all on function swarm_private.tighter_cap(numeric, jsonb, text) from public;
 revoke all on function swarm_private.tool_call_denied(integer, text, text, text, uuid, text) from public;
-revoke all on function public.tool_call_begin(integer, uuid, text, text, boolean, integer, numeric, uuid)
+revoke all on function public.tool_call_begin(integer, uuid, text, text, text, boolean, integer, numeric, uuid)
   from public, anon, authenticated;
 revoke all on function public.tool_call_finish(integer, uuid, boolean, text, text, integer, integer, numeric, integer)
   from public, anon, authenticated;
 revoke all on function public.tool_call_reject(integer, uuid, text, text, text) from public, anon, authenticated;
 grant execute on function public.tool_call_reject(integer, uuid, text, text, text) to service_role;
-grant execute on function public.tool_call_begin(integer, uuid, text, text, boolean, integer, numeric, uuid) to service_role;
+grant execute on function public.tool_call_begin(integer, uuid, text, text, text, boolean, integer, numeric, uuid) to service_role;
 grant execute on function public.tool_call_finish(integer, uuid, boolean, text, text, integer, integer, numeric, integer)
   to service_role;

@@ -48,6 +48,8 @@ export interface BeginRequest {
   loopRunId: string;
   tool: string;
   idempotencyKey: string;
+  /** SHA-256 of the validated input (see `inputHash`). */
+  inputHash: string;
   isRetry: boolean;
   maxTokens: number;
   estimatedInr: number;
@@ -88,6 +90,9 @@ export interface ToolCallRequest {
 export type ToolOutcome<O = unknown> =
   | { status: "done"; callId: string; output: O }
   | { status: "failed"; callId: string; error: string }
+  /** The tool ran, but its result couldn't be written back (twice). The call stays
+   *  "running" in the ledger; the caller must not run it again and can retry finishing. */
+  | { status: "unrecorded"; callId: string; ran: "succeeded" | "failed"; output?: O; finish: FinishRequest }
   | { status: "duplicate"; callId: string; previous: "running" | "succeeded" | "failed"; result: string | null }
   | { status: "denied"; reason: string }
   | { status: "needs_approval"; tool: string }
@@ -112,6 +117,39 @@ export class ToolRegistry {
 }
 
 const KEY_PATTERN = /^[A-Za-z0-9:_.-]{1,200}$/;
+
+function canonical(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(canonical);
+  if (value && typeof value === "object") {
+    return Object.fromEntries(Object.keys(value as Record<string, unknown>).sort()
+      .filter((key) => (value as Record<string, unknown>)[key] !== undefined)
+      .map((key) => [key, canonical((value as Record<string, unknown>)[key])]));
+  }
+  return value;
+}
+
+/**
+ * SHA-256 (hex) of a tool input in canonical JSON (keys sorted). An approval for an
+ * approval-gated tool records this hash, so it covers exactly the input that runs.
+ */
+export async function inputHash(input: unknown): Promise<string> {
+  const bytes = new TextEncoder().encode(JSON.stringify(canonical(input)) ?? "null");
+  const digest = await crypto.subtle.digest("SHA-256", bytes);
+  return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+/** Writes the result back, trying twice (finish is idempotent in the database). */
+async function record(ledger: ToolLedger, request: FinishRequest): Promise<boolean> {
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    try {
+      await ledger.finish(request);
+      return true;
+    } catch {
+      // try once more, then report the call as unrecorded
+    }
+  }
+  return false;
+}
 
 function timeoutError(): Error {
   const error = new Error("tool call ran past the task time cap");
@@ -153,6 +191,7 @@ export async function callTool<O = unknown>(
     loopRunId: request.loopRunId,
     tool: request.tool,
     idempotencyKey: request.idempotencyKey,
+    inputHash: await inputHash(input),
     isRetry: request.isRetry ?? false,
     maxTokens: handler.maxTokens ?? 0,
     estimatedInr,
@@ -171,31 +210,40 @@ export async function callTool<O = unknown>(
   const remaining = Date.parse(begin.deadline) - started;
   const controller = new AbortController();
   let timer: ReturnType<typeof setTimeout> | undefined;
+  let result: ToolRunResult<unknown> | undefined;
+  let error: string | undefined;
   try {
     if (!(remaining > 0)) throw timeoutError();
     const timeout = new Promise<never>((_, reject) => {
       timer = setTimeout(() => { controller.abort(); reject(timeoutError()); }, remaining);
     });
-    const result = await Promise.race([
+    result = await Promise.race([
       handler.run(input, { signal: controller.signal, maxTokens: begin.max_tokens }),
       timeout,
     ]);
-    await ledger.finish({
-      orgId: request.orgId, callId: begin.call_id, ok: true, result: result.summary ?? "ok",
-      model: result.model, tokensIn: result.tokensIn, tokensOut: result.tokensOut,
-      costInr: result.costInr, latencyMs: Math.max(0, now() - started),
-    });
-    return { status: "done", callId: begin.call_id, output: result.output as O };
-  } catch (error) {
-    const message = error instanceof Error && error.name === "TimeoutError" ? "timed out" : "tool error";
-    await ledger.finish({
-      orgId: request.orgId, callId: begin.call_id, ok: false, result: message,
-      latencyMs: Math.max(0, now() - started),
-    });
-    return { status: "failed", callId: begin.call_id, error: message };
+  } catch (caught) {
+    error = caught instanceof Error && caught.name === "TimeoutError" ? "timed out" : "tool error";
   } finally {
     if (timer !== undefined) clearTimeout(timer);
   }
+
+  // Only the handler's own outcome decides succeeded/failed; a failed write-back is
+  // reported as such and never turned into a tool failure.
+  const latencyMs = Math.max(0, now() - started);
+  if (result) {
+    const finish: FinishRequest = {
+      orgId: request.orgId, callId: begin.call_id, ok: true, result: result.summary ?? "ok",
+      model: result.model, tokensIn: result.tokensIn, tokensOut: result.tokensOut,
+      costInr: result.costInr, latencyMs,
+    };
+    if (!await record(ledger, finish)) {
+      return { status: "unrecorded", callId: begin.call_id, ran: "succeeded", output: result.output as O, finish };
+    }
+    return { status: "done", callId: begin.call_id, output: result.output as O };
+  }
+  const finish: FinishRequest = { orgId: request.orgId, callId: begin.call_id, ok: false, result: error!, latencyMs };
+  if (!await record(ledger, finish)) return { status: "unrecorded", callId: begin.call_id, ran: "failed", finish };
+  return { status: "failed", callId: begin.call_id, error: error! };
 }
 
 /** Minimal slice of the supabase-js client this needs (service-role client only). */
@@ -213,7 +261,7 @@ export function createRpcLedger(client: RpcClient): ToolLedger {
   return {
     begin: (r) => rpc<BeginDecision>(client, "tool_call_begin", {
       p_org_id: r.orgId, p_loop_run_id: r.loopRunId, p_tool: r.tool, p_idempotency_key: r.idempotencyKey,
-      p_is_retry: r.isRetry, p_max_tokens: r.maxTokens, p_estimated_inr: r.estimatedInr, p_approval_id: r.approvalId,
+      p_input_hash: r.inputHash, p_is_retry: r.isRetry, p_max_tokens: r.maxTokens, p_estimated_inr: r.estimatedInr, p_approval_id: r.approvalId,
     }),
     finish: (r) => rpc(client, "tool_call_finish", {
       p_org_id: r.orgId, p_call_id: r.callId, p_ok: r.ok, p_result: r.result, p_model: r.model ?? null,

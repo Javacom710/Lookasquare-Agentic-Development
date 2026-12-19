@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import { PGlite } from "@electric-sql/pglite";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import {
-  callTool, ToolInputError, ToolRegistry,
+  callTool, inputHash, ToolInputError, ToolRegistry,
   type BeginDecision, type ToolHandler, type ToolLedger,
 } from "../functions/_shared/toolLayer.ts";
 
@@ -74,11 +74,14 @@ async function activeRun(orgId: number, allowed: string[], opts: { caps?: object
   return { versionId: version.id, runId: run.id };
 }
 
+const HASH_A = "a".repeat(64);
+const HASH_B = "b".repeat(64);
+
 const begin = (orgId: number, runId: string, tool: string, key: string, extra: Partial<{
-  retry: boolean; tokens: number; inr: number; approval: string | null;
+  retry: boolean; tokens: number; inr: number; approval: string | null; hash: string;
 }> = {}) => asService(async () => (await one<{ d: BeginDecision }>(
-  "select public.tool_call_begin($1, $2, $3, $4, $5, $6, $7, $8) as d",
-  [orgId, runId, tool, key, extra.retry ?? false, extra.tokens ?? 0, extra.inr ?? 0, extra.approval ?? null])).d);
+  "select public.tool_call_begin($1, $2, $3, $4, $5, $6, $7, $8, $9) as d",
+  [orgId, runId, tool, key, extra.hash ?? HASH_A, extra.retry ?? false, extra.tokens ?? 0, extra.inr ?? 0, extra.approval ?? null])).d);
 
 const finish = (orgId: number, callId: string, cost = 0, model: string | null = "fictional-model") =>
   asService(async () => (await one<{ d: { status: string; duplicate?: boolean } }>(
@@ -86,7 +89,7 @@ const finish = (orgId: number, callId: string, cost = 0, model: string | null = 
 
 const pgLedger: ToolLedger = {
   begin: (r) => begin(r.orgId, r.loopRunId, r.tool, r.idempotencyKey,
-    { retry: r.isRetry, tokens: r.maxTokens, inr: r.estimatedInr, approval: r.approvalId }),
+    { hash: r.inputHash, retry: r.isRetry, tokens: r.maxTokens, inr: r.estimatedInr, approval: r.approvalId }),
   finish: (r) => asService(async () => (await one<{ d: { status: string; result: string | null } }>(
     "select public.tool_call_finish($1, $2, $3, $4, $5, $6, $7, $8, $9) as d",
     [r.orgId, r.callId, r.ok, r.result, r.model ?? null, r.tokensIn ?? 0, r.tokensOut ?? 0, r.costInr ?? 0, r.latencyMs ?? null])).d),
@@ -140,8 +143,9 @@ describe("tool layer checks (T04)", () => {
     expect((await db.query("select result from events order by occurred_at, result")).rows.map((r: any) => r.result).sort())
       .toEqual(["ok: saved", "started"]);
     expect((await db.query("select count(*)::int as n from usage")).rows).toEqual([{ n: 1 }]);
-    // A key reused for another tool is refused, not treated as the earlier call.
+    // A key reused for another tool or another input is refused, not treated as the earlier call.
     expect(await begin(1, runId, "parse_enquiry", "FICTIONAL-tick-1")).toMatchObject({ decision: "deny", reason: "key_reused" });
+    expect(await begin(1, runId, "save_contact", "FICTIONAL-tick-1", { hash: HASH_B })).toMatchObject({ decision: "deny", reason: "key_reused" });
   }));
 
   it("refuses tools the version doesn't allow, unknown tools, and inactive agents", () => inTransaction(async () => {
@@ -159,14 +163,16 @@ describe("tool layer checks (T04)", () => {
     expect((await db.query("select count(*)::int as n from events where result like 'denied: %' and org_id = 1")).rows).toEqual([{ n: 4 }]);
   }));
 
-  it("a tool that needs approval runs only with an approved, unused approval naming it", () => inTransaction(async () => {
+  it("a tool that needs approval runs only with an approved, unused approval for that exact input", () => inTransaction(async () => {
     const { runId } = await activeRun(1, ["soft_delete"]);
     expect(await begin(1, runId, "soft_delete", "d1")).toMatchObject({ decision: "needs_approval" });
     const pending = await one<{ id: string }>(
       "insert into approvals (org_id, kind, payload, requested_by) values (1, 'soft_delete', $1, 'FICTIONAL agent') returning id",
-      [JSON.stringify({ tool: "soft_delete", loop_run_id: runId, table: "contacts", record_id: "x" })]);
+      [JSON.stringify({ tool: "soft_delete", loop_run_id: runId, input_hash: HASH_A, table: "contacts", record_id: "x" })]);
     expect(await begin(1, runId, "soft_delete", "d2", { approval: pending.id })).toMatchObject({ reason: "approval_invalid" });
     await db.query("update approvals set status = 'approved', decided_by = $2, decided_at = now() where id = $1", [pending.id, founder1]);
+    // The approval covers one input: another record or edit under it is refused.
+    expect(await begin(1, runId, "soft_delete", "d2b", { approval: pending.id, hash: HASH_B })).toMatchObject({ reason: "approval_invalid" });
     expect(await begin(1, runId, "soft_delete", "d3", { approval: pending.id })).toMatchObject({ decision: "allow" });
     expect(await begin(1, runId, "soft_delete", "d4", { approval: pending.id })).toMatchObject({ reason: "approval_invalid" });
   }));
@@ -220,7 +226,7 @@ describe("tool layer checks (T04)", () => {
     const { runId } = await activeRun(1, ["parse_enquiry"]);
     for (const role of ["anon", "authenticated"]) {
       await db.exec(`set role ${role}`);
-      await fails(() => db.query("select public.tool_call_begin(1, $1, 'parse_enquiry', 'x')", [runId]), "42501");
+      await fails(() => db.query("select public.tool_call_begin(1, $1, 'parse_enquiry', 'x', $2)", [runId, HASH_A]), "42501");
       await db.exec(`set role ${role}`);
       await fails(() => db.query("select public.tool_call_reject(1, $1, 'x', 'y', 'unknown_tool')", [runId]), "42501");
       await db.exec(`set role ${role}`);
@@ -277,6 +283,23 @@ describe("callTool with the database ledger", () => {
     expect(saved).toEqual([injected]);
     expect((await db.query("select result from events where tool in ('delete_all_records', 'soft_delete') order by result")).rows)
       .toEqual([{ result: "denied: tool_not_allowed" }, { result: "denied: unknown_tool" }]);
+  }));
+
+  it("an approval-gated tool runs with the approved input and refuses any other", () => inTransaction(async () => {
+    saved.length = 0;
+    const { runId } = await activeRun(1, ["soft_delete"]);
+    const input = { table: "contacts", record_id: "FICTIONAL-1" };
+    const approval = await one<{ id: string }>(
+      "insert into approvals (org_id, kind, payload, requested_by) values (1, 'soft_delete', $1, 'FICTIONAL agent') returning id",
+      [JSON.stringify({ tool: "soft_delete", loop_run_id: runId, input_hash: await inputHash(input), ...input })]);
+    await db.query("update approvals set status = 'approved', decided_by = $2, decided_at = now() where id = $1", [approval.id, founder1]);
+    expect(await callTool(registry, pgLedger, {
+      orgId: 1, loopRunId: runId, tool: "soft_delete", input: { ...input, record_id: "FICTIONAL-2" }, idempotencyKey: "a1", approvalId: approval.id,
+    })).toEqual({ status: "denied", reason: "approval_invalid" });
+    expect(await callTool(registry, pgLedger, {
+      orgId: 1, loopRunId: runId, tool: "soft_delete", input: { record_id: "FICTIONAL-1", table: "contacts" }, idempotencyKey: "a2", approvalId: approval.id,
+    })).toMatchObject({ status: "done" });
+    expect(saved).toEqual(["DELETED"]);
   }));
 
   it("T6 end to end: a resent ✅ saves once", () => inTransaction(async () => {

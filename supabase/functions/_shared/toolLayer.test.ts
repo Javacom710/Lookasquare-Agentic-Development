@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import {
-  callTool, createRpcLedger, ToolInputError, ToolRegistry,
+  callTool, createRpcLedger, inputHash, ToolInputError, ToolRegistry,
   type BeginDecision, type FinishRequest, type ToolHandler, type ToolLedger,
 } from "./toolLayer.ts";
 
@@ -42,7 +42,7 @@ describe("callTool", () => {
       .toEqual({ status: "done", callId: "call-1", output: "FICTIONAL:400" });
     expect(ledger.begin).toHaveBeenCalledWith({
       orgId: 0, loopRunId: base.loopRunId, tool: "echo_text", idempotencyKey: "key-1",
-      isRetry: false, maxTokens: 400, estimatedInr: 0.25, approvalId: null,
+      inputHash: await inputHash({ text: "FICTIONAL" }), isRetry: false, maxTokens: 400, estimatedInr: 0.25, approvalId: null,
     });
     expect(finishes).toEqual([expect.objectContaining({ ok: true, result: "echoed", costInr: 0.1, tokensIn: 3, tokensOut: 4, model: "fictional" })]);
   });
@@ -83,10 +83,14 @@ describe("callTool", () => {
     try {
       const { ledger, finishes } = fakeLedger(allow(Date.now() + 1_000));
       let aborted = false;
+      let startedRun!: () => void;
+      const running = new Promise<void>((resolve) => { startedRun = resolve; });
       const slow = { ...echo, run: (_: unknown, { signal }: { signal: AbortSignal }) => new Promise<never>(() => {
         signal.addEventListener("abort", () => { aborted = true; });
+        startedRun();
       }) };
       const pending = callTool(new ToolRegistry([slow]), ledger, { ...base, input: { text: "x" } });
+      await running;
       await vi.advanceTimersByTimeAsync(1_001);
       expect(await pending).toEqual({ status: "failed", callId: "call-1", error: "timed out" });
       expect(aborted).toBe(true);
@@ -105,6 +109,36 @@ describe("callTool", () => {
   });
 });
 
+describe("recording results", () => {
+  it("retries a failed write-back once and never turns it into a tool failure", async () => {
+    const { ledger } = fakeLedger(allow(Date.now() + 5_000));
+    const finish = vi.mocked(ledger.finish);
+    finish.mockRejectedValueOnce(new Error("network"));
+    expect(await callTool(new ToolRegistry([echo]), ledger, { ...base, input: { text: "x" } }))
+      .toEqual({ status: "done", callId: "call-1", output: "x:400" });
+    expect(finish).toHaveBeenCalledTimes(2);
+    expect(finish.mock.calls.every(([request]) => request.ok && request.costInr === 0.1)).toBe(true);
+  });
+
+  it("reports a successful call it couldn't record, with its accounting, as unrecorded", async () => {
+    const { ledger } = fakeLedger(allow(Date.now() + 5_000));
+    vi.mocked(ledger.finish).mockRejectedValue(new Error("network"));
+    expect(await callTool(new ToolRegistry([echo]), ledger, { ...base, input: { text: "x" } })).toEqual({
+      status: "unrecorded", callId: "call-1", ran: "succeeded", output: "x:400",
+      finish: expect.objectContaining({ ok: true, costInr: 0.1, tokensIn: 3, tokensOut: 4 }),
+    });
+  });
+});
+
+describe("inputHash", () => {
+  it("ignores key order and changes with any value", async () => {
+    const a = await inputHash({ table: "contacts", ids: [1, 2], meta: { b: 1, a: 2 } });
+    expect(a).toMatch(/^[0-9a-f]{64}$/);
+    expect(await inputHash({ meta: { a: 2, b: 1 }, ids: [1, 2], table: "contacts" })).toBe(a);
+    expect(await inputHash({ table: "contacts", ids: [2, 1], meta: { b: 1, a: 2 } })).not.toBe(a);
+  });
+});
+
 describe("ToolRegistry", () => {
   it("rejects bad and repeated names", () => {
     expect(() => new ToolRegistry([{ ...echo, name: "Drop Table;" }])).toThrow(/bad tool name/);
@@ -118,9 +152,9 @@ describe("createRpcLedger", () => {
       ? { data: null, error: { message: "denied" } }
       : { data: { decision: "deny", reason: "unknown_tool" }, error: null });
     const ledger = createRpcLedger({ rpc });
-    await ledger.begin({ orgId: 1, loopRunId: "r", tool: "t", idempotencyKey: "k", isRetry: true, maxTokens: 9, estimatedInr: 0.5, approvalId: null });
+    await ledger.begin({ orgId: 1, loopRunId: "r", tool: "t", idempotencyKey: "k", inputHash: "h", isRetry: true, maxTokens: 9, estimatedInr: 0.5, approvalId: null });
     expect(rpc).toHaveBeenCalledWith("tool_call_begin", {
-      p_org_id: 1, p_loop_run_id: "r", p_tool: "t", p_idempotency_key: "k",
+      p_org_id: 1, p_loop_run_id: "r", p_tool: "t", p_idempotency_key: "k", p_input_hash: "h",
       p_is_retry: true, p_max_tokens: 9, p_estimated_inr: 0.5, p_approval_id: null,
     });
     await expect(ledger.finish({ orgId: 1, callId: "c", ok: true, result: "ok" })).rejects.toThrow("tool_call_finish failed: denied");
