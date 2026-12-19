@@ -2,6 +2,13 @@
 
 Durable status record. Conversation history is temporary; this file is not. Newest entry on top.
 
+## 2026-12-19 (19:55 IST) · Claude (Originex, building T22 part A on Himmy's word) · `claude/T22A-founder-inbox-179768962610875`
+
+- **Why Originex built it:** Himmy's "No, do it or ask claude desktop" (19 Dec, 19:21 IST) covers the queued Codex jobs; the coordinator relayed at 19:43 IST to keep building them here (Inbox, then the tool layer). Codex's automatic review is the second reviewer before merge.
+- **Added:** migration `20261219100000_founder_inbox.sql`: `reference_items` (link, image, video, idea, social page, post; note, tags, use-for, status; unique idempotency key per org; per-kind checks; storage paths must sit in the row's own org folder). Clients can read own-org rows, insert their own (status `new`, no summary) and only archive; no client edit or delete; archived rows stay archived. Each save and archive writes one `events` row (`save_reference`, `archive_reference`) through a trigger. Private Storage bucket `references` (20 MB, photos and videos only) with own-org read and upload policies on the org folder. Console: a "+" on every tab opens the Inbox sheet (link, photo/video up to 20 MB, note, use-for chips style/hook/topic/competitor, list with status); one key per draft so a double tap saves once; the mock API stores items in memory (real data wiring comes with T08). PWA `share_target` (POST `/share-target`), handled by `sw.js`, which keeps the shared item in a private cache and opens the sheet prefilled, then clears it.
+- **Tests:** `supabase/migrations/founder_inbox.test.ts` (PGlite: double save makes one row and one event; archive only; per-kind checks; T12 isolation incl. Storage and `anon`; bucket limits). `app/src/inbox.test.ts` (jsdom: "+" on every tab, double tap saves once, 21 MB file rejected, share-target prefill, link classification). FICTIONAL data only.
+- **Next:** local CI, Codex review, merge, apply the migration to Mumbai and check the bucket and advisors. Part B (reference reader) waits for T05 and T08. Then T04.
+
 ## 2026-12-19 (19:45 IST) · Claude (Originex, Judge) · merge and deploy T03 + T06 · `claude/judge-t03-t06-deploy-179768951830183`
 
 - **Merged:** #37 (T06) at `55854e3` → main `a4c0928`, after Codex's review of that head came back clean (2 findings on the first head, fixed). #36 (T03, 🔒) at `13f4bdd` → main `96778f0`, after Codex's review came back clean on the third round (6 findings over 3 rounds, all fixed with tests). Local CI passed on both heads. Built by Originex on Himmy's word, so Codex's automatic review was the second reviewer.
