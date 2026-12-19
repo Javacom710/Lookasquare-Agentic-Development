@@ -10,6 +10,6 @@
     "skipLibCheck": true,
     "types": []
   },
-  "include": ["supabase/functions/_shared/**/*.ts"],
-  "exclude": ["supabase/functions/_shared/**/*.test.ts"]
+  "include": ["supabase/functions/_shared/**/*.ts", "evals/**/*.ts"],
+  "exclude": ["supabase/functions/_shared/**/*.test.ts", "evals/**/*.test.ts"]
 }
