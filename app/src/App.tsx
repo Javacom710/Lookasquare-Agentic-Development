@@ -60,16 +60,19 @@ function TabScreen({ tab, api }: { tab: Tab; api: ConsoleApi }) {
   );
 }
 
-/** Reads a "Share to Swarm" item once, when the share target opened the Console. */
+/**
+ * Reads a waiting "Share to Swarm" item once. It checks the share cache on every
+ * signed-in start, not only when the share URL is present, so a share made while
+ * signed out survives the Google sign-in redirect. A replayed effect (StrictMode)
+ * can't lose it: a read that finds nothing never clears one that found it.
+ */
 function useSharedItem() {
   const [shared, setShared] = useState<SharedItem | null>(null);
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    if (!params.has("share-target") || !("caches" in window)) return;
-    let active = true;
-    void takeSharedItem(window.caches).then((item) => { if (active) setShared(item); }, () => {});
-    window.history.replaceState(null, "", `${window.location.pathname}#desk`);
-    return () => { active = false; };
+    if (params.has("share-target")) window.history.replaceState(null, "", `${window.location.pathname}#desk`);
+    if (!("caches" in window)) return;
+    void takeSharedItem(window.caches).then((item) => { if (item) setShared(item); }, () => {});
   }, []);
   return [shared, () => setShared(null)] as const;
 }

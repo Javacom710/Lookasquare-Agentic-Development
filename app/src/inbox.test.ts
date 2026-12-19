@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 // FICTIONAL data only.
-import { act, createElement } from "react";
+import { act, createElement, StrictMode } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ConsoleSession } from "./App";
@@ -31,11 +31,29 @@ function fileOf(name: string, type: string, size: number): File {
   return file;
 }
 
-async function render(api = createMockConsoleApi(), route: (typeof tabs)[number]["id"] = "desk") {
-  await act(async () => root.render(createElement(ConsoleSession, {
+async function render(api = createMockConsoleApi(), route: (typeof tabs)[number]["id"] = "desk", strict = false) {
+  const session = createElement(ConsoleSession, {
     email: "operator@example.test", route, onSignOut() {}, busy: false, api,
-  })));
+  });
+  await act(async () => root.render(strict ? createElement(StrictMode, null, session) : session));
   return api;
+}
+
+function stubShareCache() {
+  const store = new Map<string, Response>();
+  store.set("/shared/fields", new Response(JSON.stringify({ title: "FICTIONAL reel", text: "Look https://youtu.be/FICTIONAL2", url: "" })));
+  store.set("/shared/file", new Response("x", {
+    headers: { "content-type": "image/png", "x-file-name": encodeURIComponent("FICTIONAL shot.png") },
+  }));
+  vi.stubGlobal("caches", {
+    async open() {
+      return {
+        async match(key: string) { return store.get(key)?.clone(); },
+        async delete(key: string) { return store.delete(key); },
+      };
+    },
+  });
+  return store;
 }
 
 async function openSheet() {
@@ -115,29 +133,28 @@ describe("Founder Inbox (T22 part A)", () => {
     expect((await api.listReferences())[0]).toMatchObject({ kind: "image", label: "FICTIONAL-floor.jpg" });
   });
 
-  it("opens prefilled from a phone share", async () => {
-    const store = new Map<string, Response>();
-    store.set("/shared/fields", new Response(JSON.stringify({ title: "FICTIONAL reel", text: "Look https://youtu.be/FICTIONAL2", url: "" })));
-    store.set("/shared/file", new Response("x", {
-      headers: { "content-type": "image/png", "x-file-name": encodeURIComponent("FICTIONAL shot.png") },
-    }));
-    vi.stubGlobal("caches", {
-      async open() {
-        return {
-          async match(key: string) { return store.get(key)?.clone(); },
-          async delete(key: string) { return store.delete(key); },
-        };
-      },
-    });
-    window.history.replaceState(null, "", "/?share-target=1#inbox");
-    await render();
-    await act(async () => { await Promise.resolve(); });
+  it.each([
+    ["from the share URL", "/?share-target=1#inbox", false],
+    ["after the sign-in redirect dropped the share URL", "/#desk", false],
+    ["under StrictMode's replayed effects", "/?share-target=1#inbox", true],
+  ])("opens prefilled from a phone share %s", async (_case, url, strict) => {
+    const store = stubShareCache();
+    window.history.replaceState(null, "", url);
+    await render(createMockConsoleApi(), "desk", strict);
+    await act(async () => { await new Promise((resolve) => setTimeout(resolve, 0)); });
     expect(container.querySelector('[role="dialog"]')).toBeTruthy();
     expect(container.querySelector<HTMLInputElement>('input[name="url"]')!.value).toBe("https://youtu.be/FICTIONAL2");
     expect(container.querySelector<HTMLTextAreaElement>('textarea[name="note"]')!.value).toBe("FICTIONAL reel\nLook https://youtu.be/FICTIONAL2");
     expect(container.querySelector('[data-testid="chosen-file"]')?.textContent).toBe("FICTIONAL shot.png");
     expect(store.size).toBe(0);
     expect(window.location.search).toBe("");
+  });
+
+  it("stays closed when nothing was shared", async () => {
+    stubShareCache().clear();
+    await render();
+    await act(async () => { await new Promise((resolve) => setTimeout(resolve, 0)); });
+    expect(container.querySelector('[role="dialog"]')).toBeNull();
   });
 });
 
