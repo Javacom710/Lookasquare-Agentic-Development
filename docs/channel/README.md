@@ -10,11 +10,11 @@ Himmy approved this mirror on 18 Dec 2026, 22:15 IST ("Good to go"). The nightly
 |---|---|
 | `log.md` | Dated running log of the channel, newest on top: Himmy's decisions (short quotes in his words), what was built, merged, deployed or tested, and open questions. Written as a summary, not a raw dump. |
 | `memory/` | Word-for-word copies of the channel's memory files (`MEMORY.md` and older log files). |
-| `swarm/` | Copies of the channel's swarm working files: the plain-language plan, the AI toolkit (`ai-arsenal.md`, a DRAFT until Himmy approves it), the cinematic test plan, the nightly loop's rules and prompt, and the Codex briefs queued for the Codex app. |
+| `swarm/` | Copies of the channel's swarm working files: the plain-language plan, the AI toolkit (`ai-arsenal.md`, a DRAFT until Himmy approves it), the cinematic test plan, the nightly loop's rules and prompt, the Codex briefs queued for the Codex app, the swarm's lessons file (`lessons.md`) and the knowledge inbox (`knowledge-inbox/`: inputs Himmy sent for the training and feedback system, kept as unverified benchmarks). |
 
 ## What's left out on purpose
 
 - Media samples (images and clips under `swarm/samples/` in the channel).
-- Anything secret: keys, tokens, sign-in or approval codes, passwords, phone numbers, email addresses, account or card numbers, ID numbers.
+- Anything secret: keys, tokens, sign-in or approval codes, passwords, phone numbers, email addresses (shown as `[email removed]` in copies), account or card numbers, ID numbers.
 - Personal asides about other people, and anything about Himmy's health or money that isn't swarm business.
 - Real shop customer data (AGENTS.md rule 8).

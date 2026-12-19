@@ -139,8 +139,8 @@ Getting there takes two things: a top video model (Veo 3.1 leads for photoreal r
 ### Phases
 
 1. **Phase 0, done 18 Dec:** free samples made with Canva and ffmpeg. You rejected them as not good enough, which set the bar above.
-2. **Phase 1, the cinematic test (waits for your yes):** one 12-second LVT hero clip, "Floor first", on Veo 3.1. Route A: Google Flow in your AI Pro, ₹0 extra, needs your Google login. Route B: Higgsfield, ₹1,976 for one month of Starter, run fully by AI. Storyboard and costs: cinematic-test-plan.md.
-3. **Phase 2, if the test passes:** a monthly video route with a ₹ cap for your yes. Estimates for ~17 clips a month: about ₹1,976 (Flow plus Higgsfield Starter), ₹3,600 (Google's API, pay per use, no login needed day to day) or ₹6,140 (all in Higgsfield Plus). Plus AI voice (Sarvam, pay per use).
+2. **Phase 1, the cinematic test, done 19 Dec:** "Floor first", 3 shots on Veo 3.1 Fast through Higgsfield Lite (bought by you 19 Dec), made in your Chrome. 96 of 100 credits used. **2 of 3 shots pass:** the grain macro and the room reveal (which needs a colour fix). The plank-click shot fails (wrong plank, visible gap) because there was no reference image. Lesson: every product shot starts from a real catalogue photo and an approved still. Details in the toolkit, section 3a-3. Test only, not for posting.
+3. **Phase 2, next:** the production lane is Google's Veo API direct (cheap drafts, quality finals, image-first), with a monthly ₹ cap for your yes. It needs Google Cloud billing on your account. Higgsfield Lite stays the test bench. Plus AI voice (Sarvam, pay per use).
 4. **Phase 3, after ~4 weeks of numbers:** the content agent calls the video service by itself under the approved cap. That changes the content plan, so it waits for your yes.
 
 ### Every kind of content (your end goal, 18 Dec)
@@ -158,11 +158,23 @@ You want the swarm to make every kind of video (sales, educational, animation, 3
 2. **Strangers would pay:** this same pipeline is what you'd sell to other Durgapur shops, so the shop is the proof.
 3. **Traffic:** makeover and before/after reels are what home-décor accounts lean on for reach (my read, not yet measured for your shop).
 
+## 8b. DRAFT: the swarm's own browser and computer control (later phase, not built now)
+
+**Your idea (18 Dec):** "the swarm should have it's own browser & computer control" for all its features, so it can work sites and apps that have no API, the way a person would.
+
+**My call, to keep scope down:** build it only when a money-making workflow needs it. Until then, the swarm uses what already exists, in this order:
+1. **Connectors and APIs** (Higgsfield, Google, Meta, WhatsApp): fastest, cheapest and hardest to block.
+2. **Chrome on your PC** with the Claude extension, for sites with no API where you're already signed in.
+3. **A hosted browser agent of its own:** built later, once a revenue workflow needs a site with no API and your Chrome can't cover it.
+
+**Known risk:** big sites like Google block automated cloud browsers (it happened on Flow, 18 Dec). A hosted browser may need a residential connection or your own PC to work, so it's never the only route for a job that sells.
+
 ## 9. Where "AI does it" isn't possible yet, and what it takes
 
 | Job | Why not yet | What it takes |
 |---|---|---|
 | Photos and videos | No tool plugged in | Section 8: cinematic test first, then a monthly route |
+| Sites with no API (Flow, some portals) | The swarm has no browser of its own; Google blocks cloud browsers | Section 8b: your Chrome now, its own browser later when a revenue job needs it |
 | Replying to customers on WhatsApp | Needs WhatsApp's business service through Meta, with per-message fees, and customers' opt-in | A later plan + your yes on cost |
 | AI follow-up calls | Needs a voice AI service and a registered business number; Indian rules require saying it's an AI and skipping "do not disturb" numbers | A later plan + your yes on cost |
 | WhatsApp status posts | No posting door for apps | One tap by you, or later the swarm posts through Chrome on your PC |
@@ -185,11 +197,12 @@ You want the swarm to make every kind of video (sales, educational, animation, 3
 - Console live as a shell.
 - Shop Desk plan approved (13 Dec). Content plan approved (18 Dec).
 - Drafted, waiting on you: shop content brief, 16-post calendar, page setup steps for Instagram, Facebook, Google Business and WhatsApp.
+- Cinematic test done (19 Dec): 2 of 3 shots pass; image-first pipeline written into lessons.md.
 - Codex has the first two jobs (shop database and Console screens); it hadn't started them as of today's build pass.
 
 ## 12. Waiting on you
 
-1. **Media (section 8):** the cinematic test clip: Google Flow (₹0 extra, your login) or Higgsfield (₹1,976), or not yet?
+1. **Media (section 8):** set up Google Cloud billing for the Veo API lane and approve a monthly ₹ cap, or not yet? Real photos of the LVT finishes the shop stocks would let the next test start image-first.
 2. **No hires:** confirm "no employees" replaces the sales consultant and design assistant in the 21 Nov plan, and whether your parents' 7 Oct roles still hold.
 3. **Shop brief blanks:** page handles, shop phone, map link, timings, areas, LVT ranges in stock, prices to show, warranty terms.
 4. **Three extras:** free home visit, before/after of real jobs, fitting-time promise. Add or not?

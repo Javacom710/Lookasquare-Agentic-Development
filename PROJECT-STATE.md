@@ -2,6 +2,19 @@
 
 Durable status record. Conversation history is temporary; this file is not. Newest entry on top.
 
+## 2026-12-19 (19:30 IST) · Claude (Originex, Judge) · nightly pass · `claude/judge-records-mirror-179768806515893`
+
+- **Merge backlog:** nothing mergeable. #27 (C0 content brief + calendar, review applied 19 Dec) waits on Himmy's three answers and his yes. No Codex PRs.
+- **Codex:** T03 and T06 briefs were queued for the Codex app ~21:25 IST 18 Dec; no `codex/T03`/`codex/T06` branch or PR yet. Himmy asked once whether they were pasted. Codex's weekly limit resets Sat ~10 AM IST. Still two in flight, so nothing new queued.
+- **T22 brief:** Founder Inbox per-file limit set to 20 MB (bucket `file_size_limit` too). Verified 19 Dec on supabase.com docs: Free plan max 50 MB per file, 1 GB storage total.
+- **Own work (C0):** OD-09 ads budget proposal in draft #34 for Himmy's yes (owner gate: money; not merged by Originex): one 7-day click-to-WhatsApp LVT test, ₹2,100 + GST, ₹2,500 campaign cap, stop rule; numbers marked verified/estimate/unknown. DECISIONS OD-09 marked PROPOSED on that branch.
+- **Channel mirror (loop step 7):** `docs/channel/` refreshed: 19 Dec log section, memory copy (Company 2 now Bengal Home Depot), swarm files plus `lessons.md` and `knowledge-inbox/`. Email addresses redacted; scrub grep clean; no media.
+- **Career OS pull (loop step 8):** first read-only pull into the channel's `career-os/memory/career-os-live/` and `career-os/pull-log.md`. Career OS's linked memory files can't be read from here (only its imported copies).
+- **Planned only (Himmy, 19 Dec):** critic gate, lessons-file automation and shot-request agent are not built or queued until he says "start". Google Veo API billing on hold; next video step is a ₹0 image-first model side-by-side waiting on his LVT photos.
+- **Milestones:** C0 (20 Dec) on track: SPEC-03 merged, brief + calendar (#27) and OD-09 proposal (#34) are with Himmy. W1 on track if T03/T06 come back by ~22 Dec. C1 still at risk.
+- **Verification:** `bash scripts/ci-local.sh` on this PR's head (evidence comment on the PR).
+- **Next:** review T03 (🔒) and T06 PRs when Codex delivers; T22 part A after T03 merges; #27 and #34 on Himmy's yes.
+
 ## 2026-12-18 (22:35 IST) · Claude (Originex, Judge) · `claude/channel-mirror-179761244611818`
 
 - **Owner approval (Himmy, 22:15 IST, "Good to go"):** mirror the agentic-swarm channel into the repo so Career OS (nightly sync ~11:40 PM IST) has full context.
