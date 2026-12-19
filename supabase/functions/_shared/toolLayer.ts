@@ -212,8 +212,10 @@ export async function callTool<O = unknown>(
   let timer: ReturnType<typeof setTimeout> | undefined;
   let result: ToolRunResult<unknown> | undefined;
   let error: string | undefined;
+  let ran = false;
   try {
     if (!(remaining > 0)) throw timeoutError();
+    ran = true;
     const timeout = new Promise<never>((_, reject) => {
       timer = setTimeout(() => { controller.abort(); reject(timeoutError()); }, remaining);
     });
@@ -241,10 +243,11 @@ export async function callTool<O = unknown>(
     }
     return { status: "done", callId: begin.call_id, output: result.output as O };
   }
-  // A tool that failed or ran past the deadline may still have been charged (aborting
-  // doesn't undo a provider call), so it keeps the ₹ it reserved; a late result is dropped.
+  // A tool that ran and failed or passed the deadline may still have been charged
+  // (aborting doesn't undo a provider call), so it keeps the ₹ it reserved; a late
+  // result is dropped. A call that never started costs nothing.
   const finish: FinishRequest = {
-    orgId: request.orgId, callId: begin.call_id, ok: false, result: error!, costInr: estimatedInr, latencyMs,
+    orgId: request.orgId, callId: begin.call_id, ok: false, result: error!, costInr: ran ? estimatedInr : 0, latencyMs,
   };
   if (!await record(ledger, finish)) return { status: "unrecorded", callId: begin.call_id, ran: "failed", finish };
   return { status: "failed", callId: begin.call_id, error: error! };

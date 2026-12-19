@@ -103,10 +103,12 @@ describe("callTool", () => {
 
   it("doesn't start a tool once the deadline has passed", async () => {
     const run = vi.fn(echo.run);
-    const { ledger } = fakeLedger(allow(Date.now() - 1));
+    const { ledger, finishes } = fakeLedger(allow(Date.now() - 1));
     expect(await callTool(new ToolRegistry([{ ...echo, run }]), ledger, { ...base, input: { text: "x" } }))
       .toMatchObject({ status: "failed", error: "timed out" });
     expect(run).not.toHaveBeenCalled();
+    // Nothing ran, so nothing is charged.
+    expect(finishes).toEqual([expect.objectContaining({ ok: false, result: "timed out", costInr: 0 })]);
   });
 });
 
