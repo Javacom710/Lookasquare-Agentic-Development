@@ -62,7 +62,7 @@ npm run build          # build the Console into app/dist
 npm run dev -w app     # run the Console locally (Vite)
 ```
 
-The Console reads two public build-time values, `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` (see `.env.example`). Without them it starts with sign-in turned off, which is enough for UI work against the built-in mock API.
+The Console reads two public build-time values, `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` (see `.env.example`). Without them it opens on the sign-in screen with sign-in unavailable, and only the System check (`#system-check`) works; the signed-in tabs and the Founder Inbox need a configured project and an allow-listed Google account. For UI work without a project, use the jsdom tests in `app/src/*.test.ts`: they render `ConsoleSession` with a mocked sign-in and the built-in mock API (`npx vitest app/src` to watch them).
 
 ## Checks before a pull request
 
