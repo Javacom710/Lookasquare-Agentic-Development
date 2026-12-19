@@ -43,7 +43,7 @@ export function InboxSheet({ api, shared, onClose }: {
   const [note, setNote] = useState(shared?.note ?? "");
   const [file, setFile] = useState<File | null>(shared?.file ?? null);
   const [useFor, setUseFor] = useState<string[]>([]);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(shared?.problem ?? null);
   const [saved, setSaved] = useState(false);
   const [items, setItems] = useState<ReferenceItem[]>([]);
   // One key per draft: a double tap or a retry reuses it, so the item saves once.

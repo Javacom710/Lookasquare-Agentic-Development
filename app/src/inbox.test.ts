@@ -39,9 +39,9 @@ async function render(api = createMockConsoleApi(), route: (typeof tabs)[number]
   return api;
 }
 
-function stubShareCache() {
+function stubShareCache(problem: string | null = null) {
   const store = new Map<string, Response>();
-  store.set("/shared/fields", new Response(JSON.stringify({ title: "FICTIONAL reel", text: "Look https://youtu.be/FICTIONAL2", url: "" })));
+  store.set("/shared/fields", new Response(JSON.stringify({ title: "FICTIONAL reel", text: "Look https://youtu.be/FICTIONAL2", url: "", problem })));
   store.set("/shared/file", new Response("x", {
     headers: { "content-type": "image/png", "x-file-name": encodeURIComponent("FICTIONAL shot.png") },
   }));
@@ -148,6 +148,16 @@ describe("Founder Inbox (T22 part A)", () => {
     expect(container.querySelector('[data-testid="chosen-file"]')?.textContent).toBe("FICTIONAL shot.png");
     expect(store.size).toBe(0);
     expect(window.location.search).toBe("");
+  });
+
+  it("says so when a shared file was too big to keep", async () => {
+    const store = stubShareCache("too_large");
+    store.delete("/shared/file");
+    window.history.replaceState(null, "", "/?share-target=1#inbox");
+    await render();
+    await act(async () => { await new Promise((resolve) => setTimeout(resolve, 0)); });
+    expect(container.querySelector('[role="dialog"] [role="alert"]')?.textContent).toContain("over 20 MB");
+    expect(container.querySelector('[data-testid="chosen-file"]')).toBeNull();
   });
 
   it("leaves a share waiting while a blocked account is signed in", async () => {

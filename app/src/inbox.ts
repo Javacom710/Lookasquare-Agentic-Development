@@ -93,7 +93,14 @@ export interface SharedItem {
   url: string;
   note: string;
   file: File | null;
+  /** Why a shared file couldn't be kept, in plain words, or null. */
+  problem: string | null;
 }
+
+const SHARE_PROBLEMS: Record<string, string> = {
+  too_large: "The shared file is over 20 MB, so it wasn't added. Share a link to it instead.",
+  not_media: "Only photos and videos can be added, so the shared file wasn't added.",
+};
 
 /**
  * Reads what the service worker saved from a phone "Share to Swarm" (manifest
@@ -103,7 +110,7 @@ export async function takeSharedItem(cacheStorage: Pick<CacheStorage, "open">): 
   const cache = await cacheStorage.open("share-target");
   const fieldsResponse = await cache.match("/shared/fields");
   if (!fieldsResponse) return null;
-  const fields = await fieldsResponse.json() as { title?: string; text?: string; url?: string };
+  const fields = await fieldsResponse.json() as { title?: string; text?: string; url?: string; problem?: string | null };
   const fileResponse = await cache.match("/shared/file");
   let file: File | null = null;
   if (fileResponse) {
@@ -115,5 +122,6 @@ export async function takeSharedItem(cacheStorage: Pick<CacheStorage, "open">): 
   await cache.delete("/shared/file");
   const url = fields.url?.trim() || firstUrl(fields.text) || "";
   const note = [fields.title, fields.text].map((part) => part?.trim() ?? "").filter((part) => part && part !== url).join("\n");
-  return { url, note, file };
+  const problem = fields.problem ? SHARE_PROBLEMS[fields.problem] ?? SHARE_PROBLEMS.not_media : null;
+  return { url, note, file, problem };
 }

@@ -21,15 +21,21 @@ async function saveShare(request) {
     const text = (name) => String(form.get(name) ?? "").slice(0, 2000);
     const cache = await caches.open(SHARE_CACHE);
     await cache.delete("/shared/file");
-    await cache.put("/shared/fields", new Response(JSON.stringify({
-      title: text("title"), text: text("text"), url: text("url"),
-    }), { headers: { "content-type": "application/json" } }));
     const media = form.get("media");
-    if (media && typeof media === "object" && /^(image|video)\//.test(media.type) && media.size <= MAX_SHARE_BYTES) {
-      await cache.put("/shared/file", new Response(media, {
-        headers: { "content-type": media.type, "x-file-name": encodeURIComponent(media.name || "shared") },
-      }));
+    // A file that can't be kept is reported to the sheet, never dropped silently.
+    let problem = null;
+    if (media && typeof media === "object") {
+      if (!/^(image|video)\//.test(media.type)) problem = "not_media";
+      else if (media.size > MAX_SHARE_BYTES) problem = "too_large";
+      else {
+        await cache.put("/shared/file", new Response(media, {
+          headers: { "content-type": media.type, "x-file-name": encodeURIComponent(media.name || "shared") },
+        }));
+      }
     }
+    await cache.put("/shared/fields", new Response(JSON.stringify({
+      title: text("title"), text: text("text"), url: text("url"), problem,
+    }), { headers: { "content-type": "application/json" } }));
   } catch {
     // Nothing usable was shared; the Console still opens.
   }
