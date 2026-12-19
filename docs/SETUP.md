@@ -21,6 +21,8 @@ Everything is wired in code. Himmy only types secret values into the pages below
 - **Cloudflare connected** (Cloudflare connector, account of mitra.sumita@gmail.com, no Pages projects yet). Plan: Cloudflare Pages builds the Console itself from this repo on every push to `main` (Git integration) — no GitHub Actions needed, so **#4 and #5 are no longer needed**. Blocked on one owner step: connect GitHub to Cloudflare Pages once (Cloudflare → Workers & Pages → Create → Pages → Connect to Git → authorize the `Javacom710` GitHub account, this repo only). The API refused project creation until then (error 8000011).
 - Still to enter: #1–#3, only for automatic database deploys once Actions is back (Originex deploys through the Supabase connector until then). `SUPABASE_PROJECT_REF` is now `ldvtgyfhyoktqjniguyz`.
 
+**Update (19 Dec 2026):** GitHub is connected to Cloudflare Pages; project `swarm-console` builds `main` through its Git integration and builds a preview for each pull request, so #4 and #5 stay optional. Supabase Mumbai now has six migrations applied by hand (through `20261219200000_tool_layer`), history versions equal to the filenames. #1–#3 are still needed only for automatic database deploys once Actions is back.
+
 ## What happens after
 
 - **Every merge to `main`** runs `.github/workflows/deploy.yml`: database migrations and Edge Functions go to Supabase, then the Swarm Console builds and deploys to Cloudflare Pages (project `swarm-console`, address `swarm-console.pages.dev` unless the name is taken).
