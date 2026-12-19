@@ -1,7 +1,7 @@
 // The share-target part of the service worker, run with stand-ins for the worker
 // globals. FICTIONAL data only.
-import { readFile } from "node:fs/promises";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import swSource from "../public/sw.js?raw";
 
 type FetchHandler = (event: { request: Request; respondWith(response: Promise<Response>): void }) => void;
 
@@ -25,7 +25,7 @@ beforeEach(async () => {
       };
     },
   });
-  new Function(await readFile(new URL("../public/sw.js", import.meta.url), "utf8"))();
+  new Function(swSource)();
   fetchHandler = listeners.fetch;
 });
 
