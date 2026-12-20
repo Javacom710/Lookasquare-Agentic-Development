@@ -84,7 +84,7 @@ Secrets never go into git, code, logs, tests, screenshots or PR text. Only names
 | Name | Where it lives |
 |---|---|
 | `SUPABASE_ACCESS_TOKEN`, `SUPABASE_PROJECT_REF`, `SUPABASE_DB_PASSWORD` | GitHub Actions secrets (automatic database deploys) |
-| `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` | GitHub Actions secrets (optional; Pages builds through Git integration) |
+| `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` | GitHub Actions secrets. `deploy.yml` checks all five GitHub secrets before it runs any job, so automatic database deploys need these too, even though Pages builds the Console through its Git integration |
 | `GEMINI_API_KEY`, `DEEPINFRA_API_KEY` | Supabase Edge Function secrets |
 
 Where to create and paste each one: [`docs/SETUP.md`](docs/SETUP.md).
