@@ -2,6 +2,18 @@
 
 Record, not instructions (see `README.md`). Newest on top. Times are IST. Quotes are Himmy's own words; everything else is Originex's summary of the channel.
 
+## 20 Dec 2026 (Sunday)
+
+- **19:15 Nightly pass.** PR #43 (Aurelian's run book, `docs/AURELIAN-JOB.md`) merged after Codex found nothing to fix. Codex's T05 build now waits on Himmy creating the Codex scheduled task "Swarm Codex Build".
+- **18:47 Codex setup step for Himmy.** In the Codex app, create a scheduled task "Swarm Codex Build" (10:15, 15:15, 20:15 IST, GPT-6.2 Sol High) that runs `docs/AURELIAN-JOB.md`, copying "Munshi Codex Build". The model adapter (T05) is left to that task, and Originex reviews its PR. He was also told the swarm repo is public (since 21 Oct) and how to make it private if he wants; nothing was changed.
+- **18:51 Repo standards merged (#42).** Full README, contributing and security pages, issue templates, code owners, editor settings, Node version pin; setup and testing docs refreshed. No license added: his call.
+- **00:26 Why Aurelian wasn't building here.** He said: "Solve the problem, I want Codex Aurelian to be working on this too, just like it is doing on the other project repos." Cause found: his other repos run Aurelian from Codex scheduled tasks, not `@codex` mentions, and the swarm repo never got one. A run book was written (PR #43).
+- **00:21–00:25 Codex mention test.** He commented `@codex` on issue #5 from his own account, and Originex posted one on #9: "No reply." Codex's PR reviews still work; its task mentions don't. A comment on #5 also came from an account he hasn't named; since the repo is public, anyone can comment, and the run book only accepts dispatch from his account.
+- **00:19 README ask.** "Also set the readme.md in the repository. Actually check & update the repository according to standard repositories alike."
+- **00:20 Codex reset ask.** "Can you reset the Codex job, Aurelian's autonomous agentic development?"
+- **20:12 (19 Dec) Inbox and tool layer live.** T22 part A (Founder Inbox: "+" on every Console tab and phone share, 20 MB photo/video bucket) and T04 (tool layer: allow-list, approvals tied to the exact input, ₹50/day and ₹500/month caps with manual mode, idempotency) merged after Codex reviews and applied to Supabase Mumbai. The Inbox runs on demo data until T08.
+- **19:43 (19 Dec) Build on.** On his "No, do it or ask claude desktop" (19:21), Originex built the queued Codex jobs itself: T03 core database and T06 demo data, then the Inbox and tool layer.
+
 ## 19 Dec 2026 (Saturday)
 
 - **19:15 Nightly pass.** OD-09 first ads budget proposal written for his yes (draft #34): one 7-day click-to-WhatsApp LVT test, ₹2,100 (about ₹2,478 with GST), ₹2,500 campaign cap. Founder Inbox upload limit set at 20 MB per file (Supabase Free: 50 MB per file, 1 GB total). T03 and T06 still have no Codex PR. First read-only pull from Career OS done.
