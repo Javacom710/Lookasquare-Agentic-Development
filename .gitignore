@@ -6,3 +6,10 @@ dist/
 supabase/.temp/
 supabase/.branches/
 .wrangler/
+coverage/
+*.log
+*.tsbuildinfo
+.DS_Store
+.vscode/
+.idea/
+supabase/.env
