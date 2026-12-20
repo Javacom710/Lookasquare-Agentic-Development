@@ -2,6 +2,14 @@
 
 Durable status record. Conversation history is temporary; this file is not. Newest entry on top.
 
+## 2026-12-20 (18:51 IST) · Claude (Originex, Judge) · repo standards · `claude/repo-standards-179770621330880`
+
+- **Merged:** #42 at `f574a91` → main `e4dffa9`, on Himmy's ask (19 Dec, 00:19 IST: "Also set the readme.md in the repository… update the repository according to standard repositories alike"). Codex was clean on the final head after 2 findings (README's mock-Console line; automatic deploys need all five GitHub secrets), both fixed. Local CI passed on each head. Docs and config only.
+- **What changed:** `README.md` rewritten (purpose, architecture, repo map, getting started, local CI, deploy, secret names, doc links). New `CONTRIBUTING.md`, `SECURITY.md`, `.editorconfig`, `.nvmrc` (22), `.github/CODEOWNERS`, issue templates (task, bug). `.gitignore` extended. `docs/TESTING.md` and `docs/SETUP.md` brought up to date.
+- **Left for Himmy:** a `LICENSE`. None was added; the README says no license has been chosen.
+- **Codex check (19 Dec):** one `@codex` task mention on #9 (T09) at 18:51 UTC got no reply, and neither did the ones on #5. Codex PR reviews work; task mentions still don't. The stopgap stays. T05 is left to the planned Codex scheduled task "Swarm Codex Build" (run book in #43); Originex reviews its PR as Judge.
+- **Next:** T09 or T08 groundwork waits on that choice; nightly pass as usual.
+
 ## 2026-12-19 (20:15 IST) · Claude (Originex, Judge) · merge and deploy T22 A + T04 · `claude/records-t22a-t04-179769128318093`
 
 - **Merged:** #39 (T22 part A, 🔒) at `2aa8e09` → main `57c4f16`, after 3 Codex review rounds (4 findings, all fixed with tests: share survives sign-in, StrictMode replays and a blocked account; an oversized shared file shows the 20 MB message). #40 (T04, 🔒) at `e0e1202` → main `e7a8d32`, after 4 rounds (6 findings, all fixed with tests: approvals bound to the input hash, finish takes the per-org lock, write-back failures kept apart, failed calls keep their reserved ₹ unless they never started, reservations count across IST day/month). Codex was clean on both final heads; local CI passed on each pushed head. Built by Originex on Himmy's word.
