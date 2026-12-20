@@ -9,6 +9,13 @@ Durable status record. Conversation history is temporary; this file is not. Newe
 - **Left for Himmy:** a `LICENSE`. None was added; the README says no license has been chosen.
 - **Codex check (20 Dec, 00:21 IST):** one `@codex` task mention on #9 (T09) got no reply, and neither did the ones on #5. Codex PR reviews work; task mentions still don't. The stopgap stays. T05 is left to the planned Codex scheduled task "Swarm Codex Build" (run book in #43); Originex reviews its PR as Judge.
 - **Next:** T09 or T08 groundwork waits on that choice; nightly pass as usual.
+## 2026-12-20 (00:30 IST) · Claude (Originex) · why Aurelian doesn't build here, and the fix · `claude/project-thread-iqb51k`
+
+- **Cause:** Aurelian builds in the Legends repos from Himmy's ChatGPT scheduled tasks (Archon 11:15/16:15/21:15, Munshi 12:15/17:15/22:15, Kosh 13:15/18:15/23:15, Planwright 14:15 IST; their closeouts on archon #28 run all through 19 Dec). This repo never got one: on 15 Dec the plan was to add it once the Codex environment existed, and that step was missed. The swarm relied on `@codex` task comments instead, which get no answer here since 15 Dec (last bot reply 12 Dec, "create an environment"); Himmy's own mention on #5 at 00:23 IST 20 Dec got none either. Automatic PR reviews work. Not a repo-file problem: archon has no special Codex files either.
+- **Fix on our side:** `docs/AURELIAN-JOB.md` (the run book the scheduled task follows: finish own PR findings, else take one dispatched `codex` issue whose dispatch comes from `Javacom710`, claim, build, local CI, draft PR, closeout on archon #28; never merge, deploy or touch secrets). `docs/WORKFLOW.md` points dispatch at it.
+- **Himmy's step:** create "Swarm Codex Build" in the Codex app (copy of "Munshi Codex Build"), this repo's environment, 10:15/15:15/20:15 IST, 6.2 Sol High, prompt in the PR. Under OD-15 the swarm gets Codex first, and the other four jobs already defer new builds.
+- **Also found:** this repo is **public** (since it was created on 21 Oct), not private as the channel notes say. A stranger posted an `@codex` comment on #5 tonight. Raised with Himmy; no change made.
+- **Dispatched now:** #5 (T05, Himmy's comment) and #9 (T09, Originex). The first scheduled run takes T05.
 
 ## 2026-12-19 (20:15 IST) · Claude (Originex, Judge) · merge and deploy T22 A + T04 · `claude/records-t22a-t04-179769128318093`
 
