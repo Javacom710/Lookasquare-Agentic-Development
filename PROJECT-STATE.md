@@ -2,6 +2,16 @@
 
 Durable status record. Conversation history is temporary; this file is not. Newest entry on top.
 
+## 2026-12-20 (19:17 IST) · Claude (Originex, Judge) · nightly pass · `claude/judge-nightly-20dec-179777434414095`
+
+- **Merged:** #43 (Aurelian's run book `docs/AURELIAN-JOB.md`, WORKFLOW dispatch line) after merging main into it (PROJECT-STATE entries kept, newest first); local CI passed on `274f6ab`; Codex clean on its content head `e6687dc`; docs only, no owner gate → main `2420d42`.
+- **Deploy:** nothing to deploy (docs only).
+- **Dispatch:** under the run book, a dispatch is a `Javacom710` comment on a `codex` issue. Dispatched now: T05 (#5, Himmy's comment, 20 Dec 00:23 IST) and T09 (#9, Originex's comment, 00:21 IST). Two in flight, the limit. Both wait on Himmy creating the Codex scheduled task "Swarm Codex Build". The paste-brief stopgap is no longer needed once that task runs.
+- **Repo is public** (since 21 Oct 2026, not private as the channel's notes said). README and SECURITY corrected; the run book already accepts dispatch only from `Javacom710`. Making it private is Himmy's call; he was told how.
+- **Milestones:** C0 delivered on time (20 Dec): all pieces wait on his yes (#27 with three answers, #34). W1 on track (T16 phone checks). C1 at risk (T05, T08, T09 left, now with Codex's scheduled task).
+- **Mirror and pull:** `docs/channel/` refreshed (log section for 19–20 Dec, memory copy, T22 brief, withdrawn T03/T06 briefs). Career OS: nothing new; it hit a usage limit at 07:28 IST and may not sync tonight.
+- **Next:** review Codex's T05/T09 PRs as Judge when they arrive; T15 (README) is largely covered by #42, the architecture diagram and test results section remain.
+
 ## 2026-12-20 (18:51 IST) · Claude (Originex, Judge) · repo standards · `claude/repo-standards-179770621330880`
 
 - **Merged:** #42 at `f574a91` → main `e4dffa9`, on Himmy's ask (20 Dec, 00:19 IST: "Also set the readme.md in the repository… update the repository according to standard repositories alike"). Codex was clean on the final head after 2 findings (README's mock-Console line; automatic deploys need all five GitHub secrets), both fixed. Local CI passed on each head. Docs and config only.
