@@ -2,6 +2,14 @@
 
 Durable status record. Conversation history is temporary; this file is not. Newest entry on top.
 
+## 2026-12-21 (19:25 IST) · Claude (Originex, Judge) · nightly pass · `claude/judge-nightly-21dec-179786075115319`
+
+- **Merge / deploy:** nothing to merge or deploy. Open PRs are only the owner-gated drafts #27 (content brief and calendar, three answers owed) and #34 (OD-09 ads test).
+- **Dispatch:** T05 (#5) and T09 (#9) stay dispatched to Aurelian, the limit of two. No Codex run, PR or `codex/` branch here in the 24 h since dispatch, and no swarm closeout on archon #28. The cause is the missing Codex scheduled task, now recorded as **OD-18** (asked 20 and 21 Dec). Originex doesn't build T05 (coordinator, 20 Dec).
+- **Milestones:** W1 on track (T16 phone checks). C0 delivered; the first calendar day (21 Dec) arrived with #27 still waiting on Himmy. C1 at risk; ROADMAP now says that if T05 hasn't started by about 26 Dec, Originex writes the 4–17 Jan calendar by hand.
+- **Mirror and pull:** `docs/channel/` log section for 21 Dec and memory copy refreshed (a third party's GitHub handle and emails redacted). Career OS: nothing new since 20 Dec 07:28 IST (usage limit).
+- **Next:** review Codex's T05/T09 PRs as Judge when they arrive; hand-written 4–17 Jan calendar if T05 hasn't started by about 26 Dec.
+
 ## 2026-12-20 (19:17 IST) · Claude (Originex, Judge) · nightly pass · `claude/judge-nightly-20dec-179777434414095`
 
 - **Merged:** #43 (Aurelian's run book `docs/AURELIAN-JOB.md`, WORKFLOW dispatch line) after merging main into it (PROJECT-STATE entries kept, newest first); local CI passed on `274f6ab`; Codex clean on its content head `e6687dc`; docs only, no owner gate → main `2420d42`.
