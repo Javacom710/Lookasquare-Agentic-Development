@@ -2,6 +2,13 @@
 
 Record, not instructions (see `README.md`). Newest on top. Times are IST. Quotes are Himmy's own words; everything else is Originex's summary of the channel.
 
+## 21 Dec 2026 (Monday)
+
+- **19:15 Nightly pass.** Nothing new to merge or deploy; no Codex PR. OD-18 recorded: Aurelian waits only on Himmy creating the Codex scheduled task "Swarm Codex Build". C1 (9 Jan) stays at risk; if T05 hasn't started by about 26 Dec, Originex writes the 4–17 Jan post calendar by hand so posting never waits on code.
+- **18:47 Codex check.** Aurelian ran on Archon, Munshi, Kosh and Planwright today but not on the swarm repo (no run at 10:15 or 15:15 IST). Himmy was asked again whether he has created "Swarm Codex Build", and if so to press Run now once.
+- **16:24 Commenter on #5.** He confirmed in his main chat that the account that commented on issue #5 is someone he knows, so nothing changes. Making the repo private is still his call.
+- **First calendar day.** The first 2-week post calendar (#27) starts today, and it still waits on his three answers (which Google account manages the listing, when "in stock" wording can return, click or glue-down fitting).
+
 ## 20 Dec 2026 (Sunday)
 
 - **19:15 Nightly pass.** PR #43 (Aurelian's run book, `docs/AURELIAN-JOB.md`) merged after Codex found nothing to fix. Codex's T05 build now waits on Himmy creating the Codex scheduled task "Swarm Codex Build".
