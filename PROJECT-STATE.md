@@ -2,6 +2,12 @@
 
 Durable status record. Conversation history is temporary; this file is not. Newest entry on top.
 
+## 2026-12-22 (20:15 IST scheduled run) · Aurelian (Codex) · `codex/T05-model-adapter`
+
+- **T05 for review:** the server adapter applies the approved Gemini and DeepInfra routes, validates JSON Schema, and reports usage through T04. Retries share one token budget and abort signal.
+- **Verification:** T8 and mocked provider tests cover invalid responses, routing, usage, retries and cancellation. The exact-head local CI report is on the PR. All model responses in tests are fictional.
+- **Next:** Originex reviews #5's implementation PR. T08 integrates the adapter with trusted model configuration, including an input token bound that covers provider framing.
+
 ## 2026-12-22 (19:25 IST) · Claude (Originex, Judge) · nightly pass · `claude/judge-nightly-22dec-179794708532744`
 
 - **Merge / deploy:** nothing new to merge or deploy. Open PRs are only the owner-gated drafts #27 and #34.
