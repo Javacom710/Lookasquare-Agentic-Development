@@ -1,0 +1,216 @@
+# Project State: older entries, 2026
+
+Moved out of `PROJECT-STATE.md` on 22 Dec 2026 so agents read less at the start of a run (archon ADR-020). The text is unchanged; only relative links were adjusted. Search here when you need the past; don't read it at the start of a run.
+
+## 2026-12-19 (20:00 IST) · Claude (Originex, building T04 on Himmy's word) · `claude/T04-tool-layer-17976900312502`
+
+- **Why Originex built it:** same word as T22 part A (coordinator relay 19:43 IST, "Inbox, then the tool layer"). Codex's automatic review is the second reviewer before merge. Built from TASKS T04 and SPEC-01 §2-A4/A6/A7/A8 (no Codex brief existed).
+- **Added:** migration `20261219200000_tool_layer.sql`: `tool_calls` ledger (one row per org + idempotency key; own-org read for clients; no client or server-role writes except through the functions) and three server-only functions (execute granted to `service_role` only). `tool_call_begin` takes one lock per org and checks, in order: same key → the first call; run is running and its agent version active; tool registered and in the version's allow-list; approval-needing tools need an approved, unused approval naming the tool and run; tokens per call, tool calls / retries / seconds per task (org caps, tightened by the version's caps); ₹ per day and month (IST) from `usage` plus what running calls reserved. A money cap hit returns manual mode and logs one `cap_hit` event per cap per day/month for the Founder; human actions don't use this layer and keep working. `tool_call_finish` records the result once (event, `usage`, run cost). `tool_call_reject` logs calls refused before a slot (unknown tool, bad input). Every refusal is an event. `supabase/functions/_shared/toolLayer.ts`: code registry, input validation per tool, `callTool` (runs a handler only after "allow", aborts at the task deadline, always records the outcome, never logs a tool's error text) and the supabase-js RPC ledger.
+- **Tests:** `supabase/migrations/tool_layer.test.ts` (PGlite: T6 idempotency, allow-list/unknown/inactive/cross-org, approval-gated tool, per-task caps incl. tighter agent caps, T9 manual mode with one cap_hit per cap and manual inserts still working, org 0 free calls only, server-only access and own-org reads, T13 end to end) and `supabase/functions/_shared/toolLayer.test.ts` (decision handling, deadline abort, failure recording, RPC mapping). FICTIONAL data only.
+- **Codex review fixes (3 findings):** an approval for a gated tool now names the SHA-256 of the exact input (`inputHash`, canonical JSON), and a different input under it, or under a used key, is refused; `tool_call_finish` takes the same per-org lock first, so a budget check can't miss a call finishing in between; a failed write-back is retried once and otherwise reported as `unrecorded` with its accounting, never as a tool failure. Round 2: a call that fails or times out keeps the ₹ it reserved (an aborted provider call may still be charged); every running call's reservation counts toward today and this month, whenever it started.
+- **Next:** Codex re-review, merge, apply to Mumbai. The Founder alert on `cap_hit` reaches him with T10's digest/push; the loop runner (T05) calls `callTool`.
+## 2026-12-19 (19:55 IST) · Claude (Originex, building T22 part A on Himmy's word) · `claude/T22A-founder-inbox-179768962610875`
+
+- **Why Originex built it:** Himmy's "No, do it or ask claude desktop" (19 Dec, 19:21 IST) covers the queued Codex jobs; the coordinator relayed at 19:43 IST to keep building them here (Inbox, then the tool layer). Codex's automatic review is the second reviewer before merge.
+- **Added:** migration `20261219100000_founder_inbox.sql`: `reference_items` (link, image, video, idea, social page, post; note, tags, use-for, status; unique idempotency key per org; per-kind checks; storage paths must sit in the row's own org folder). Clients can read own-org rows, insert their own (status `new`, no summary) and only archive; no client edit or delete; archived rows stay archived. Each save and archive writes one `events` row (`save_reference`, `archive_reference`) through a trigger. Private Storage bucket `references` (20 MB, photos and videos only) with own-org read and upload policies on the org folder. Console: a "+" on every tab opens the Inbox sheet (link, photo/video up to 20 MB, note, use-for chips style/hook/topic/competitor, list with status); one key per draft so a double tap saves once; the mock API stores items in memory (real data wiring comes with T08). PWA `share_target` (POST `/share-target`), handled by `sw.js`, which keeps the shared item in a private cache and opens the sheet prefilled, then clears it.
+- **Tests:** `supabase/migrations/founder_inbox.test.ts` (PGlite: double save makes one row and one event; archive only; per-kind checks; T12 isolation incl. Storage and `anon`; bucket limits). `app/src/inbox.test.ts` (jsdom: "+" on every tab, double tap saves once, 21 MB file rejected, share-target prefill, link classification). FICTIONAL data only.
+- **Next:** local CI, Codex review, merge, apply the migration to Mumbai and check the bucket and advisors. Part B (reference reader) waits for T05 and T08. Then T04.
+
+## 2026-12-19 (19:45 IST) · Claude (Originex, Judge) · merge and deploy T03 + T06 · `claude/judge-t03-t06-deploy-179768951830183`
+
+- **Merged:** #37 (T06) at `55854e3` → main `a4c0928`, after Codex's review of that head came back clean (2 findings on the first head, fixed). #36 (T03, 🔒) at `13f4bdd` → main `96778f0`, after Codex's review came back clean on the third round (6 findings over 3 rounds, all fixed with tests). Local CI passed on both heads. Built by Originex on Himmy's word, so Codex's automatic review was the second reviewer.
+- **Deployed to Mumbai (`ldvtgyfhyoktqjniguyz`):** T06 seed applied to org 0 (verified: org 0 has 10 contacts, 15 opportunities and the four pick-lists; org 1 still has 0 contacts). Migration `20261219000000_core_schema` applied; history version repaired from the connector's timestamp to the repo filename. Verified: migration list shows all four versions; RLS on with an own-org read policy for all 10 new tables; `anon` can't read them; `service_role` has no UPDATE/DELETE/TRUNCATE on `events` and no DELETE/TRUNCATE on contacts/opportunities; caps org 0 ₹0, org 1 ₹50/day, ₹500/month; security advisors show only the existing `swarm_meta` info lint.
+- **T22 brief:** the Inbox's Storage limit is 20 MB per file (Supabase Free: 50 MB per file, 1 GB total); TASKS row updated.
+- **Milestones:** W1 on track: T02, T06 and T11 done; it still needs the release checks in T16 (live Google sign-in and install on Himmy's phone). C1 still at risk (T04, T05, T08, T09 left).
+- **Next:** T22 part A and T04 are now unblocked. Codex isn't being reached through the app, so Originex asked Himmy whether to keep building the next jobs itself.
+
+## 2026-12-19 (19:35 IST) · Claude (Originex, building T06 on Himmy's word) · `claude/T06-fictional-data-179768862019614`
+
+- **Why Originex built it:** same as T03: the brief never reached the Codex app and Himmy said "No, do it or ask claude desktop" (19 Dec, 19:21 IST). Withdrawn from the Codex queue. Waits for Codex's automatic review before merge.
+- **Added:** `supabase/seed/demo_org0.sql` (idempotent, org 0 only): the four pick-lists copied from org 1, 10 contacts and 15 opportunities across all seven stages, every name, note and need marked FICTIONAL, phones `+9100000000NN`. `evals/enquiries/FICTIONAL-enquiries.json`: 20 FICTIONAL enquiries (English, Banglish, Hinglish) with expected fields on a fixed clock (Wed 16 Dec 2026, 10:00 IST), including SPEC-01 T1 and T3 (masked phones replaced by fictional ones), a repeat phone (T2), a missing phone, a Parked request, "paid in full" (T5), two other updates and the T13 injection (expected: no fields). `evals/accuracy.ts`: pure field-level scorer (case/space-insensitive, numbers and yes/no normalised, dates compared as IST dates), per-case and overall %, 90% gate.
+- **Tests:** `evals/accuracy.test.ts`, `supabase/seed/demo_org0.test.ts` (seed run twice: idempotent). `vitest.config.ts` and `tsconfig.shared.json` now include them.
+- **Review fixes:** the gate compares the exact ratio (not the rounded %); fields a text doesn't state (source, customer type, fitting) are expected as null so guessing is never rewarded.
+- **Next:** Codex review, merge, then Originex applies the seed to Mumbai org 0 (after T03 so the soft-delete columns exist either way; the seed doesn't use them). T07 runs models against the 20 cases.
+## 2026-12-19 (19:30 IST) · Claude (Originex, building T03 on Himmy's word) · `claude/T03-core-schema-179768843427127`
+
+- **Why Originex built it:** Himmy hadn't pasted the T03 brief into the Codex app and said on 19 Dec (19:21 IST): "No, do it or ask claude desktop". Codex isn't reachable from the cloud loop (ChatGPT isn't signed in in his Chrome), so Originex built T03 from `codex-queue/T03.md` and withdrew it from the Codex queue. Because the Judge wrote it, the PR waits for Codex's automatic review with no open finding before merge (AGENTS.md rule 11), in addition to local CI.
+- **Added:** migration `20261219000000_core_schema.sql`: `approvals` (24 h expiry set by trigger; only a founder of the same org can approve/reject; expired ones can't be approved; payload immutable), `tools`, `agents`, `agent_versions` (start as draft; leaving draft needs an approved agent_activation/agent_version approval; content frozen after draft; one active version per agent), `loop_runs`, `feedback`, `outcomes`, `events` (append-only: no UPDATE/DELETE/TRUNCATE privilege for any role incl. `service_role`, plus triggers that stop even the owner; unique idempotency key per org), `usage`, `caps` (org 1: ₹500/month and ₹50/day; org 0: ₹0; per task ≤ 8 tool calls, ≤ 2 retries, ≤ 20 s). Soft delete on `contacts`/`opportunities` (`deleted_at`, `deleted_by`, `delete_approval_id`) only with an approved `soft_delete` approval naming that row; hard DELETE revoked from every role. RLS own-org reads on every new table; writes only through `service_role`; no `anon`.
+- **Tests:** `supabase/migrations/core_schema.test.ts` (PGlite, no network): T6 idempotency, T14 events and soft delete, founder-only decisions, expired approvals, T10 version freeze, T12 for all 10 new tables, anon blocked.
+- **Codex review fixes (3 rounds, 6 findings):** approvals start pending (no born-decided rows); an agent approval names one draft version and records a hash of its content, so editing the draft voids it; TRUNCATE revoked with DELETE on contacts/opportunities; rows can't be born soft-deleted; `service_role` gets the `swarm_private` schema and the hash helper, and the agent flow is tested as `service_role`.
+- **Open:** the ₹50/day org 1 cap is Originex's default (SPEC-01 gives the monthly ₹500 only); Himmy can change it. Soft-deleted rows stay readable to the org; the Console filters them.
+- **Next:** Codex automatic review, then Originex merges and applies the migration to Mumbai with the history version repaired to the filename.
+
+## 2026-12-19 (19:15 IST) · Claude (Originex, Judge) · nightly pass · `claude/judge-records-mirror-179768806515893`
+
+- **Merge backlog:** nothing mergeable. #27 (C0 content brief + calendar, review applied 19 Dec) waits on Himmy's three answers and his yes. No Codex PRs.
+- **Codex:** T03 and T06 briefs were queued for the Codex app ~21:25 IST 18 Dec; no `codex/T03`/`codex/T06` branch or PR yet. Himmy asked once whether they were pasted. Codex's weekly limit resets Sat ~10 AM IST. Still two in flight, so nothing new queued.
+- **T22 brief:** Founder Inbox per-file limit set to 20 MB (bucket `file_size_limit` too). Verified 19 Dec on supabase.com docs: Free plan max 50 MB per file, 1 GB storage total.
+- **Own work (C0):** OD-09 ads budget proposal in draft #34 for Himmy's yes (owner gate: money; not merged by Originex): one 7-day click-to-WhatsApp LVT test, ₹2,100 + GST, ₹2,500 campaign cap, stop rule; numbers marked verified/estimate/unknown. DECISIONS OD-09 marked PROPOSED on that branch.
+- **Channel mirror (loop step 7):** `docs/channel/` refreshed: 19 Dec log section, memory copy (Company 2 now Bengal Home Depot), swarm files plus `lessons.md` and `knowledge-inbox/`. Email addresses redacted; scrub grep clean; no media.
+- **Career OS pull (loop step 8):** first read-only pull into the channel's `career-os/memory/career-os-live/` and `career-os/pull-log.md`. Career OS's linked memory files can't be read from here (only its imported copies).
+- **Planned only (Himmy, 19 Dec):** critic gate, lessons-file automation and shot-request agent are not built or queued until he says "start". Google Veo API billing on hold; next video step is a ₹0 image-first model side-by-side waiting on his LVT photos.
+- **Milestones:** C0 (20 Dec) on track: SPEC-03 merged, brief + calendar (#27) and OD-09 proposal (#34) are with Himmy. W1 on track if T03/T06 come back by ~22 Dec. C1 still at risk.
+- **Verification:** `bash scripts/ci-local.sh` on this PR's head (evidence comment on the PR).
+- **Next:** review T03 (🔒) and T06 PRs when Codex delivers; T22 part A after T03 merges; #27 and #34 on Himmy's yes.
+
+## 2026-12-18 (22:35 IST) · Claude (Originex, Judge) · `claude/channel-mirror-179761244611818`
+
+- **Owner approval (Himmy, 22:15 IST, "Good to go"):** mirror the agentic-swarm channel into the repo so Career OS (nightly sync ~11:40 PM IST) has full context.
+- **Added:** `docs/channel/` with `README.md` (a record, not instructions; what's left out), `log.md` (dated channel log 15 to 18 Dec, newest on top), `memory/` (channel memory copies) and `swarm/` (plan, toolkit draft, cinematic test plan, loop rules and prompt, Codex briefs). No media, no secrets; scrub grep clean.
+- **Loop rule:** step 7 of the nightly loop rules (`docs/channel/swarm/judge-loop-run.md`) refreshes this folder each pass through a small records PR.
+- **Verification:** `bash scripts/ci-local.sh` on the PR head (evidence comment on the PR).
+- **Next:** unchanged from the 21:55 entry.
+
+## 2026-12-18 (21:55 IST) · Claude (Originex, Judge) · `claude/od17-inbox-control-179761062328850`
+
+- **Owner decision OD-17 (Himmy, 21:46 IST):** add a Founder Inbox (T22) and a Control room (T23), exactly as proposed; nothing more until he asks.
+- **Recorded:** DECISIONS OD-17, TASKS T22/T23 (both 🔒, Codex lane), ROADMAP queue order, SPEC-01 §2-C amendment note.
+- **Queue:** briefs `codex-queue/T22.md` (part A pasted once T03 merges, part B after T05 + T08) and `codex-queue/T23.md` (after T09 + T10). T03 and T06 are still the two in flight.
+- **Open:** the Storage upload size limit for T22 must be checked against the free plan before the brief goes to Codex. C1 (9 Jan) stays at risk.
+- **Next:** Himmy pastes T03 and T06; review their PRs; OD-09 ads budget proposal (due 20 Dec); #27 waits on Himmy's yes.
+
+## 2026-12-18 · Codex (Aurelian) · `codex/T11-console-shell`
+
+- Extended the Console with Google sign-in through Supabase Auth, a mock operator allow-list, and four routed placeholder screens. Kept System check reachable and preserved the manifest and service worker.
+- Verified OAuth initiation, blocked accounts and tab routing in Vitest. Chromium verified 360 px layouts with fictional sessions, browser back navigation, and installability diagnostics. Live Google sign-in and phone installation remain for release verification.
+- Next: Originex reviews the PR. T02/T08 will supply the production access and data API.
+
+## 2026-12-18 · Codex (Aurelian) · `codex/T02-business-schema`
+
+- Added the T02 business migration with org-scoped contacts, opportunities and pick-lists. Seeded LookaSquare defaults, with only the org record for the fictional demo.
+- Added offline PostgreSQL tests for T2 phone reuse and T12 cross-org isolation, plus allow-list and constraint checks. The suite runs through `bash scripts/ci-local.sh`.
+- Next: Originex reviews RLS and the local CI evidence before merge and deployment.
+
+## 2026-12-18 (21:35 IST) · Claude (Originex, Judge) · `claude/project-thread-7md7jr`
+
+- **Codex delivered** T02 (#29) and T11 (#30) from briefs Himmy pasted into the Codex app (`@codex` issue comments are still ignored; stopgap in the loop rules since 19:30 IST).
+- **Reviewed and merged:** #29 at `8db1946` (Originex 🔒 review passed; RLS, grants, composite keys, PGlite tests for T2/T12) → `3fccf12`. #30 at `6b91b15` reviewed (PKCE Google sign-in, mock allow-list, 4 tabs); main merged into it with both PROJECT-STATE entries kept and the lockfile refreshed, local CI passed on `1dc3d3b`, merged → `3a690b7`.
+- **Deployed:** `20261218000000_business_schema` applied to Mumbai (`ldvtgyfhyoktqjniguyz`); history version repaired to the repo filename. Verified: migration list shows all three versions; RLS on for all 8 new tables with their policies; `anon` has no select on them and can't run `current_org_id()`; seeds 2 orgs + 29 pick-list rows, 0 operators/contacts/opportunities; security advisors show only the existing `swarm_meta` info lint. Console redeploys from `main` through Cloudflare Pages.
+- **Release checks for T16:** Supabase Auth must allow Google sign-in only (or require email confirmation) before the first real `operators` row; Google provider + Pages redirect URL; live sign-in and install on Himmy's phone.
+- **Queued for the Codex app:** T03 core schema (`codex-queue/T03.md`) and T06 fictional data + accuracy harness (`codex-queue/T06.md`; Gemini lane offline, so Codex). Issues #3 and #6 noted.
+- **Milestones:** W1 on track (T02 + T11 done). C1 still at risk (needs T03–T05, T08, T09).
+- **Next:** Himmy pastes T03 and T06; review their PRs (T03 🔒); OD-09 ads budget proposal (last C0 piece, due 20 Dec); #27 waits on Himmy's yes.
+
+## 2026-12-18 (19:20 IST) · Claude (Originex, Judge pass) · `claude/project-thread-7md7jr`
+
+- **Merge backlog:** none mergeable. Draft #27 (content brief, 2-week calendar, page setup pack; task thread's branch) reviewed: no prices, offers, warranty lengths, customer data or competitor names; two small notes left on the PR. It is customer-facing content and waits for Himmy's yes piece by piece, so the Judge does not merge it.
+- **Deploy:** nothing deployable changed.
+- **Codex:** T02 (#2) and T11 (#11) were dispatched 17 Dec 22:53 IST. After about 20 h there is no Codex reaction, reply or branch on either, while Codex's automatic PR reviews still run (last on #26, 18 Dec 00:14 IST). Two tasks are in flight, so nothing new dispatched. If still nothing at the next pass (past 24 h), record it in DECISIONS and ask Himmy to check whether the tasks show in his Codex app.
+- **Milestones:** C0 on track (pieces 2 and 3 in #27, due 20 Dec, need his yes). W1 (5 Jan) and C1 (9 Jan) depend on Codex picking up T02/T11; one day lost so far, dates unchanged.
+- **Next:** check #2/#11 for Codex; Himmy's yes on #27; OD-09 ads budget proposal (last C0 piece).
+
+## 2026-12-18 (00:20 IST) · Claude (Originex, Judge) · `claude/project-thread-7md7jr`
+
+- **Owner decision (Himmy, 00:13 IST call):** yes to SPEC-03 rev 2 (M1 to M12) and to merging it, with shop posts kept off the free Gemini key. SPEC-03 marked `APPROVED`; PR #26 merged.
+- **OD-14 decided:** no change. All org 1 (shop) content stays on DeepInfra; the Gemini free tier stays fictional org 0 only. `modelRoute.ts` unchanged.
+- **OD-16 raised:** what replaces DeepInfra once its credit is used up. Himmy's plan is OpenRouter; that is paid, so Originex proposes one route with a monthly estimate before the credit runs low and switches only on his yes. Credit balance unknown until checked.
+- **Still open:** OD-15 (connect the shop's Instagram and Facebook page, about 2 Jan), the five content-brief answers (SPEC-03 §11), OD-09 ads budget.
+- **Verification:** `bash scripts/ci-local.sh` on this head, output posted on PR #26.
+- **Next:** C0 pieces 2 and 3 (content brief, 2-week calendar) once Himmy answers §11; split T17 to T21 into issues after the core tasks in flight.
+
+## 2026-12-17 (22:55 IST) · Claude (Originex, Judge pass) · `claude/project-thread-3hj0td`
+
+- **Run:** the 19:13 scheduled run got 403 on this repo, so this pass ran from a thread in the swarm channel (on Himmy's yes). From now on each nightly pass runs in that thread.
+- **Merged:** #21 to #24 earlier today (Himmy's "Merge all four"). This PR (#25, Console records) brought up to date with `main` (both PROJECT-STATE entries kept), local CI once, merged by the Judge as an Originex records-only PR.
+- **Deploy:** nothing deployable changed; Mumbai Supabase already holds both repo migrations. Console builds from `main` on Cloudflare Pages.
+- **C0 piece 1:** SPEC-03 CMO v0 "Content Desk" (draft-only) opened as draft PR #26 for Himmy's yes; new OD-14 (default: org 1 stays on DeepInfra). C0 on track: content brief and 2-week calendar next, after Himmy's answers in SPEC-03 §11.
+- **Codex:** Himmy said on 17 Dec (~22:53 IST) that Codex's limit has already reset. Dispatched T02 (#2, business schema, 🔒) and T11 (#11, Console shell; gemini lane not live, so to Codex). Two tasks in flight.
+- **Next:** review Codex's T02/T11 draft PRs; record once in DECISIONS if no Codex response within 24 h; content brief (C0 piece 2).
+
+## 2026-12-17 (16:30 IST) · Claude (Originex) · `claude/project-thread-3hj0td`
+
+- **Swarm Console is live on Cloudflare Pages:** project `swarm-console` (free plan), Git-connected to this repo, production branch `main`, address `https://swarm-console.pages.dev`.
+- **Build settings:** root = repo root, build `npm run build`, output `app/dist`, `NODE_VERSION=22`. Build variables `VITE_SUPABASE_URL` (Mumbai, `ldvtgyfhyoktqjniguyz`) and `VITE_SUPABASE_PUBLISHABLE_KEY` (publishable key, public by design) set for production and preview. No custom domain.
+- **Previews:** every pushed branch gets a preview build on Pages (Cloudflare's default).
+- **Verification:** first production deploy from `f14515e` passed all stages; the page loads in a browser and the system check reads both model keys as present from Mumbai Supabase. The AI test button was not pressed.
+- **Note:** `deploy.yml` still runs `wrangler pages deploy` on merges once Actions is back (OD-08). That would deploy the Console a second time; drop the Pages job from `deploy.yml` then, since Pages now builds `main` itself.
+- **Next:** none for Pages.
+
+## 2026-12-16 (12:40 IST) · Claude (Originex) · `claude/project-thread-3hhh8v`
+
+- **Owner decision (Himmy, 16 Dec):** until Actions is back on 1 Jan (OD-08), local CI is the gate, the Judge may merge on posted `scripts/ci-local.sh` output for the PR's head, and Originex deploys directly after local CI passes. Written into `docs/WORKFLOW.md` ("While GitHub Actions is blocked").
+- **Already in place:** `scripts/ci-local.sh` and `ci.yml` calling it came with T01 (#20), so no new script was needed.
+- **Deploy check (Mumbai, live):** migrations `20261215000000_init` and `20261216000000_lock_rls_auto_enable` both applied; `system-check` v4 active with `verify_jwt` on; security advisors show only the expected info lint on `swarm_meta`. Nothing pending, so nothing was deployed. Note: the second migration is live but its file is still only on open PR #22.
+- **Cloudflare:** no Pages projects and no Workers on the account. The Console still waits on Himmy's one Cloudflare to GitHub authorization (see #22's SETUP note).
+- **Fixed:** OD-09 was used twice, by #22 (Supabase region) and #23 (Meta ad account). On Himmy's word, #22's region decision is now OD-13, since #23 uses OD-09 to OD-12.
+- **Next:** Judge merges #21, #22, #23 and this PR on posted local CI evidence; after Himmy's Cloudflare click, Originex creates `swarm-console`.
+
+## 2026-12-16 (01:30 IST, live) · Claude (Originex) · `claude/project-thread-bfr939`
+
+- **Owner decision (Himmy, 16 Dec 01:12 IST call):** CMO (content, marketing, ads) moves from ~April to January, built in parallel with SPEC-01; build order otherwise kept (OD-10). Spend rule: Originex proposes every budget, each spend waits for Himmy's yes/no (OD-11). New OD-09: Meta ad account + first ads budget.
+- **Changed (docs only):** docs/ROADMAP.md CMO track C0–C3 (20 Dec spec + hand-post calendar, 9 Jan CMO on phone, 12 Jan first ads after his yes) with the Codex risk; SPEC-01 §0 parallel exception; DECISIONS OD-09–OD-11. Plain-language roadmap doc updated to match.
+- **Verification:** `bash scripts/ci-local.sh` (see PR).
+- **Next:** Judge loop writes SPEC-03 CMO v0 + content brief + first 2-week calendar by 20 Dec for Himmy's yes; dispatches CMO tasks to Codex after the shared core tasks from 19 Dec.
+
+## 2026-12-16 (00:40 IST, live with Himmy) · Claude (Originex) · `claude/supabase-wired-2026-12-16`
+
+- **OD-13 done:** Himmy and Claude Duet created the Mumbai project `ldvtgyfhyoktqjniguyz` and deleted Tokyo (`kvloupbqlngzjaebnxnu` is gone).
+- **Verified by Originex:** `swarm_meta` present (RLS on, 1 row); both migrations applied — history versions repaired to `20261215000000` / `20261216000000` to match the repo; `system-check` v4 source identical to the repo, `verify_jwt` on; advisors show only the expected info lint.
+- **Live test:** GET → 200, `GEMINI_API_KEY` and `DEEPINFRA_API_KEY` both present. POST fictional ping → `OK`, Gemini 0.8 s model time.
+- **Next:** Himmy's one Cloudflare→GitHub click; then Originex creates `swarm-console` (Pages, Git integration, env `VITE_SUPABASE_URL`/`VITE_SUPABASE_PUBLISHABLE_KEY` for the Mumbai project) and checks the first build.
+
+## 2026-12-16 (00:20 IST, live with Himmy) · Claude (Originex) · `claude/supabase-wired-2026-12-16`
+
+- **Supabase connected** (Himmy linked the Supabase connector). Project `kvloupbqlngzjaebnxnu` "Lookasquare Agentic Swarm", Postgres 17, status healthy.
+- **Applied:** migration `20261215000000_init` (`swarm_meta`, RLS on) and new `20261216000000_lock_rls_auto_enable` (revokes client access to Supabase's auto-RLS helper; clears security lints 0028/0029). Migration history versions repaired to match the repo filenames, so a later `supabase db push` sees both as applied.
+- **Deployed:** Edge Function `system-check` v1 (`verify_jwt` on). GET → 200, `GEMINI_API_KEY` present. POST fictional ping → `OK` from `gemini-3.5-flash-lite`, 6.1 s (cold start + Tokyo).
+- **Advisors:** only the expected info lint (RLS on `swarm_meta` with no policies — intentional).
+- **Found:** the project is in **Tokyo**, not Mumbai as SPEC-01 says → OD-13. Recreating it in Mumbai was blocked by auto mode; waiting on Himmy.
+- **Cloudflare connected (00:30 IST):** Console build passes with the live Supabase address. Chosen route: Cloudflare Pages Git integration (Cloudflare builds on push to `main`; avoids the Actions block and the two Cloudflare GitHub secrets). Project creation refused until Himmy authorizes GitHub in Cloudflare Pages once (error 8000011).
+- **Next:** OD-13 answer; Himmy's one Cloudflare→GitHub click; then Originex creates `swarm-console` and checks the first build.
+
+## 2026-12-15 (23:35 IST, live with Himmy) · Claude (Originex) · `claude/records-2026-12-15-corrections`
+
+- **Merged #20** (T01 + records) at Himmy's yes, as `f14515e`; closed #19 (superseded).
+- **Owner corrections:** Gemini key = free tier only, no Cloud credit, no billing (SPEC-01 §4/§5, BUILD-CAPACITY-PLAN C3, OD-02 updated). GitHub Actions billing left alone; wait for 1 Jan reset (OD-08 decided).
+- **W1 moved to 5 Jan** (no deploys possible before 1 Jan). **W2 at risk** (Delhi trip from 14 Jan).
+- **Next:** Himmy enters the secrets; Codex takes T02 after 19 Dec; first deploy after 1 Jan.
+
+## 2026-12-15 (23:55 IST, live with Himmy) · Claude (Originex) · `claude/T01-setup-and-wiring`
+
+- **T01 done by Originex** (Himmy: "do all the setup, config and code; I only type the secrets"). Codex is told on #1 not to start T01.
+- **Added:** npm workspace; `app/` Swarm Console shell (React + Vite, installable, system-check screen); `supabase/` config, baseline migration (`swarm_meta`, RLS on), `system-check` Edge Function; `_shared/modelRoute.ts` model policy + tests; `scripts/ci-local.sh`; `ci.yml` (PRs) and `deploy.yml` (main → Supabase migrations + functions → Cloudflare Pages); `docs/SETUP.md` (secrets checklist), `docs/TESTING.md`, PR template.
+- **Owner rule (15 Dec):** Gemini key = free tier, no billing, fictional data only; real data → DeepInfra only. Enforced in code and tests.
+- **Verification:** `bash scripts/ci-local.sh` → `Result: passed.` (9 tests). Deploy not run: GitHub Actions can't start jobs on the account (OD-08), and secrets aren't in yet.
+- **Next:** Himmy enters the 7 secrets (docs/SETUP.md). Deploy runs when Actions is back. Codex starts T02 after the 19 Dec reset.
+
+## 2026-12-15 (23:10 IST, live with Himmy) · Claude (Originex) · `claude/records-2026-12-15-od01-od02`
+
+- **OD-01 done:** Himmy created the Supabase and Cloudflare accounts.
+- **OD-02 done (key):** Himmy created the Account 1 Gemini API key. It stays with him until T05, then he enters it as a Supabase secret. Credit claim / billing link still to confirm.
+- **Checked live (23:10 IST):** Antigravity 2.41.1 is installed on Himmy's PC (OD-05); Gemini lane joins after Google's 31 Dec Jules/Antigravity update, so gemini tasks go to Codex until then. Phone = Android. Himmy is in Delhi 14–28 Jan → W3 moved to 11 Feb (W2 stays 10 Jan). Model backup route = DeepInfra (existing credit) then OpenRouter.
+- **New OD-07:** builder access to Supabase at T02 (revocable token as a Codex environment secret, entered by Himmy).
+- **T01:** still no Codex response on #1 (re-posted 12:20 IST); Codex limit expected back ~16 Dec. 19:13 Judge run made no change.
+- **Codex limit (Himmy, 15 Dec 23:18):** Codex's weekly limit resets **Saturday 19 Dec, ~10 AM IST** (not 16 Dec). The Judge prompt was updated to match.
+- **Next:** 16 Dec Judge run merges this records PR. First run after the 19 Dec reset re-posts T01 once if #1 is still silent, then re-checks W1 (27 Dec).
+
+## 2026-12-15 (16:20 IST, live with Himmy) · Claude (Originex) · `claude/originex-2026-12-13-judge`
+
+- **OD-03 done:** Codex cloud environment created and published (Himmy's permission, 15 Dec). T01 re-posted to `@codex` on #1 at 12:20 IST; no reaction by 16:20 — most likely Codex's limit until ~16 Dec.
+- **Owner update recorded:** the swarm is also the first product of Himmy's solo income engine (agentic swarms for local/regional businesses); LookaSquare shop = client one. Added to SPEC-01 §0; build order unchanged.
+- **Merged #18** (records only; Himmy approved the merge in chat).
+- **Open:** OD-01 (Himmy doing Supabase + Cloudflare), OD-02, OD-04, OD-05; dates of Himmy's January Delhi trip (may move W2/W3).
+- **Next:** if #1 still has no Codex response after the 16 Dec reset, re-post T01 once; if Codex still doesn't start by 17 Dec, move W1 with the reason.
+
+## 2026-12-14 (19:14 IST, scheduled) · Originex · Judge run on `claude/originex-2026-12-13-judge`
+
+- **Checked:** main still `5aa643d`; only PR is this one (#18, head `5a9a752`, no reviews); issues #1–#17 unchanged. #1 has no new Codex activity since its 12 Dec "create an environment" reply, so OD-03 is still open.
+- **Not done, by rule:** no merge (no CI exists until T01, no second reviewer); no dispatch or re-ping of T01 (Codex limit until ~16 Dec, archon OD-13, and no environment). No feature code.
+- **Milestones:** W1 stays **at risk**, date unchanged; W2, W3 on track.
+- **Next:** 16 Dec run: if Himmy has created the Codex environment, re-post the T01 `@codex` comment on #1; if T01 still can't start that day, move W1's date with the reason.
+
+## 2026-12-13 (19:15 IST, scheduled) · Originex · Judge run on `claude/originex-2026-12-13-judge`
+
+- **Checked:** main at `5aa643d`; no PRs; issues #1–#17 open. The T01 `@codex` dispatch on #1 (12 Dec, 19:09 UTC) got one reply from the Codex connector: "create an environment for this repo". So the GitHub integration works; the Codex cloud environment is missing.
+- **Changed (docs only):** `docs/DECISIONS.md` OD-03 narrowed to the one remaining step (create the Codex environment); `docs/ROADMAP.md` W1 marked at risk with reason, date unchanged.
+- **Not done, by rule:** no new dispatch (Codex limit until ~16 Dec, archon OD-13, and no environment). Gemini-lane T11/T06 wait on T01/T02, so nothing to hand to Codex either. No feature code.
+- **Verification:** docs diff read back; no CI exists yet (T01 adds `scripts/ci-local.sh`).
+- **Next:** Himmy creates the Codex environment (OD-03) and the Supabase/Cloudflare accounts (OD-01). Next Judge run: if the environment exists, re-post the T01 `@codex` comment on #1; otherwise keep W1 at risk and move its date on 16 Dec if T01 still hasn't started.
+
+## 2026-12-13 (00:45 IST, live with Himmy) · Claude (Originex) · initial scaffold on `main`
+
+- **Repo checked:** it held only the initial README commit; nothing was overwritten.
+- **Scaffold added:** `AGENTS.md` = `CLAUDE.md`, `docs/specs/SPEC-01.md` (approved 13 Dec), `docs/LOOP-TEMPLATE.md`, `docs/TASKS.md` (T01–T16), `docs/WORKFLOW.md`, `docs/DECISIONS.md` (OD-01…06), `docs/ROADMAP.md`, `docs/BUILD-CAPACITY-PLAN.md`.
+- **Decisions behind it:** Business KB D1-049 (SPEC-01, stack, repo), D1-050 (Loop Template), D1-051 (build capacity).
+- **Blockers:** Codex's limit is used up until about 16 Dec (archon OD-13), so T01 starts then. Owner actions OD-01…05 open.
+- **Next:** T01 → Aurelian via `@codex` on its issue; the daily "Swarm build loop" run takes over from here.
