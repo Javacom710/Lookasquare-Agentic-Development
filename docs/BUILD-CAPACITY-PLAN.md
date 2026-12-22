@@ -19,7 +19,7 @@
 | **$10/month Google Cloud credit per account** | **Not used (owner, 15 Dec):** the Gemini key stays on the free tier with no credit and no billing | Verified (Google, Nov 2026). Billing-account setup needed; payment method acceptance in India to verify on setup |
 | Cost to Himmy | ₹0 extra — Jio offer, free for 18 months **while each SIM stays on a Jio unlimited 5G plan ≥ ₹349** | Verified (Jio). ₹1,950/month is the list value, not what he pays |
 
-**Risk:** this free capacity ends 18 months after each activation. Nothing in the swarm may *depend* on it — the model adapter keeps OpenRouter as the fallback.
+**Risk:** this free capacity ends 18 months after each activation. Nothing in the swarm may *depend* on it — the model adapter can run on DeepInfra alone (OD-02).
 
 ## 3. Decision — one account per lane, not account-rotation
 

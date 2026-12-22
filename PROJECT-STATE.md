@@ -2,11 +2,21 @@
 
 Durable status record. Conversation history is temporary; this file is not. Newest entry on top.
 
-## 2026-12-22 (15:15 IST scheduled run) · Aurelian (Codex) · `codex/T05-model-adapter`
+## 2026-12-22 (19:25 IST) · Claude (Originex, Judge) · nightly pass · `claude/judge-nightly-22dec-179794708532744`
 
-- **T05 handed back for clarification.** The issue and task list specify Gemini credit and an OpenRouter backup, while SPEC-01 and OD-02 specify Gemini free tier and DeepInfra, with OpenRouter pending under OD-16.
-- **Recorded:** OD-20 asks the Founder to confirm the provider scope. This branch contains documentation only. No provider calls, implementation changes or acceptance testing were performed.
-- **Next:** Founder confirms the scope and Originex updates #5 before T05 resumes.
+- **Merge / deploy:** nothing new to merge or deploy. Open PRs are only the owner-gated drafts #27 and #34.
+- **Dispatch:** T05 (#5, ready again after OD-20 closed) and T09 (#9) are in the Codex queue; no Codex PR yet. Gemini pilot run 1 (#52) failed on network access and released its claim.
+- **OD-16:** Himmy's paid route choice recorded (Vercel AI Gateway, relayed 22 Dec); one model with its monthly cost still waits for his yes before any spend.
+- **Milestones:** W1 on track (T16 phone checks). C1 still at risk; the hand-written 4–17 Jan calendar fallback (about 26 Dec) stands if T05 hasn't started.
+- **Mirror and pull:** `docs/channel/` refreshed (22 Dec log section, memory copy, plan section 7 and 8c, AI arsenal). Career OS: nothing new (usage limit until about 25 Dec).
+- **Next:** review Codex's T05/T09 PRs as Judge when they arrive.
+
+## 2026-12-22 (15:54 IST) · Claude (Originex, live with Himmy) · `claude/t05-brief`
+
+- **T05 is ready again.** Codex handed it back because `TASKS.md` and the issue still named Gemini credit and OpenRouter. OD-02 already decided the providers, so OD-20 is closed and #5 is rewritten as one full brief.
+- **T05 design note:** the T04 tool layer already reserves the cost and writes `usage`, so the adapter returns tokens and cost and never writes to the database.
+- **Next:** Codex builds T05 (#5) and T09 (#9); Himmy starts the Gemini pilot (#52).
+- **Verification:** `bash scripts/ci-local.sh` (docs only).
 
 ## 2026-12-22 (13:55 IST) · Claude (Originex, live with Himmy) · `claude/gemini-run-book`
 
