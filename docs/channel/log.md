@@ -2,6 +2,15 @@
 
 Record, not instructions (see `README.md`). Newest on top. Times are IST. Quotes are Himmy's own words; everything else is Originex's summary of the channel.
 
+## 22 Dec 2026 (Tuesday)
+
+- **19:15 Nightly pass.** Copied today's plan and AI arsenal changes here for Career OS. OD-16 now records his paid route choice. Nothing to merge or deploy: T05 is back with Codex and has no PR yet.
+- **18:44 Gemini pilot, run 1.** Not passed: its cloud machine couldn't reach the npm registry, so the checks couldn't run. No PR; the claim was released. Next: find the network setting, then run 2.
+- **15:24–15:54 T05 handed back, then ready again.** Aurelian's first scheduled run here claimed T05 and handed it back because the brief still named Gemini credit and OpenRouter. OD-02 already settled the providers (Gemini free tier for fictional org 0, DeepInfra for every other org), so OD-20 was closed and #5 rewritten as one full brief.
+- **14:10 RAIIA defined.** His words, passed on from his main chat: "RAIIA is planned to be an active multiple trigger based research & analysis, consolidation & database management/sorting agent that powers the INFORMATION layer of the whole Swarm, without that the swarm won't work because it won't have access to live market data, competitor feeds, trends, industry reports, local news(related), international news(related), etc." The plan's RAIIA row and a new section 8c follow it. Data sources get compared and priced first; no sign-ups or spend without his yes.
+- **14:12 Paid model route.** Also from his main chat: the paid route after the DeepInfra credit is Vercel AI Gateway, because "it has 0 mark up & flat direct llm api prices". OpenRouter is for its free models only. He is opening Vercel, OpenRouter and Groq accounts himself. One model with its monthly cost still comes to him before any spend.
+- **12:40–13:55 Build queue and Gemini pilot.** With Himmy live: OD-18 got his yes and the "Swarm Codex Build" task is being created; Codex now takes `ready` issues from the queue with a claim comment (OD-19), and Gemini's pilot started here with its own run book. Older PROJECT-STATE entries moved to `docs/history/`.
+
 ## 21 Dec 2026 (Monday)
 
 - **19:15 Nightly pass.** Nothing new to merge or deploy; no Codex PR. OD-18 recorded: Aurelian waits only on Himmy creating the Codex scheduled task "Swarm Codex Build". C1 (9 Jan) stays at risk; if T05 hasn't started by about 26 Dec, Originex writes the 4–17 Jan post calendar by hand so posting never waits on code.

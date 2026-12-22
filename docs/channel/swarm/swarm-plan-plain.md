@@ -63,7 +63,7 @@ Everything else is meant to be AI. Where it isn't yet, section 9 says why.
 | **Accounts and billing:** invoices, GST, ledger | Munshi (your separate project) | Being built in its own repo, checked by your CA. The swarm only records "won" and the amount. Joining the two is not planned yet |
 | **Stock and purchasing** (the shop holds LVT stock now) | Munshi | Not covered yet. Nobody tracks stock automatically today |
 | **After-sale care:** warranty, complaints, reviews | none yet | **Missing.** Needs your warranty terms first |
-| **Research and memory:** what people ask for, why deals are lost, which posts bring enquiries | RAIIA | Starts after the shop desk's 14-day test (~Feb) |
+| **Information layer (research, analysis, data):** live market data, competitor feeds, trends, industry reports, related local and international news, plus what people ask for, why deals are lost, which posts bring enquiries; consolidated and sorted into the swarm's database | RAIIA | Start ~Feb as before, but the scope is now much bigger (section 8c). Data sources still to be compared and priced; no sign-ups or spend yet |
 | **Management:** one daily brief and priority list | CEO agent | Planned after RAIIA |
 | **Records and deadlines** | Company Secretary | Planned |
 | **Growth experiments** | CSIO | Needs ~90 days of data first |
@@ -108,8 +108,9 @@ Your handwritten page "Creative Content Production Algorithmic suite" (Offline B
 |---|---|---|
 | **DeepInfra** | All real shop work | Credit you already added. Cap ₹500/month for the shop, ₹300 of it for content |
 | **Gemini free key** | Only fake test data. Shop data never goes here, since Google may learn from free-tier data | ₹0 |
-| **Groq** | Free backup | ₹0 |
-| **OpenRouter** | Replaces DeepInfra when that credit runs low. Paid, so I bring you one option with its monthly cost first | Not started |
+| **Groq** | Free backup | ₹0. Account: you're making it 22 Dec |
+| **Vercel AI Gateway** | Paid route that replaces DeepInfra when that credit runs low (your call, 22 Dec: "it has 0 mark up & flat direct llm api prices"). I still bring you the model and monthly cost before any spend | Account: you're making it 22 Dec |
+| **OpenRouter** | Free models only | Account: you're making it 22 Dec |
 | Supabase, Cloudflare, phone alerts | Database, app, notifications | ₹0 |
 
 ## 8. PROPOSAL: making photos and videos with AI
@@ -169,6 +170,17 @@ You want the swarm to make every kind of video (sales, educational, animation, 3
 
 **Known risk:** big sites like Google block automated cloud browsers (it happened on Flow, 18 Dec). A hosted browser may need a residential connection or your own PC to work, so it's never the only route for a job that sells.
 
+## 8c. RAIIA, the information layer (your definition, 22 Dec)
+
+Your words: "RAIIA is planned to be an active multiple trigger based research & analysis, consolidation & database management/sorting agent that powers the INFORMATION layer of the whole Swarm, without that the swarm won't work because it won't have access to live market data, competitor feeds, trends, industry reports, local news(related), international news(related), etc."
+
+What that means for the plan:
+- RAIIA is not just "research and memory". Every other agent (CMO, CEO, Shop Desk, CSIO) reads from it.
+- It runs on many triggers (schedules, new enquiries, new posts, news alerts), not one nightly job.
+- It collects, analyses, merges and sorts what it finds into the swarm's database.
+- Sources it will likely need: a live-search API (options: Perplexity, Tavily, Exa), news and RSS feeds, Google Trends, competitor social feeds, industry reports.
+- Next step: compare and price those sources, then bring you one pick with its monthly cost. Nothing is signed up or paid for until you say yes.
+
 ## 9. Where "AI does it" isn't possible yet, and what it takes
 
 | Job | Why not yet | What it takes |
@@ -208,6 +220,6 @@ You want the swarm to make every kind of video (sales, educational, animation, 3
 4. **Three extras:** free home visit, before/after of real jobs, fitting-time promise. Add or not?
 5. **Open the four pages** (steps ready), then connect Instagram and Facebook ~2 Jan.
 6. **Control screen (PROPOSAL):** a Console screen to switch each agent on or off, see its health and errors, and one stop-everything button. Add it to the build?
-7. **Later:** first ad amount (~12 Jan), the main AI model pick, the OpenRouter switch, and when to plan the sales agent and the Munshi link.
+7. **Later:** first ad amount (~12 Jan), the main AI model pick, the Vercel AI Gateway switch, and when to plan the sales agent and the Munshi link.
 
 Nothing has been signed up for, bought, connected or posted.
