@@ -2,6 +2,15 @@
 
 Durable status record. Conversation history is temporary; this file is not. Newest entry on top.
 
+## 2026-12-22 (19:25 IST) · Claude (Originex, Judge) · nightly pass · `claude/judge-nightly-22dec-179794708532744`
+
+- **Merge / deploy:** nothing new to merge or deploy. Open PRs are only the owner-gated drafts #27 and #34.
+- **Dispatch:** T05 (#5, ready again after OD-20 closed) and T09 (#9) are in the Codex queue; no Codex PR yet. Gemini pilot run 1 (#52) failed on network access and released its claim.
+- **OD-16:** Himmy's paid route choice recorded (Vercel AI Gateway, relayed 22 Dec); one model with its monthly cost still waits for his yes before any spend.
+- **Milestones:** W1 on track (T16 phone checks). C1 still at risk; the hand-written 4–17 Jan calendar fallback (about 26 Dec) stands if T05 hasn't started.
+- **Mirror and pull:** `docs/channel/` refreshed (22 Dec log section, memory copy, plan section 7 and 8c, AI arsenal). Career OS: nothing new (usage limit until about 25 Dec).
+- **Next:** review Codex's T05/T09 PRs as Judge when they arrive.
+
 ## 2026-12-22 (15:54 IST) · Claude (Originex, live with Himmy) · `claude/t05-brief`
 
 - **T05 is ready again.** Codex handed it back because `TASKS.md` and the issue still named Gemini credit and OpenRouter. OD-02 already decided the providers, so OD-20 is closed and #5 is rewritten as one full brief.

@@ -26,8 +26,8 @@
 
 | Job | Now | Paid options | Free options | Self-built / open source | ₹/month | Why |
 |---|---|---|---|---|---|---|
-| Agent thinking on shop data | DeepInfra (cap ₹500) | OpenRouter (later, on your yes), Sarvam 105B (₹10 in / ₹25 out per 1M tokens, checked 18 Dec) | none safe for shop data | Ollama on your RTX 3060 PC (Archon) | ₹0 to ₹500 | Cheap, and shop data stays off free tiers |
-| General and fictional work | Gemini free key | same as above | Gemini free, Groq free (backup) | Ollama | ₹0 | Free tiers are fine for non-shop data |
+| Agent thinking on shop data | DeepInfra (cap ₹500) | Vercel AI Gateway (later, on your yes; zero markup, direct model prices, your pick 22 Dec), Sarvam 105B (₹10 in / ₹25 out per 1M tokens, checked 18 Dec) | none safe for shop data | Ollama on your RTX 3060 PC (Archon) | ₹0 to ₹500 | Cheap, and shop data stays off free tiers |
+| General and fictional work | Gemini free key | same as above | Gemini free, Groq free (backup), OpenRouter free models | Ollama | ₹0 | Free tiers are fine for non-shop data |
 | Bengali and Hindi writing | DeepInfra models | Sarvam 105B (built for Indian languages) | Gemini free (fictional only) | Ollama + an Indic model | ₹0 to ₹200 | Sarvam is the one to test for Bengali quality |
 
 ## 2 and 3. Photos and videos: built for cinematic quality
