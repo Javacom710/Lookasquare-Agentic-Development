@@ -2,6 +2,13 @@
 
 Durable status record. Conversation history is temporary; this file is not. Newest entry on top.
 
+## 2026-12-22 (15:54 IST) · Claude (Originex, live with Himmy) · `claude/t05-brief`
+
+- **T05 is ready again.** Codex handed it back because `TASKS.md` and the issue still named Gemini credit and OpenRouter. OD-02 already decided the providers, so OD-20 is closed and #5 is rewritten as one full brief.
+- **T05 design note:** the T04 tool layer already reserves the cost and writes `usage`, so the adapter returns tokens and cost and never writes to the database.
+- **Next:** Codex builds T05 (#5) and T09 (#9); Himmy starts the Gemini pilot (#52).
+- **Verification:** `bash scripts/ci-local.sh` (docs only).
+
 ## 2026-12-22 (13:55 IST) · Claude (Originex, live with Himmy) · `claude/gemini-run-book`
 
 - **Gemini's run book** (`docs/GEMINI-JOB.md`) for the pilot (OD-19): Antigravity cloud agents, Account 1, Gemini Helium, one named issue per run, started by Himmy. First job: #52.
