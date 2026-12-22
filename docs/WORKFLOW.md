@@ -1,6 +1,6 @@
 # Workflow — Agentic Swarm
 
-Same protocol as the Legends repos ([archon `docs/WORKFLOW.md`](https://github.com/Javacom710/archon/blob/main/docs/WORKFLOW.md)): issues → dispatch comment (Originex or Himmy, from the `Javacom710` account) → Aurelian's scheduled run picks it up ([`AURELIAN-JOB.md`](AURELIAN-JOB.md)) → draft PR → `scripts/ci-local.sh` → cross-review → Originex merges at the reviewed head → dated `PROJECT-STATE.md` entry → closeout on archon #28. CI budget rules (archon ADR-017) apply: draft first, one push per round, local CI report when Actions can't run. Differences for this repo:
+Same protocol as the Legends repos ([archon `docs/WORKFLOW.md`](https://github.com/Javacom710/archon/blob/main/docs/WORKFLOW.md)): issues → a complete brief plus the label `ready` → Aurelian's scheduled run claims it ([`AURELIAN-JOB.md`](AURELIAN-JOB.md)) → draft PR → `scripts/ci-local.sh` → cross-review → Originex merges at the reviewed head → dated `PROJECT-STATE.md` entry → closeout on archon #28. CI budget rules (archon ADR-017) apply: draft first, one push per round, local CI report when Actions can't run. Differences for this repo:
 
 | Item | This repo |
 |---|---|
