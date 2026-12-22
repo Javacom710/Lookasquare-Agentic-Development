@@ -6,9 +6,9 @@ The run book for Gemini in this repo: Google Antigravity cloud agents, Himmy's G
 
 ## Each run, in order
 
-1. **Check first.** Stop, and say why in one line, if any open issue is labelled `build-paused`, or if the issue you were given is not by `Javacom710`, is labelled `high-risk`, `blocked`, `owner-decision` or `needs-originex`, or already has an open PR that says `Closes #<n>`.
-2. **Claim it** if you can comment on issues: exactly `BUILD-CLAIM lane=gemini job=<job ID>` (job ID: `swarm-gemini-YYYY-MM-DD-HHMM`, no spaces). If you can't comment, go on during the pilot and say so in your last message.
-3. **Read only what the job needs:** `AGENTS.md`, the issue, and the files it names. The quota is small: don't explore the repo.
+1. **Check first.** Stop, and say why in one line, if any open issue is labelled `build-paused`, or if the issue you were given is not by `Javacom710`, is labelled `high-risk`, `blocked`, `owner-decision` or `needs-originex`, already has an open PR that says `Closes #<n>`, or has an active claim: a comment by `Javacom710` whose first line starts `BUILD-CLAIM`, less than 6 hours old, with no later `BUILD-RELEASE`.
+2. **Claim it** if you can comment on issues: exactly `BUILD-CLAIM lane=gemini job=<job ID>` (job ID: `swarm-gemini-YYYY-MM-DD-HHMM`, no spaces). Read the comments again: if an earlier active claim exists, stop. If you can't comment, go on only when the issue is **not** labelled `ready` (then no other builder may take it, and Originex holds it for you); otherwise stop. Say in your last message that you couldn't comment.
+3. **Read only what the job needs:** `AGENTS.md`, the newest three entries of `PROJECT-STATE.md`, the issue, and the files and spec sections it names. The quota is small: don't explore the rest of the repo.
 4. **Build it** on `gemini/<issue>-<short-name>`. Change only the files that the issue lists. Test every "done when" item. No new dependency.
 5. **Check it:** `bash scripts/ci-local.sh` on the committed head. It must end with `Result: passed.`
 6. **Open one draft PR** with `Closes #<n>`, what changed, and the full check report. Leave it a draft: Originex reviews it and marks it ready, and writes the `PROJECT-STATE.md` entry and the closeout for you.
