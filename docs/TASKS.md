@@ -4,7 +4,7 @@
 
 Lanes: **A** = Aurelian (Codex) · **G** = Gemini lane (Antigravity, Account 1) · **O** = Originex (Claude)
 Review: A↔G cross-review · **O reviews every task marked 🔒**
-**Dispatch:** each task is a GitHub issue. Originex's scheduled run posts `@codex <task>` on the issue, which starts a Codex cloud task (same as the Legends repos, [archon WORKFLOW](https://github.com/Javacom710/archon/blob/main/docs/WORKFLOW.md) §2). Fallback when the GitHub integration fails: Codex CLI on Himmy's PC. Himmy does not relay prompts. · Founder approves only the release package (T16).
+**Dispatch:** each task is a GitHub issue. Originex adds the label `ready` once the brief is complete, and the next scheduled Codex run claims it (`docs/AURELIAN-JOB.md`; [archon BUILD-QUEUE](https://github.com/Javacom710/archon/blob/main/docs/BUILD-QUEUE.md)). Fallback when the GitHub integration fails: Codex CLI on Himmy's PC. Himmy does not relay prompts. · Founder approves only the release package (T16).
 
 | # | Lane | Task | Depends on | Covers tests | 🔒 |
 |---|---|---|---|---|---|
