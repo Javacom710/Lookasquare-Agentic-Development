@@ -4,7 +4,7 @@ Same protocol as the Legends repos ([archon `docs/WORKFLOW.md`](https://github.c
 
 | Item | This repo |
 |---|---|
-| Builders | Aurelian (Codex) — core, database, gate, loop runner. Runs as Himmy's ChatGPT scheduled task "Swarm Codex Build" at 10:15, 15:15 and 20:15 IST, following [`AURELIAN-JOB.md`](AURELIAN-JOB.md); `@codex` task mentions are unreliable here since 15 Dec 2026 (automatic PR reviews still work). Gemini lane (Antigravity, Google AI Pro Account 1) — Console UI, tests, seed data, docs, once Himmy has signed in on his PC |
+| Builders | Aurelian (Codex) — core, database, gate, loop runner. Runs as Himmy's ChatGPT scheduled task "Swarm Codex Build" at 10:15, 15:15 and 20:15 IST, following [`AURELIAN-JOB.md`](AURELIAN-JOB.md); `@codex` task mentions are unreliable here since 15 Dec 2026 (automatic PR reviews still work). Gemini lane (Antigravity, Google AI Pro Account 1) — Console UI, tests, seed data, docs, following [`GEMINI-JOB.md`](GEMINI-JOB.md); in a pilot from 22 Dec 2026, started by Himmy |
 | Judge | Originex scheduled run "Swarm build loop" (daily) — reviews 🔒 tasks, merges, dispatches, reports. Originex does not write feature code |
 | Owner approvals | Himmy approves specs and each tested **release package** only (Business KB D1-031). Every agent runs on `docs/LOOP-TEMPLATE.md` |
 | Owner gates | As archon WORKFLOW §3, plus: anything that sends a message to a customer, any real customer data on a free model tier |

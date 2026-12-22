@@ -2,6 +2,12 @@
 
 Durable status record. Conversation history is temporary; this file is not. Newest entry on top.
 
+## 2026-12-22 (13:55 IST) · Claude (Originex, live with Himmy) · `claude/gemini-run-book`
+
+- **Gemini's run book** (`docs/GEMINI-JOB.md`) for the pilot (OD-19): Antigravity cloud agents, Account 1, Gemini Helium, one named issue per run, started by Himmy. First job: #52.
+- **Facts (Google's docs and Himmy, 22 Dec):** all four accounts are Jio trials; they get Helium and Hydrogen with a lower weekly quota (no number published). Cloud agents work on every individual plan. Whether a trial gets scheduled Automations is not stated, so the pilot checks.
+- **Verification:** `bash scripts/ci-local.sh` (docs only).
+
 ## 2026-12-22 (12:55 IST) · Claude (Originex, live with Himmy) · `claude/state-history`
 
 - **Older entries moved** to `docs/history/PROJECT-STATE-2026.md`, unchanged, so every agent run starts with a short file (archon ADR-020). A script compared the text before and after.
