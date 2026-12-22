@@ -19,10 +19,10 @@ The run book for Codex (Aurelian) in this repo. Himmy's ChatGPT scheduled task p
    If several qualify, take the lowest T-number whose dependencies in `docs/TASKS.md` are merged.
 3. **Claim it.** Comment exactly `BUILD-CLAIM lane=codex job=<job ID>` (job ID: `swarm-YYYY-MM-DD-HHMM`, no spaces). Read the comments again: if an earlier active claim exists, stop.
 4. **Read only what the job needs:** `AGENTS.md`, the newest three entries of `PROJECT-STATE.md`, the issue, and the files and sections it names.
-5. **Build it** on `codex/T<nn>-<short-name>`. Add tests for every "done when" item. Run `bash scripts/ci-local.sh` on a clean checkout of the head. Open a **draft** PR with `Closes #<n>`, what changed, and the full check report. Mark it ready **once**, when the checks pass: that starts the reviews and wakes Originex. One job per run.
+5. **Build it** on `codex/T<nn>-<short-name>`. Add tests for every "done when" item. Run `bash scripts/ci-local.sh` on a clean checkout of the head. Open a **draft** PR with `Closes #<n>`, what changed, and the full check report. Mark it ready **once**, when the checks pass: that starts the reviews and wakes Originex. One job per run. If more than 6 hours have passed since your claim, read the comments again before opening the PR; if someone else holds the job now, stop.
 6. **If it can't be finished,** say so on the issue, with a first line of:
-   - `BUILD-RELEASE lane=codex result=failed reason=<one line>` when you tried and it didn't work;
-   - `BUILD-RELEASE lane=codex result=handed-back reason=<one line>` for a usage limit, a cloud executor that won't start, or a missing input.
+   - `BUILD-RELEASE lane=codex job=<your job ID> result=failed reason=<one line>` when you tried and it didn't work;
+   - `BUILD-RELEASE lane=codex job=<your job ID> result=handed-back reason=<one line>` for a usage limit, a cloud executor that won't start, or a missing input.
 7. **Close out** on archon #28 as `AGENTS.md` says, in at most 120 words. A run that changed nothing posts nothing.
 
 ## Never
