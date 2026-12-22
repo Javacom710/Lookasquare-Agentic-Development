@@ -12,7 +12,7 @@ Same protocol as the Legends repos ([archon `docs/WORKFLOW.md`](https://github.c
 
 ## While GitHub Actions is blocked (OD-08, until the 1 Jan reset)
 
-Owner decision, Himmy, 16 Dec 2026. These rules apply only while Actions can't start jobs on the account. They end the day Actions runs `ci.yml` again; from then the green Actions check is the gate.
+Owner decision, Himmy, 16 Dec 2026. **22 Dec 2026: the `ci` check runs here again** (the repo is public), so it is the merge gate; the direct-deploy steps below stay until `deploy.yml` succeeds. These rules apply only while Actions can't start jobs on the account. They end the day Actions runs `ci.yml` again; from then the green Actions check is the gate.
 
 **Local CI is the PR check.** `ci.yml` runs nothing but `bash scripts/ci-local.sh`, so the same script on a clean checkout is the same gate.
 

@@ -6,7 +6,7 @@ The run book for Codex (Aurelian) in this repo. Himmy's ChatGPT scheduled task p
 
 1. **Check for work before reading anything else.** Look only at the open issues' labels and the open PRs.
    - Any open issue labelled `build-paused`: stop.
-   - One of your own open PRs (`codex/*` or `aurelian/*`) has a failing check or an unanswered review finding at its current head: fix it in one push, run the local checks, post the evidence, and end the run there.
+   - One of your own open PRs (`codex/*` or `aurelian/*`) has a failing check or an unanswered review finding at its current head: fix it in one push, run the local checks, post the evidence, and end the run there. A check that GitHub refused to start (no Actions minutes left) is not a failure when that head has a passing `ci-local.sh` report: ignore it and go on.
    - Three of your PRs are already open: stop.
    - Otherwise pick a job (step 2). **Nothing to do: reply `IDLE` with the reason in one line and end.** No PR, no `PROJECT-STATE.md` entry, no closeout.
 2. **Pick one job.** An open issue by `Javacom710`, labelled `ready`, and all of these:
