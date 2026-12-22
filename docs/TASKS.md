@@ -12,7 +12,7 @@ Review: A↔G cross-review · **O reviews every task marked 🔒**
 | T02 | A | Business schema: `orgs, operators, contacts, opportunities`, per-org pick-lists with LookaSquare defaults (SPEC-01 §3); RLS on every table; RLS tests | T01 | T2, T12 | 🔒 |
 | T03 | A | Core schema: `agents, agent_versions, tools, approvals, events` (append-only by DB permission), `usage, caps, loop_runs, feedback, outcomes` | T02 | T14 | 🔒 |
 | T04 | A | Tool layer: registry, permission check in code before every call, idempotency keys, caps (tokens, calls, retries, ₹ per day/month) with manual-mode fallback | T03 | T6, T9, T13 | 🔒 |
-| T05 | A | Model adapter: Gemini API (Account 1 credit) primary, OpenRouter backup; JSON-schema validation of every output; cost + latency logged to `usage` | T03 | T8 | 🔒 |
+| T05 | A | Model adapter: Gemini API free tier for org 0 (fictional data), DeepInfra for every other org (OD-02, `modelRoute.ts`); JSON-schema validation of every output; tokens, cost and latency reach `usage` through the T04 tool layer. Brief: #5 | T03 | T8 | 🔒 |
 | T06 | G | Fictional data: demo org 0 seed + **20 FICTIONAL test enquiries** (English, Banglish, Hinglish, edge cases) with expected fields; accuracy harness that scores field-level accuracy | T02 | accuracy gate | |
 | T07 | A | Model pick: run the 20 cases on 2–3 models through T05; report accuracy and ₹ per call; **Founder approves the model** | T05, T06 | ≥ 90% gate | |
 | T08 | A | Loop runner (LOOP-TEMPLATE stages, per-agent config, revision cap 3, gates by risk) + Shop Desk v0 config and versioned prompts: capture, update, follow-up rule, look-ups | T04, T05 | T1, T3, T4, T5, T13, T20 | 🔒 |
@@ -28,4 +28,4 @@ Review: A↔G cross-review · **O reviews every task marked 🔒**
 | T16 | O | Security review of 🔒 tasks, full acceptance run T1–T20 on org 0, release package for Founder approval | all | all | |
 
 **Start now (no blockers):** T01 (A). T11 can start in parallel once T01 exists (G).
-**Founder actions before T01/T05:** create Supabase + Cloudflare accounts (T01 step list) · Account 1 AI Studio credit + API key ([BUILD-CAPACITY-PLAN](BUILD-CAPACITY-PLAN.md) §8) · tell Originex which Gmail is Account 1–4 · Android or iPhone.
+**Founder actions before T01/T05:** create Supabase + Cloudflare accounts (T01 step list) · Account 1 API key on the free tier (OD-02, done 15 Dec) · tell Originex which Gmail is Account 1–4 · Android or iPhone.
