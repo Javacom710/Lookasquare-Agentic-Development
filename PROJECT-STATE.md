@@ -2,6 +2,12 @@
 
 Durable status record. Conversation history is temporary; this file is not. Newest entry on top.
 
+## 2026-12-22 (15:15 IST scheduled run) · Aurelian (Codex) · `codex/T05-model-adapter`
+
+- **T05 handed back for clarification.** The issue and task list specify Gemini credit and an OpenRouter backup, while SPEC-01 and OD-02 specify Gemini free tier and DeepInfra, with OpenRouter pending under OD-16.
+- **Recorded:** OD-20 asks the Founder to confirm the provider scope. This branch contains documentation only. No provider calls, implementation changes or acceptance testing were performed.
+- **Next:** Founder confirms the scope and Originex updates #5 before T05 resumes.
+
 ## 2026-12-22 (13:55 IST) · Claude (Originex, live with Himmy) · `claude/gemini-run-book`
 
 - **Gemini's run book** (`docs/GEMINI-JOB.md`) for the pilot (OD-19): Antigravity cloud agents, Account 1, Gemini Helium, one named issue per run, started by Himmy. First job: #52.
