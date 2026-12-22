@@ -2,6 +2,12 @@
 
 Durable status record. Conversation history is temporary; this file is not. Newest entry on top.
 
+## 2026-12-22 (12:40 IST) · Claude (Originex, live with Himmy) · `claude/build-queue`
+
+- **Codex takes jobs from the queue** (OD-19, archon ADR-020): an issue labelled `ready`, claimed as `docs/AURELIAN-JOB.md` now says. Only issues, claims and PRs by `Javacom710` count. OD-18 has Himmy's yes; the ChatGPT task is being created.
+- **Gemini:** accounts are one per project and the pilot starts now (OD-19).
+- **Verification:** `bash scripts/ci-local.sh` (docs only).
+
 ## 2026-12-21 (19:25 IST) · Claude (Originex, Judge) · nightly pass · `claude/judge-nightly-21dec-179786075115319`
 
 - **Merge / deploy:** nothing to merge or deploy. Open PRs are only the owner-gated drafts #27 (content brief and calendar, three answers owed) and #34 (OD-09 ads test).

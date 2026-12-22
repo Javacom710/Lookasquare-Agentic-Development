@@ -69,7 +69,7 @@ The Gemini lane can take a name in the Legends roster whenever Himmy wants; noth
 | # | Decision |
 |---|---|
 | C1 | Add the Gemini lane (Antigravity, Account 1) to the swarm build team with the ownership in §4 |
-| C2 | One Google account per lane (§3); no account rotation on the same work |
+| C2 | One Google account per lane (§3); no account rotation on the same work. **Changed 22 Dec (Himmy, OD-19):** 1 Swarm, 2 Munshi, 3 Kosh, 4 Planwright; Archon has none; the pilot starts now. This replaces the account split in §3 |
 | C3 | ~~Gemini paid tier on Account 1's credit~~ **Revised 15 Dec (owner):** Gemini API free tier, no credit, no billing, fictional data only; real data → DeepInfra |
 | C4 | Cross-review between Aurelian and Gemini; Originex reviews only security/money diffs + acceptance |
 | C5 | No Jules, no Gemini CLI without an API key |

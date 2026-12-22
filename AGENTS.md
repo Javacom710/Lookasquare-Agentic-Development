@@ -32,4 +32,4 @@ A multi-agent business system ("the swarm") with a control layer: agent registry
 12. No new paid service, dependency with a paid tier, or cap increase without Founder approval.
 
 ## Publish the job closeout
-At the end of every job (including review, blocked and no-change jobs) the finishing agent posts its closeout on the [Personal Build Status page](https://github.com/Javacom710/archon/issues/28), following the "Publish the job closeout" rules in archon's AGENTS.md, under the project name **Agentic Swarm**. If cross-repo writing fails, post it on this repo's status issue and flag dashboard sync as pending.
+A run that finds no work ends without a closeout (Himmy, 22 Dec 2026, archon ADR-020). At the end of every other job (including review and blocked jobs) the finishing agent posts its closeout, at most 120 words, on the [Personal Build Status page](https://github.com/Javacom710/archon/issues/28), following the "Publish the job closeout" rules in archon's AGENTS.md, under the project name **Agentic Swarm**. If cross-repo writing fails, post it on this repo's status issue and flag dashboard sync as pending.

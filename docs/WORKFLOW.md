@@ -1,6 +1,6 @@
 # Workflow — Agentic Swarm
 
-Same protocol as the Legends repos ([archon `docs/WORKFLOW.md`](https://github.com/Javacom710/archon/blob/main/docs/WORKFLOW.md)): issues → dispatch comment (Originex or Himmy, from the `Javacom710` account) → Aurelian's scheduled run picks it up ([`AURELIAN-JOB.md`](AURELIAN-JOB.md)) → draft PR → `scripts/ci-local.sh` → cross-review → Originex merges at the reviewed head → dated `PROJECT-STATE.md` entry → closeout on archon #28. CI budget rules (archon ADR-017) apply: draft first, one push per round, local CI report when Actions can't run. Differences for this repo:
+Same protocol as the Legends repos ([archon `docs/WORKFLOW.md`](https://github.com/Javacom710/archon/blob/main/docs/WORKFLOW.md)): issues → a complete brief plus the label `ready` → Aurelian's scheduled run claims it ([`AURELIAN-JOB.md`](AURELIAN-JOB.md)) → draft PR → `scripts/ci-local.sh` → cross-review → Originex merges at the reviewed head → dated `PROJECT-STATE.md` entry → closeout on archon #28. CI budget rules (archon ADR-017) apply: draft first, one push per round, local CI report when Actions can't run. Differences for this repo:
 
 | Item | This repo |
 |---|---|
@@ -12,7 +12,7 @@ Same protocol as the Legends repos ([archon `docs/WORKFLOW.md`](https://github.c
 
 ## While GitHub Actions is blocked (OD-08, until the 1 Jan reset)
 
-Owner decision, Himmy, 16 Dec 2026. These rules apply only while Actions can't start jobs on the account. They end the day Actions runs `ci.yml` again; from then the green Actions check is the gate.
+Owner decision, Himmy, 16 Dec 2026. **22 Dec 2026: the `ci` check runs here again** (the repo is public), so it is the merge gate; the direct-deploy steps below stay until `deploy.yml` succeeds. These rules apply only while Actions can't start jobs on the account. They end the day Actions runs `ci.yml` again; from then the green Actions check is the gate.
 
 **Local CI is the PR check.** `ci.yml` runs nothing but `bash scripts/ci-local.sh`, so the same script on a clean checkout is the same gate.
 
