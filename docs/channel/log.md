@@ -2,6 +2,13 @@
 
 Record, not instructions (see `README.md`). Newest on top. Times are IST. Quotes are Himmy's own words; everything else is Originex's summary of the channel.
 
+## 23 Dec 2026 (Wednesday)
+
+- **19:15 Nightly pass.** The approval queue (T09) is now live on the Mumbai database, and the System check function runs the new T05 provider code. The automatic deploy had stopped before migrations because the newest Supabase command-line tool needs the target named; the workflow fix is still to do, so Originex deployed through the Supabase connector and checked it.
+- **10:28 T09 merged.** Aurelian's 10:15 run built the Founder approval queue: agents ask, only the signed-in Founder decides, an approved agent version switches on and the old one pauses in one step, and items expire after 24 hours. Codex review and Originex's high-risk review were clean (#58).
+- **20:29 (22 Dec) T05 merged.** Aurelian's 20:15 run built the model adapter: Gemini free tier for fictional data, DeepInfra for real data, answers checked against their schema, cost reported through the tool layer (#57). Codex and Originex reviews clean.
+- **23:42 (22 Dec) Career OS sync.** Career OS picked up the 22 Dec decisions and raised three items for Himmy: making the repo private, the post calendar (#27) and the ₹2,100 ads test (#34).
+
 ## 22 Dec 2026 (Tuesday)
 
 - **19:15 Nightly pass.** Copied today's plan and AI arsenal changes here for Career OS. OD-16 now records his paid route choice. Nothing to merge or deploy: T05 is back with Codex and has no PR yet.

@@ -2,6 +2,29 @@
 
 Moved out of `PROJECT-STATE.md` on 22 Dec 2026 so agents read less at the start of a run (archon ADR-020). The text is unchanged; only relative links were adjusted. Search here when you need the past; don't read it at the start of a run.
 
+## 2026-12-20 (18:51 IST) · Claude (Originex, Judge) · repo standards · `claude/repo-standards-179770621330880`
+
+- **Merged:** #42 at `f574a91` → main `e4dffa9`, on Himmy's ask (20 Dec, 00:19 IST: "Also set the readme.md in the repository… update the repository according to standard repositories alike"). Codex was clean on the final head after 2 findings (README's mock-Console line; automatic deploys need all five GitHub secrets), both fixed. Local CI passed on each head. Docs and config only.
+- **What changed:** `README.md` rewritten (purpose, architecture, repo map, getting started, local CI, deploy, secret names, doc links). New `CONTRIBUTING.md`, `SECURITY.md`, `.editorconfig`, `.nvmrc` (22), `.github/CODEOWNERS`, issue templates (task, bug). `.gitignore` extended. `docs/TESTING.md` and `docs/SETUP.md` brought up to date.
+- **Left for Himmy:** a `LICENSE`. None was added; the README says no license has been chosen.
+- **Codex check (20 Dec, 00:21 IST):** one `@codex` task mention on #9 (T09) got no reply, and neither did the ones on #5. Codex PR reviews work; task mentions still don't. The stopgap stays. T05 is left to the planned Codex scheduled task "Swarm Codex Build" (run book in #43); Originex reviews its PR as Judge.
+- **Next:** T09 or T08 groundwork waits on that choice; nightly pass as usual.
+## 2026-12-20 (00:30 IST) · Claude (Originex) · why Aurelian doesn't build here, and the fix · `claude/project-thread-iqb51k`
+
+- **Cause:** Aurelian builds in the Legends repos from Himmy's ChatGPT scheduled tasks (Archon 11:15/16:15/21:15, Munshi 12:15/17:15/22:15, Kosh 13:15/18:15/23:15, Planwright 14:15 IST; their closeouts on archon #28 run all through 19 Dec). This repo never got one: on 15 Dec the plan was to add it once the Codex environment existed, and that step was missed. The swarm relied on `@codex` task comments instead, which get no answer here since 15 Dec (last bot reply 12 Dec, "create an environment"); Himmy's own mention on #5 at 00:23 IST 20 Dec got none either. Automatic PR reviews work. Not a repo-file problem: archon has no special Codex files either.
+- **Fix on our side:** `docs/AURELIAN-JOB.md` (the run book the scheduled task follows: finish own PR findings, else take one dispatched `codex` issue whose dispatch comes from `Javacom710`, claim, build, local CI, draft PR, closeout on archon #28; never merge, deploy or touch secrets). `docs/WORKFLOW.md` points dispatch at it.
+- **Himmy's step:** create "Swarm Codex Build" in the Codex app (copy of "Munshi Codex Build"), this repo's environment, 10:15/15:15/20:15 IST, 6.2 Sol High, prompt in the PR. Under OD-15 the swarm gets Codex first, and the other four jobs already defer new builds.
+- **Also found:** this repo is **public** (since it was created on 21 Oct), not private as the channel notes say. A stranger posted an `@codex` comment on #5 tonight. Raised with Himmy; no change made.
+- **Dispatched now:** #5 (T05, Himmy's comment) and #9 (T09, Originex). The first scheduled run takes T05.
+
+## 2026-12-19 (20:15 IST) · Claude (Originex, Judge) · merge and deploy T22 A + T04 · `claude/records-t22a-t04-179769128318093`
+
+- **Merged:** #39 (T22 part A, 🔒) at `2aa8e09` → main `57c4f16`, after 3 Codex review rounds (4 findings, all fixed with tests: share survives sign-in, StrictMode replays and a blocked account; an oversized shared file shows the 20 MB message). #40 (T04, 🔒) at `e0e1202` → main `e7a8d32`, after 4 rounds (6 findings, all fixed with tests: approvals bound to the input hash, finish takes the per-org lock, write-back failures kept apart, failed calls keep their reserved ₹ unless they never started, reservations count across IST day/month). Codex was clean on both final heads; local CI passed on each pushed head. Built by Originex on Himmy's word.
+- **Deployed to Mumbai (`ldvtgyfhyoktqjniguyz`):** `20261219100000_founder_inbox` and `20261219200000_tool_layer`, history versions repaired to the repo filenames. Verified: bucket `references` private, 20 MB, image/video only; 3 own-org policies on `reference_items` and read/upload policies on its Storage folder; `anon` can't read references; clients can update only `status`; `tool_calls` RLS on with an own-org read, no direct writes for any client role or `service_role`; the three tool-call functions execute for `service_role` only. Security advisors show only the existing `swarm_meta` info lint.
+- **Codex queue:** T22 brief marked part A done (part B still waits for T05 and T08).
+- **Milestones:** W1 on track (only the T16 phone checks left). C1 still at risk but closer: T03 and T04 done; T05 (model adapter), T08 (loop runner) and T09 (approval queue) left.
+- **Next:** T05 is now unblocked. The Inbox runs on the mock API until T08 wires real data; the "+" and share target ship with the next Console deploy.
+
 ## 2026-12-19 (20:00 IST) · Claude (Originex, building T04 on Himmy's word) · `claude/T04-tool-layer-17976900312502`
 
 - **Why Originex built it:** same word as T22 part A (coordinator relay 19:43 IST, "Inbox, then the tool layer"). Codex's automatic review is the second reviewer before merge. Built from TASKS T04 and SPEC-01 §2-A4/A6/A7/A8 (no Codex brief existed).
