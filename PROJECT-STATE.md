@@ -2,6 +2,16 @@
 
 Durable status record. Conversation history is temporary; this file is not. Newest entry on top.
 
+## 2026-12-24 (16:30 IST) · Claude (Originex, Career OS) · `claude/project-thread-gu9hxf`
+
+- **Himmy's answers, 24 Dec (15:52 IST):** ₹2,100 ads test (#34) "Yes"; post calendar (#27) "Yes, go ahead"; making this repo private: "No need", so it stays public.
+- **Calendar moved:** nothing was posted on 21-24 Dec, so the same 16 pieces now run 25 Dec to 7 Jan (`docs/content/CALENDAR-2026-12-25.md`). The four pieces that need no camera go first; their images are made and sent to Himmy in the Career OS thread. One shop visit covers most of the filming.
+- **Ad launch sheet:** `docs/content/AD-LAUNCH-SHEET-C1-LVT.md` (settings, copy, stop rule, results table). Run 6 to 12 Jan; lifetime budget ₹2,100 so Meta can't bill more ad spend than approved.
+- **Not done:** nothing posted, no ad created, nothing spent. No LookaSquare page or ad account is connected to any tool we checked (vidIQ, Higgsfield Meta Ads). Himmy opens the pages, posts, pays and launches (OD-09, OD-11).
+- **This branch contains #27 and #34**, so merging it closes both.
+- **Verification:** `bash scripts/ci-local.sh` (docs only), evidence on the PR.
+- **Next:** Himmy opens the pages and posts the Christmas piece on 25 Dec; numbers by 5 Jan pick the ad.
+
 ## 2026-12-23 (19:20 IST) · Claude (Originex, Judge) · nightly pass · `claude/judge-nightly-23dec-179803363930961`
 
 - **Deployed to Mumbai (`ldvtgyfhyoktqjniguyz`):** `20261223050000_approval_queue` (T09) through the Supabase connector after local CI passed on main `6095a0a`; history version repaired to the filename. `system-check` redeployed (v5) with T05's `providers.ts`. Verified: migration list matches the repo; `pending_approvals` and `decide_approval` execute for `authenticated` only, the three request/expiry functions and `approval_event` for `service_role` only. Advisors: the existing `swarm_meta` info lint and one expected warning that `decide_approval` is a security-definer function signed-in users can call (it checks the Founder inside, as reviewed in #58).
@@ -74,3 +84,13 @@ Durable status record. Conversation history is temporary; this file is not. Newe
 - **Next:** review Codex's T05/T09 PRs as Judge when they arrive; T15 (README) is largely covered by #42, the architecture diagram and test results section remain.
 
 Older entries: [docs/history/PROJECT-STATE-2026.md](docs/history/PROJECT-STATE-2026.md). When this file passes 10 entries, move the oldest there.
+
+## 2026-12-18 (19:20 IST) · Claude (Originex) · `claude/project-thread-mt2jrj`
+
+- **C0 pieces 2 and 3:** content brief v1 (`docs/content/LOOKASQUARE-CONTENT-BRIEF.md`) written from Himmy's SPEC-03 §11 answers (19:03 IST call): IG, FB page, Google Business profile, WhatsApp status (YouTube later); LVT first, plywood and hardware after; stock on hand, own fitting team, area covered, timings, quality assurance and warranties; English + Bengali + Hindi; at least 4 photo pieces + 4 clips a week. First calendar `docs/content/CALENDAR-2026-12-21.md` (21 Dec to 3 Jan, 16 pieces).
+- **Not invented:** handles, phone, map link, localities, timings, LVT brands, price bands and warranty terms are TO FILL in the brief; no post states them. Three extras (free home visit, before/after of real jobs, fitting-time promise) are proposals waiting on his yes.
+- **Verification:** `bash scripts/ci-local.sh` on this head (docs only).
+- **Review on #27 (19 Dec):** calendar and pack now make no "in stock", "take it home" or click-lock claims until the product and lot are checked and Himmy clears them; Google Business step reuses an existing LookaSquare profile (no duplicate); one dedicated mailbox + Meta Business Suite access, no shared login; access record without secrets.
+- **Page setup pack** (`docs/content/PAGE-SETUP-PACK.md`, Himmy 19:08 IST): names to check, bios (EN + BN/HI), image sizes and steps for Instagram, Facebook page, Google Business profile, WhatsApp Business. He opens the accounts and does every login; then OD-15 for auto-posting after his approval.
+- **Next:** Himmy approves each piece before it posts; fill the brief's TO FILL list; load the brief into `content_brief` when T17 lands.
+

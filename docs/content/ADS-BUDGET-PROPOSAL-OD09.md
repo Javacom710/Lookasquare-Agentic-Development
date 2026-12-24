@@ -1,6 +1,6 @@
 # OD-09 — First paid ads for the LookaSquare shop: budget proposal
 
-**STATUS: PROPOSAL, 2026-12-19 — written by Originex for Himmy's yes/no (OD-09, OD-11).** Nothing is spent until Himmy approves this exact amount, and Himmy launches the ad himself in Meta Ads Manager (SPEC-03 §0 rule 2 and M11). Every number below is marked **verified**, **estimate** or **unknown** (OD-11).
+**STATUS: BUDGET APPROVED by Himmy, 24 Dec 2026 ("Yes").** Written by Originex 19 Dec. The yes covers this one ₹2,100 test (about ₹2,478 with GST). Himmy still approves the final ad and launches it himself in Meta Ads Manager (SPEC-03 §0 rule 2 and M11): [launch sheet](AD-LAUNCH-SHEET-C1-LVT.md). Every number below is marked **verified**, **estimate** or **unknown** (OD-11).
 
 ## 1. What I propose
 
@@ -10,7 +10,7 @@
 | Goal | WhatsApp chats with the shop (Meta "Messages" objective, click-to-WhatsApp) |
 | Where | Durgapur, about 15 km around the shop |
 | Who | Ages 25 to 55, broad interests (let Meta find buyers); one ad set |
-| Ad | The best-performing organic LVT post from the first calendar (21 Dec to 3 Jan), re-cut as a 9:16 clip or carousel. Himmy approves the ad itself like any post |
+| Ad | The best-performing organic LVT post from the first calendar (25 Dec to 7 Jan, moved on 24 Dec), re-cut as a 9:16 clip or carousel. Himmy approves the ad itself like any post |
 | Budget | **₹300 a day × 7 days = ₹2,100 ad spend**, about **₹2,478 with 18% GST** |
 | When | After the first posts have run for at least a week, so the ad uses a proven post: earliest 5 Jan, latest start 8 Jan so it ends before the 14 Jan Delhi trip (C2 date 12 Jan) |
 | Campaign cap (M6) | **₹2,500 per campaign, GST included.** A proposal above it can't be approved in the Console |
