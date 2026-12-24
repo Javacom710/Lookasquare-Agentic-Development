@@ -2,6 +2,15 @@
 
 Durable status record. Conversation history is temporary; this file is not. Newest entry on top.
 
+## 2026-12-24 (17:10 IST) · Claude (Originex, Career OS) · `claude/project-thread-gu9hxf`
+
+- **Himmy, 24 Dec (16:56 IST):** "Post, needs to be automated by you, I'll create the accounts by today. But this doesn't follow our brand colour palette. Check that."
+- **Images redone:** all 12 ready-made images now use only the locked LookaSquare colours; the first set had invented shades and a mostly dark ground. The colour and font rule is in the calendar.
+- **Posting route:** Instagram and Facebook feed posts through vidIQ, scheduled by Originex after Himmy's yes on the shown pieces. This is an interim for OD-15; the CMO's own Meta connection stays as planned (~2 Jan). Stories, Google Business profile and WhatsApp status are not automated yet.
+- **Not done:** no LookaSquare account is connected, nothing is scheduled or posted.
+- **Verification:** a script counted the pixels of every image: 95% or more are exact palette values, the rest are blended edge pixels. Local CI evidence is on the PR.
+- **Next:** Himmy creates and connects the accounts and approves the four ready pieces; Originex schedules them, Christmas first (Fri 25 Dec, 11 AM IST).
+
 ## 2026-12-24 (16:00 IST) · Claude (Originex, Career OS) · `claude/project-thread-gu9hxf`
 
 - **Himmy's answers, 24 Dec (15:52 IST):** ₹2,100 ads test (#34) "Yes"; post calendar (#27) "Yes, go ahead"; making this repo private: "No need", so it stays public.

@@ -63,6 +63,6 @@ Display name everywhere: **LookaSquare · Flooring & Interiors, Durgapur** (Inst
 ## 6. After the pages exist (connects to the swarm)
 
 1. Tell Originex the four names/handles and the map link; they go into the content brief (replacing TO FILL).
-2. **OD-15, auto-posting:** Originex gives a short step list to connect the Instagram account and Facebook page to a Meta app; you do the logins and type the access token into Supabase secrets yourself (never in chat). Until that's done, each approved post comes with a one-tap share.
+2. **OD-15, auto-posting:** Originex gives a short step list to connect the Instagram account and Facebook page to a Meta app; you do the logins and type the access token into Supabase secrets yourself (never in chat). Until that's done, Originex schedules approved Instagram and Facebook posts through vidIQ (Himmy, 24 Dec): you open its two sign-in links once.
 3. Google Business profile and WhatsApp status stay one-tap share (no posting API for them in v0).
 4. Every post still waits for your final yes before it goes out, auto-posting or not.

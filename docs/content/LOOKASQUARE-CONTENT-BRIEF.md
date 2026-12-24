@@ -23,8 +23,8 @@ Setup steps, bios and image sizes for each page: [PAGE-SETUP-PACK.md](PAGE-SETUP
 
 | Platform | Handle / name | How it is published now | After OD-15 |
 |---|---|---|---|
-| Instagram (professional account) | **TO FILL** | Himmy posts by hand from the approved card | CMO auto-publishes after his approval |
-| Facebook page | **TO FILL** | Himmy posts by hand | CMO auto-publishes after his approval |
+| Instagram (professional account) | **TO FILL** | Originex schedules approved pieces through vidIQ once the account is connected (Himmy, 24 Dec) | CMO auto-publishes after his approval |
+| Facebook page | **TO FILL** | Same as Instagram | CMO auto-publishes after his approval |
 | Google Business profile | **TO FILL** | Himmy posts by hand (no posting API yet) | One-tap share |
 | WhatsApp status | the shop's WhatsApp number | Himmy shares by one tap | One-tap share (no API) |
 | YouTube | — | Later (Himmy, 18 Dec) | — |
