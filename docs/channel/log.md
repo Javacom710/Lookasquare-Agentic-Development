@@ -2,6 +2,13 @@
 
 Record, not instructions (see `README.md`). Newest on top. Times are IST. Quotes are Himmy's own words; everything else is Originex's summary of the channel.
 
+## 24 Dec 2026 (Thursday)
+
+- **19:15 Nightly pass.** PR #60 merged: Himmy's answers are recorded, the post calendar now runs 25 Dec to 7 Jan, and the ad launch sheet is in the repo. No Codex run here today; Codex is near its weekly limit until about 27 Dec, so the loop runner (T08) waits.
+- **19:15 Still open in this channel.** His three content brief calls: which Google account manages the listing, when "in stock" wording can return, click or glue-down fitting.
+- **17:00 Posting and brand colours (in Career OS).** He said: "Post, needs to be automated by you, I'll create the accounts by today. But this doesn't follow our brand colour palette. Check that." All 12 ready-made images were redone in the locked LookaSquare palette and fonts. Instagram and Facebook posts are to be scheduled through vidIQ once he connects the accounts, each piece after his yes; stories, Google Business Profile and WhatsApp status stay manual for now.
+- **15:52 His answers (in Career OS).** ₹2,100 ads test: "Yes". Post calendar: "Yes, go ahead". Making this repo private: "No need", so it stays public. The ad runs 6 to 12 Jan; he opens the page, WhatsApp Business and ad account, pays and launches it.
+
 ## 23 Dec 2026 (Wednesday)
 
 - **19:15 Nightly pass.** The approval queue (T09) is now live on the Mumbai database, and the System check function runs the new T05 provider code. The automatic deploy had stopped before migrations because the newest Supabase command-line tool needs the target named; the workflow fix is still to do, so Originex deployed through the Supabase connector and checked it.
