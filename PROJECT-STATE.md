@@ -2,6 +2,16 @@
 
 Durable status record. Conversation history is temporary; this file is not. Newest entry on top.
 
+## 2026-12-24 (19:20 IST) · Claude (Originex, Judge) · nightly pass · `claude/judge-nightly-24dec-179811996225002`
+
+- **Merged:** #60 at `e4e6059` → main `8a79d30` (docs and records by Originex; local CI evidence on that head; up to date with main). It records Himmy's own 24 Dec answers in Career OS ("Yes" to the ₹2,100 ads test, "Yes, go ahead" to the post calendar, "No need" to making the repo private), checked against his messages. Drafts #27 and #34 closed as merged with it. Codex's review of #60 stopped on its usage limit, which is not a finding.
+- **Records fix:** #60 appended an 18 Dec entry below the "Older entries" line; it is moved to `docs/history/`, and this file trimmed to 10 entries.
+- **Deploy:** nothing to deploy (docs only).
+- **Codex:** no Aurelian run here on 24 Dec; Codex is near its weekly limit (about 27 Dec reset). T07 and T08 stay ready in the queue.
+- **Milestones:** W1 on track (T16 phone checks). C0 owner-approved. C1 (9 Jan) at risk: T08 and T13 not started, and Codex is out until about 27 Dec. C2's first ad is now launched by hand from the launch sheet (6 to 12 Jan).
+- **Mirror and pull:** `docs/channel/` 24 Dec log section. Career OS: Himmy's answers, brand palette check and automated posting ask (24 Dec).
+- **Next:** review T08 when Aurelian opens it; queue the deploy-workflow fix once a slot frees up.
+
 ## 2026-12-24 (17:10 IST) · Claude (Originex, Career OS) · `claude/project-thread-gu9hxf`
 
 - **Himmy, 24 Dec (16:56 IST):** "Post, needs to be automated by you, I'll create the accounts by today. But this doesn't follow our brand colour palette. Check that."
@@ -68,38 +78,4 @@ Durable status record. Conversation history is temporary; this file is not. Newe
 - **Older entries moved** to `docs/history/PROJECT-STATE-2026.md`, unchanged, so every agent run starts with a short file (archon ADR-020). A script compared the text before and after.
 - **Verification:** `bash scripts/ci-local.sh` (docs only).
 
-## 2026-12-22 (12:40 IST) · Claude (Originex, live with Himmy) · `claude/build-queue`
-
-- **Codex takes jobs from the queue** (OD-19, archon ADR-020): an issue labelled `ready`, claimed as `docs/AURELIAN-JOB.md` now says. Only issues, claims and PRs by `Javacom710` count. OD-18 has Himmy's yes; the ChatGPT task is being created.
-- **Gemini:** accounts are one per project and the pilot starts now (OD-19).
-- **Verification:** `bash scripts/ci-local.sh` (docs only).
-
-## 2026-12-21 (19:25 IST) · Claude (Originex, Judge) · nightly pass · `claude/judge-nightly-21dec-179786075115319`
-
-- **Merge / deploy:** nothing to merge or deploy. Open PRs are only the owner-gated drafts #27 (content brief and calendar, three answers owed) and #34 (OD-09 ads test).
-- **Dispatch:** T05 (#5) and T09 (#9) stay dispatched to Aurelian, the limit of two. No Codex run, PR or `codex/` branch here in the 24 h since dispatch, and no swarm closeout on archon #28. The cause is the missing Codex scheduled task, now recorded as **OD-18** (asked 20 and 21 Dec). Originex doesn't build T05 (coordinator, 20 Dec).
-- **Milestones:** W1 on track (T16 phone checks). C0 delivered; the first calendar day (21 Dec) arrived with #27 still waiting on Himmy. C1 at risk; ROADMAP now says that if T05 hasn't started by about 26 Dec, Originex writes the 4–17 Jan calendar by hand.
-- **Mirror and pull:** `docs/channel/` log section for 21 Dec and memory copy refreshed (a third party's GitHub handle and emails redacted). Career OS: nothing new since 20 Dec 07:28 IST (usage limit).
-- **Next:** review Codex's T05/T09 PRs as Judge when they arrive; hand-written 4–17 Jan calendar if T05 hasn't started by about 26 Dec.
-
-## 2026-12-20 (19:17 IST) · Claude (Originex, Judge) · nightly pass · `claude/judge-nightly-20dec-179777434414095`
-
-- **Merged:** #43 (Aurelian's run book `docs/AURELIAN-JOB.md`, WORKFLOW dispatch line) after merging main into it (PROJECT-STATE entries kept, newest first); local CI passed on `274f6ab`; Codex clean on its content head `e6687dc`; docs only, no owner gate → main `2420d42`.
-- **Deploy:** nothing to deploy (docs only).
-- **Dispatch:** under the run book, a dispatch is a `Javacom710` comment on a `codex` issue. Dispatched now: T05 (#5, Himmy's comment, 20 Dec 00:23 IST) and T09 (#9, Originex's comment, 00:21 IST). Two in flight, the limit. Both wait on Himmy creating the Codex scheduled task "Swarm Codex Build". The paste-brief stopgap is no longer needed once that task runs.
-- **Repo is public** (since 21 Oct 2026, not private as the channel's notes said). README and SECURITY corrected; the run book already accepts dispatch only from `Javacom710`. Making it private is Himmy's call; he was told how.
-- **Milestones:** C0 delivered on time (20 Dec): all pieces wait on his yes (#27 with three answers, #34). W1 on track (T16 phone checks). C1 at risk (T05, T08, T09 left, now with Codex's scheduled task).
-- **Mirror and pull:** `docs/channel/` refreshed (log section for 19–20 Dec, memory copy, T22 brief, withdrawn T03/T06 briefs). Career OS: nothing new; it hit a usage limit at 07:28 IST and may not sync tonight.
-- **Next:** review Codex's T05/T09 PRs as Judge when they arrive; T15 (README) is largely covered by #42, the architecture diagram and test results section remain.
-
 Older entries: [docs/history/PROJECT-STATE-2026.md](docs/history/PROJECT-STATE-2026.md). When this file passes 10 entries, move the oldest there.
-
-## 2026-12-18 (19:20 IST) · Claude (Originex) · `claude/project-thread-mt2jrj`
-
-- **C0 pieces 2 and 3:** content brief v1 (`docs/content/LOOKASQUARE-CONTENT-BRIEF.md`) written from Himmy's SPEC-03 §11 answers (19:03 IST call): IG, FB page, Google Business profile, WhatsApp status (YouTube later); LVT first, plywood and hardware after; stock on hand, own fitting team, area covered, timings, quality assurance and warranties; English + Bengali + Hindi; at least 4 photo pieces + 4 clips a week. First calendar `docs/content/CALENDAR-2026-12-21.md` (21 Dec to 3 Jan, 16 pieces).
-- **Not invented:** handles, phone, map link, localities, timings, LVT brands, price bands and warranty terms are TO FILL in the brief; no post states them. Three extras (free home visit, before/after of real jobs, fitting-time promise) are proposals waiting on his yes.
-- **Verification:** `bash scripts/ci-local.sh` on this head (docs only).
-- **Review on #27 (19 Dec):** calendar and pack now make no "in stock", "take it home" or click-lock claims until the product and lot are checked and Himmy clears them; Google Business step reuses an existing LookaSquare profile (no duplicate); one dedicated mailbox + Meta Business Suite access, no shared login; access record without secrets.
-- **Page setup pack** (`docs/content/PAGE-SETUP-PACK.md`, Himmy 19:08 IST): names to check, bios (EN + BN/HI), image sizes and steps for Instagram, Facebook page, Google Business profile, WhatsApp Business. He opens the accounts and does every login; then OD-15 for auto-posting after his approval.
-- **Next:** Himmy approves each piece before it posts; fill the brief's TO FILL list; load the brief into `content_brief` when T17 lands.
-
