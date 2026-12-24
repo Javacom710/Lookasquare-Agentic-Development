@@ -2,7 +2,7 @@
 
 Durable status record. Conversation history is temporary; this file is not. Newest entry on top.
 
-## 2026-12-24 (16:30 IST) · Claude (Originex, Career OS) · `claude/project-thread-gu9hxf`
+## 2026-12-24 (16:00 IST) · Claude (Originex, Career OS) · `claude/project-thread-gu9hxf`
 
 - **Himmy's answers, 24 Dec (15:52 IST):** ₹2,100 ads test (#34) "Yes"; post calendar (#27) "Yes, go ahead"; making this repo private: "No need", so it stays public.
 - **Calendar moved:** nothing was posted on 21-24 Dec, so the same 16 pieces now run 25 Dec to 7 Jan (`docs/content/CALENDAR-2026-12-25.md`). The four pieces that need no camera go first; their images are made and sent to Himmy in the Career OS thread. One shop visit covers most of the filming.
