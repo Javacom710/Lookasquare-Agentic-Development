@@ -2,15 +2,15 @@
 
 Durable status record. Conversation history is temporary; this file is not. Newest entry on top.
 
-## 2026-12-24 (19:20 IST) · Claude (Originex, Judge) · nightly pass · `claude/judge-nightly-24dec-179811996225002`
+## 2026-12-25 (19:20 IST) · Claude (Originex, Judge) · nightly pass · `claude/judge-nightly-25dec-179820633317652`
 
-- **Merged:** #60 at `e4e6059` → main `8a79d30` (docs and records by Originex; local CI evidence on that head; up to date with main). It records Himmy's own 24 Dec answers in Career OS ("Yes" to the ₹2,100 ads test, "Yes, go ahead" to the post calendar, "No need" to making the repo private), checked against his messages. Drafts #27 and #34 closed as merged with it. Codex's review of #60 stopped on its usage limit, which is not a finding.
-- **Records fix:** #60 appended an 18 Dec entry below the "Older entries" line; it is moved to `docs/history/`, and this file trimmed to 10 entries.
-- **Deploy:** nothing to deploy (docs only).
-- **Codex:** no Aurelian run here on 24 Dec; Codex is near its weekly limit (about 27 Dec reset). T07 and T08 stay ready in the queue.
-- **Milestones:** W1 on track (T16 phone checks). C0 owner-approved. C1 (9 Jan) at risk: T08 and T13 not started, and Codex is out until about 27 Dec. C2's first ad is now launched by hand from the launch sheet (6 to 12 Jan).
-- **Mirror and pull:** `docs/channel/` 24 Dec log section. Career OS: Himmy's answers, brand palette check and automated posting ask (24 Dec).
-- **Next:** review T08 when Aurelian opens it; queue the deploy-workflow fix once a slot frees up.
+- **Since the last pass:** #62 merged by Himmy's account (`ce442f7`): posting through Buffer on his word, the eight approved images, Christmas live on Instagram and Facebook, three more scheduled for 26 Dec, 27 Dec and 1 Jan. Its entry had landed below the 24 Dec Judge entry; entries are back in date order.
+- **Records:** the Google listing question is closed in the content brief and page setup pack (Himmy, 25 Dec: his older business Google account manages the listing; Facebook and Instagram are on the LookaSquare Google account; addresses kept out of this public repo). OD-15 notes the page and Instagram set up and linked (as reported, not confirmed) and the Buffer interim.
+- **Merge / deploy:** nothing else to merge; nothing to deploy.
+- **Codex:** no Aurelian run here on 25 Dec; weekly reset about 27 Dec. T07 and T08 stay ready.
+- **Milestones:** W1 on track (T16 phone checks). C0 posting has started. C1 (9 Jan) at risk: T08 and T13 not started.
+- **Still open with Himmy:** when posts can say "in stock"; click or glue-down fitting.
+- **Next:** review T08 when it arrives; check the scheduled posts went out.
 
 ## 2026-12-25 (13:15 IST) · Claude (Originex, Career OS) · `claude/project-thread-gu9hxf`
 
@@ -20,6 +20,16 @@ Durable status record. Conversation history is temporary; this file is not. Newe
 - **Not done:** Google Business profile, stories, WhatsApp status and YouTube.
 - **Verification:** local CI evidence is on the PR.
 - **Next:** photos or clips for the other 12 pieces; each still needs Himmy's yes before it is scheduled.
+
+## 2026-12-24 (19:20 IST) · Claude (Originex, Judge) · nightly pass · `claude/judge-nightly-24dec-179811996225002`
+
+- **Merged:** #60 at `e4e6059` → main `8a79d30` (docs and records by Originex; local CI evidence on that head; up to date with main). It records Himmy's own 24 Dec answers in Career OS ("Yes" to the ₹2,100 ads test, "Yes, go ahead" to the post calendar, "No need" to making the repo private), checked against his messages. Drafts #27 and #34 closed as merged with it. Codex's review of #60 stopped on its usage limit, which is not a finding.
+- **Records fix:** #60 appended an 18 Dec entry below the "Older entries" line; it is moved to `docs/history/`, and this file trimmed to 10 entries.
+- **Deploy:** nothing to deploy (docs only).
+- **Codex:** no Aurelian run here on 24 Dec; Codex is near its weekly limit (about 27 Dec reset). T07 and T08 stay ready in the queue.
+- **Milestones:** W1 on track (T16 phone checks). C0 owner-approved. C1 (9 Jan) at risk: T08 and T13 not started, and Codex is out until about 27 Dec. C2's first ad is now launched by hand from the launch sheet (6 to 12 Jan).
+- **Mirror and pull:** `docs/channel/` 24 Dec log section. Career OS: Himmy's answers, brand palette check and automated posting ask (24 Dec).
+- **Next:** review T08 when Aurelian opens it; queue the deploy-workflow fix once a slot frees up.
 
 ## 2026-12-24 (17:10 IST) · Claude (Originex, Career OS) · `claude/project-thread-gu9hxf`
 
@@ -74,17 +84,6 @@ Durable status record. Conversation history is temporary; this file is not. Newe
 - **T05 is ready again.** Codex handed it back because `TASKS.md` and the issue still named Gemini credit and OpenRouter. OD-02 already decided the providers, so OD-20 is closed and #5 is rewritten as one full brief.
 - **T05 design note:** the T04 tool layer already reserves the cost and writes `usage`, so the adapter returns tokens and cost and never writes to the database.
 - **Next:** Codex builds T05 (#5) and T09 (#9); Himmy starts the Gemini pilot (#52).
-- **Verification:** `bash scripts/ci-local.sh` (docs only).
-
-## 2026-12-22 (13:55 IST) · Claude (Originex, live with Himmy) · `claude/gemini-run-book`
-
-- **Gemini's run book** (`docs/GEMINI-JOB.md`) for the pilot (OD-19): Antigravity cloud agents, Account 1, Gemini Helium, one named issue per run, started by Himmy. First job: #52.
-- **Facts (Google's docs and Himmy, 22 Dec):** all four accounts are Jio trials; they get Helium and Hydrogen with a lower weekly quota (no number published). Cloud agents work on every individual plan. Whether a trial gets scheduled Automations is not stated, so the pilot checks.
-- **Verification:** `bash scripts/ci-local.sh` (docs only).
-
-## 2026-12-22 (12:55 IST) · Claude (Originex, live with Himmy) · `claude/state-history`
-
-- **Older entries moved** to `docs/history/PROJECT-STATE-2026.md`, unchanged, so every agent run starts with a short file (archon ADR-020). A script compared the text before and after.
 - **Verification:** `bash scripts/ci-local.sh` (docs only).
 
 Older entries: [docs/history/PROJECT-STATE-2026.md](docs/history/PROJECT-STATE-2026.md). When this file passes 10 entries, move the oldest there.

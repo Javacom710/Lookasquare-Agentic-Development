@@ -51,6 +51,8 @@ Display name everywhere: **LookaSquare · Flooring & Interiors, Durgapur** (Inst
 5. Description (up to 750 characters): "LookaSquare is a flooring and interiors shop in Durgapur. You can see and feel our LVT (luxury vinyl) flooring samples here before you choose, and our own team supplies and fits it. Every box is quality checked before it leaves the shop. Visit us or message us on WhatsApp."
 6. Add timings, phone, and WhatsApp/messages. The map link from here fills the brief.
 
+**Status, 25 Dec (Himmy's answer, relayed from his main chat):** the existing listing is managed from his older business Google account; the Facebook page and Instagram run on the LookaSquare Google account. The addresses stay out of this public repo. His main chat reports the listing now reads "LookaSquare Durgapur" with its 19 reviews; category edits were refused and are left alone for a few days.
+
 ## 5. WhatsApp Business
 
 1. Install **WhatsApp Business** on the shop phone (the number from §0).
