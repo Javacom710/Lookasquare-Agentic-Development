@@ -11,6 +11,7 @@ Durable status record. Conversation history is temporary; this file is not. Newe
 - **Milestones:** W1 on track (T16 phone checks). C0 posting has started. C1 (9 Jan) at risk: T08 and T13 not started.
 - **Still open with Himmy:** when posts can say "in stock"; click or glue-down fitting.
 - **Next:** review T08 when it arrives; check the scheduled posts went out.
+- **Added 23:00 IST, deploy fix (`claude/project-thread-3bawak`):** every `deploy.yml` run since Actions came back failed at `db push`. Cause: `version: latest` moved to Supabase CLI v3, which needs `--remote` for the linked project and `--yes` for hosted changes. The CLI is now pinned to 3.8.0, a wrong project ref is refused, and the second Console deploy is gone (Pages builds it through Git). Nothing on `main` was waiting: all seven migrations and `system-check` were already live in Mumbai, and Pages built `36c9133`. **Next:** confirm the first deploy run after the merge is green, then drop the direct-deploy steps from `docs/WORKFLOW.md`.
 
 ## 2026-12-25 (13:15 IST) · Claude (Originex, Career OS) · `claude/project-thread-gu9hxf`
 
