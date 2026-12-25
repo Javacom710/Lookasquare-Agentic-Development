@@ -12,6 +12,14 @@ Durable status record. Conversation history is temporary; this file is not. Newe
 - **Mirror and pull:** `docs/channel/` 24 Dec log section. Career OS: Himmy's answers, brand palette check and automated posting ask (24 Dec).
 - **Next:** review T08 when Aurelian opens it; queue the deploy-workflow fix once a slot frees up.
 
+## 2026-12-25 (13:15 IST) · Claude (Originex, Career OS) · `claude/project-thread-gu9hxf`
+
+- **Himmy, 25 Dec:** approved the four ready pieces (Christmas, 3 questions, Which room, New Year) to go out automatically, and said "Use Buffer for this". vidIQ is out: its plan allows one Instagram account and that slot is taken.
+- **Images:** the eight approved files are in `docs/content/images/2026-12-25/`, so Buffer can fetch them by address.
+- **Not done:** nothing scheduled or posted. The Buffer account had no channels connected at 13:10 IST.
+- **Verification:** local CI evidence is on the PR.
+- **Next:** Himmy connects Instagram and the Facebook page in Buffer; Originex schedules the four pieces (Christmas only if it is still 25 Dec).
+
 ## 2026-12-24 (17:10 IST) · Claude (Originex, Career OS) · `claude/project-thread-gu9hxf`
 
 - **Himmy, 24 Dec (16:56 IST):** "Post, needs to be automated by you, I'll create the accounts by today. But this doesn't follow our brand colour palette. Check that."
