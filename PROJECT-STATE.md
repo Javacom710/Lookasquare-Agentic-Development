@@ -16,9 +16,10 @@ Durable status record. Conversation history is temporary; this file is not. Newe
 
 - **Himmy, 25 Dec:** approved the four ready pieces (Christmas, 3 questions, Which room, New Year) to go out automatically, and said "Use Buffer for this". vidIQ is out: its plan allows one Instagram account and that slot is taken.
 - **Images:** the eight approved files are in `docs/content/images/2026-12-25/`, so Buffer can fetch them by address.
-- **Not done:** nothing scheduled or posted. The Buffer account had no channels connected at 13:10 IST.
+- **Posted and scheduled (13:20 IST):** Himmy connected Instagram and the Facebook page in Buffer. Christmas is live on Facebook; Buffer was still sending it to Instagram when this was written. 3 questions (26 Dec), Which room (27 Dec) and New Year (1 Jan) are scheduled on both for 11 AM IST.
+- **Not done:** Google Business profile, stories, WhatsApp status and YouTube.
 - **Verification:** local CI evidence is on the PR.
-- **Next:** Himmy connects Instagram and the Facebook page in Buffer; Originex schedules the four pieces (Christmas only if it is still 25 Dec).
+- **Next:** photos or clips for the other 12 pieces; each still needs Himmy's yes before it is scheduled.
 
 ## 2026-12-24 (17:10 IST) · Claude (Originex, Career OS) · `claude/project-thread-gu9hxf`
 
