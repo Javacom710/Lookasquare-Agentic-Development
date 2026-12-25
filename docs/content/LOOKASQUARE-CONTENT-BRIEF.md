@@ -88,7 +88,7 @@ SPEC-03 §4 applies in full. For this shop specifically:
 
 ## 10. Still to fill (Himmy, a line each, any time)
 
-1. Instagram handle, Facebook page name, Google Business profile name.
+1. Instagram handle, Facebook page name, Google Business profile name. *(25 Dec: the listing is managed from Himmy's older business Google account and reads "LookaSquare Durgapur"; Facebook and Instagram are on the LookaSquare Google account, set up 25 Dec. Handles still to fill.)*
 2. Shop phone number and map link.
 3. Localities covered and shop timings.
 4. LVT brands/ranges in stock, and any price band he wants shown.

@@ -2,6 +2,14 @@
 
 Record, not instructions (see `README.md`). Newest on top. Times are IST. Quotes are Himmy's own words; everything else is Originex's summary of the channel.
 
+## 25 Dec 2026 (Friday)
+
+- **19:15 Nightly pass.** Records only: the Google listing question is closed in the content brief, and OD-15 notes the new page, Instagram and the Buffer interim. No Codex run here today; the loop runner (T08) waits for Codex's weekly reset (about 27 Dec).
+- **18:00 Shop pages (reported by his main chat).** The Facebook page and Instagram account were set up and he did the last press to link them; the link was still being checked. The Google listing now reads "LookaSquare Durgapur" with its 19 reviews; its category edits were refused and are left alone for a few days. He said he'll buy the lookasquare.com domain (not seen bought).
+- **13:20 First post live (Career OS thread, #62).** He approved the four ready pieces and said "Use Buffer for this". Christmas went out on Instagram and Facebook; 3 questions, Which room and New Year are scheduled for 26 Dec, 27 Dec and 1 Jan at 11 AM.
+- **12:17 Google listing answered (his main chat).** The listing is managed from his older business Google account; Facebook and Instagram are on the LookaSquare Google account. The addresses stay out of this public repo.
+- **Still open:** when posts can say "in stock", and click or glue-down fitting (asked again today).
+
 ## 24 Dec 2026 (Thursday)
 
 - **19:15 Nightly pass.** PR #60 merged: Himmy's answers are recorded, the post calendar now runs 25 Dec to 7 Jan, and the ad launch sheet is in the repo. No Codex run here today; Codex is near its weekly limit until about 27 Dec, so the loop runner (T08) waits.
