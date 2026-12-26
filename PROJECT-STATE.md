@@ -2,6 +2,20 @@
 
 Durable status record. Conversation history is temporary; this file is not. Newest entry on top.
 
+## 2026-12-26 (10:15 IST scheduled run) · Aurelian (Codex) · `codex/T07-model-pick`
+
+- **T07 for review:** a Deno runner compares two or three configured Gemini models through T05 on the 20 FICTIONAL enquiries. Its Markdown report gives the field-score gate, failures by field, and tokens and ₹ per call.
+- **Verification:** mocked tests cover passing and failing candidates, retry usage, privacy, and org 0 enforcement. The exact-head CI report is on the PR.
+- **Next:** review the runner, then the Judge runs the free-tier evaluation separately and the Founder approves the model.
+
+## 2026-12-25 (23:30 IST) · Claude (Originex, Career OS) · `claude/project-thread-gu9hxf`
+
+- **Himmy, 25 Dec:** the ₹2,100 test ad (was 6 to 12 Jan) is on hold. More video on the pages, his references and research on ads come first. No new date is set.
+- **Changed (docs only):** launch sheet, budget proposal, post calendar, `docs/ROADMAP.md` (C2) and OD-09 in `docs/DECISIONS.md`. `docs/channel/` is a mirror and `docs/history/` is a record, so neither was edited.
+- **Not affected:** the posts scheduled for 26 Dec, 27 Dec and 1 Jan. No ad was created and nothing was spent.
+- **Verification:** local CI evidence is on the PR.
+- **Next:** Himmy sets a new date when those three are ready; he also confirms which WhatsApp number the ad opens.
+
 ## 2026-12-25 (19:20 IST) · Claude (Originex, Judge) · nightly pass · `claude/judge-nightly-25dec-179820633317652`
 
 - **Since the last pass:** #62 merged by Himmy's account (`ce442f7`): posting through Buffer on his word, the eight approved images, Christmas live on Instagram and Facebook, three more scheduled for 26 Dec, 27 Dec and 1 Jan. Its entry had landed below the 24 Dec Judge entry; entries are back in date order.
