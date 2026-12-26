@@ -123,7 +123,7 @@ export function scoreAll(cases: readonly EvalCase[], outputs: Record<string, Fie
 export const ACCURACY_GATE_PERCENT = 90;
 
 /** Compares the exact ratio, never the rounded percentage (209 checks: 188 correct is 89.95%, a fail). */
-export function passesGate(report: AccuracyReport): boolean {
+export function passesGate<T extends Pick<AccuracyReport, "correct" | "total">>(report: T): boolean {
   return report.total > 0 && report.correct * 100 >= ACCURACY_GATE_PERCENT * report.total;
 }
 

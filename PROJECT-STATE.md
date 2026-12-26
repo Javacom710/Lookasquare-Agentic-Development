@@ -2,6 +2,12 @@
 
 Durable status record. Conversation history is temporary; this file is not. Newest entry on top.
 
+## 2026-12-26 (10:15 IST scheduled run) · Aurelian (Codex) · `codex/T07-model-pick`
+
+- **T07 for review:** a Deno runner compares two or three configured Gemini models through T05 on the 20 FICTIONAL enquiries. Its Markdown report gives the field-score gate, failures by field, and tokens and ₹ per call.
+- **Verification:** mocked tests cover passing and failing candidates, retry usage, privacy, and org 0 enforcement. The exact-head CI report is on the PR.
+- **Next:** review the runner, then the Judge runs the free-tier evaluation separately and the Founder approves the model.
+
 ## 2026-12-25 (23:30 IST) · Claude (Originex, Career OS) · `claude/project-thread-gu9hxf`
 
 - **Himmy, 25 Dec:** the ₹2,100 test ad (was 6 to 12 Jan) is on hold. More video on the pages, his references and research on ads come first. No new date is set.
