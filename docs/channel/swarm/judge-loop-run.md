@@ -17,6 +17,12 @@ SETUP
 - Work in a clone of Javacom710/lookasquare-agentic-development; pull main first.
 - GitHub GraphQL is blocked: use REST (`gh api repos/Javacom710/lookasquare-agentic-development/...`). Mark a draft ready with POST repos/{owner}/{repo}/pulls/{n}/ccr/ready_for_review. `gh auth status` may say the token is invalid even when access works; test with `gh api repos/Javacom710/lookasquare-agentic-development`. If the repo can't be reached, stop and post that as a blocker.
 
+PASSES THE SCHEDULE STARTS (added 25 Dec 2026, after Himmy asked for the daily nudge to be solved)
+- When the 7:13 PM routine starts the pass, the server's note bars merging, deploying, approving, sending and anything else that can't be undone. Read that note each time and keep to it.
+- Do: steps 0 and 3 to 8 (checks, dispatch check, own work, milestones, records, channel mirror, Career OS pull) and the reviews in step 1. Open one records PR and leave it marked ready with its CI evidence. Skip any single action the note bars, a post to archon #28 included, and list it under PROJECT-STATE "Next".
+- Don't: merge (step 1) or deploy (step 2). The 1:41 PM IST "Legends build loop v2" merges ready PRs; the repo's Deploy workflow deploys each merge. List anything merged but not yet deployed, or a red Deploy run, in PROJECT-STATE "Next".
+- A pass started by a message from Himmy, or by the channel passing one on, keeps the full steps.
+
 EACH RUN, in this order
 0. Today check. Read AGENTS.md, PROJECT-STATE.md, docs/WORKFLOW.md, docs/DECISIONS.md, docs/ROADMAP.md, and the open PRs and issues. If a Judge entry for today already exists (another run did the work), only continue from its "Next". Don't re-review a head an earlier run reviewed.
 1. Merge backlog, oldest PR first. Merge a PR only when all of these hold:
@@ -35,6 +41,7 @@ EACH RUN, in this order
    - docs/channel/log.md: a dated running log, newest on top. Add one dated section for what happened in the agentic-swarm channel since the last section: Himmy's decisions in his own words (short quotes), approvals, rejections, what was built, merged, deployed or tested, and open questions. Read it from the channel timeline and threads with the hearthbot read tools (fetch_project_timeline, list_thread_sessions, fetch_thread). Write it in your own summary words, never a raw dump.
    - docs/channel/memory/: word-for-word copies of this channel's memory files (/channel_private/MEMORY.md and every other file listed under /channel_private/), read with memory_list and memory_read.
    - docs/channel/swarm/: copies of /mnt/project-files/swarm/ai-arsenal.md, swarm-plan-plain.md, cinematic-test-plan.md, judge-loop-run.md, judge-loop-prompt.md and codex-queue/ (any new swarm .md files too).
+   - THE SWARM REPO IS PUBLIC (added 26 Dec 2026). Never mirror /channel_private/content-brainstorm.md (one safe summary line in log.md is enough), anything from /mnt/project-files/raiia/, or Himmy's cost, landing price, job size, margin, fitting fee or profit figures. In the MEMORY.md copy, shorten any line that carries these.
    - Leave out samples/ and any other media, and anything secret: keys, tokens, sign-in or approval codes, passwords, phone numbers, email addresses, account or card numbers, ID numbers. Before committing, grep the folder for these and drop or redact any hit. Also leave out personal asides about other people and anything about his health or money that isn't swarm business.
    - Skip the PR when nothing changed. A mirror-only update is not news for the report, unless the copy failed.
 

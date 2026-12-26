@@ -10,6 +10,14 @@ Durable status record. Conversation history is temporary; this file is not. Newe
 - **Milestones:** W1 on track; C1 (9 Jan) still at risk on T08 and T13; C2 on hold (Himmy).
 - **Backup builder:** #67 (tests for #52, US$0.0021) reviewed, local CI passed on its head, merged.
 - **Next:** review T08 when it arrives; check the Deploy run after each merge.
+- **Nightly pass, 23:10 IST (`claude/judge-nightly-26dec`, started by Himmy: "Reopen and run it"):**
+  - **Deploy checked:** green on `a443048`, the newest main. Mumbai has all seven migrations and `system-check` v6; security advisors show only the two known items. No open PRs.
+  - **Himmy's answers recorded** in the content brief, calendar and ad sheet: LVT is glued down; all 9 LVT colours are in stock; wallpaper is on order; content covers the whole shop, not only floors. Any clip or script that shows planks clicking together must change first (the "Floor first" test, shot 2, is marked).
+  - **Posts:** "3 questions" went out 26 Dec at 11 AM on Instagram and Facebook (seen in Buffer); 27 Dec and 1 Jan are scheduled.
+  - **OD-21 raised:** T07's live model test has no place to run, because the Gemini key exists only in Supabase.
+  - **Codex:** no swarm run recorded after 10:15; T08 (#8) is ready and unclaimed.
+  - **Public repo:** wording tidied in `docs/SETUP.md`. The channel mirror leaves out Himmy's cost and profit figures, the content brainstorm and the RAIIA research; a search of `main` and its history found none of his figures.
+  - **Next:** OD-21 (Himmy); T08 (Aurelian), then its review; the LVT catalogue names go in the brief when they arrive.
 
 ## 2026-12-26 (10:15 IST scheduled run) · Aurelian (Codex) · `codex/T07-model-pick`
 
@@ -32,7 +40,7 @@ Durable status record. Conversation history is temporary; this file is not. Newe
 - **Merge / deploy:** nothing else to merge; nothing to deploy.
 - **Codex:** no Aurelian run here on 25 Dec; weekly reset about 27 Dec. T07 and T08 stay ready.
 - **Milestones:** W1 on track (T16 phone checks). C0 posting has started. C1 (9 Jan) at risk: T08 and T13 not started.
-- **Still open with Himmy:** when posts can say "in stock"; click or glue-down fitting.
+- **Still open with Himmy:** when posts can say "in stock"; click or glue-down fitting. *(Both answered 25 Dec, 23:16 IST.)*
 - **Next:** review T08 when it arrives; check the scheduled posts went out.
 - **Added 23:00 IST, deploy fix (`claude/project-thread-3bawak`):** every `deploy.yml` run since Actions came back failed at `db push`. Cause: `version: latest` moved to Supabase CLI v3, which needs `--remote` for the linked project and `--yes` for hosted changes. The CLI is now pinned to 3.8.0, a wrong project ref is refused, and the second Console deploy is gone (Pages builds it through Git). Nothing on `main` was waiting: all seven migrations and `system-check` were already live in Mumbai, and Pages built `36c9133`. **Next:** confirm the first deploy run after the merge is green, then drop the direct-deploy steps from `docs/WORKFLOW.md`.
 
@@ -87,27 +95,5 @@ Durable status record. Conversation history is temporary; this file is not. Newe
 - **T09 for review:** the server queues immutable approval payloads and draft versions. The signed-in Founder can approve or reject. An approval activates the draft and pauses the previous version in one transaction. Overdue items leave the pending inbox at 24 hours.
 - **Verification:** 11 local database tests cover T10, role checks, expiry, T04 approval binding and retries. The exact-head CI report is on the PR.
 - **Next:** Originex reviews T09. T13 connects the Console to the approval RPCs. The service can persist overdue statuses through `expire_approvals`.
-
-## 2026-12-22 (20:15 IST scheduled run) · Aurelian (Codex) · `codex/T05-model-adapter`
-
-- **T05 for review:** the server adapter applies the approved Gemini and DeepInfra routes, validates JSON Schema, and reports usage through T04. Retries share one token budget and abort signal.
-- **Verification:** T8 and mocked provider tests cover invalid responses, routing, usage, retries and cancellation. The exact-head local CI report is on the PR. All model responses in tests are fictional.
-- **Next:** Originex reviews #5's implementation PR. T08 integrates the adapter with trusted model configuration, including an input token bound that covers provider framing.
-
-## 2026-12-22 (19:25 IST) · Claude (Originex, Judge) · nightly pass · `claude/judge-nightly-22dec-179794708532744`
-
-- **Merge / deploy:** nothing new to merge or deploy. Open PRs are only the owner-gated drafts #27 and #34.
-- **Dispatch:** T05 (#5, ready again after OD-20 closed) and T09 (#9) are in the Codex queue; no Codex PR yet. Gemini pilot run 1 (#52) failed on network access and released its claim.
-- **OD-16:** Himmy's paid route choice recorded (Vercel AI Gateway, relayed 22 Dec); one model with its monthly cost still waits for his yes before any spend.
-- **Milestones:** W1 on track (T16 phone checks). C1 still at risk; the hand-written 4–17 Jan calendar fallback (about 26 Dec) stands if T05 hasn't started.
-- **Mirror and pull:** `docs/channel/` refreshed (22 Dec log section, memory copy, plan section 7 and 8c, AI arsenal). Career OS: nothing new (usage limit until about 25 Dec).
-- **Next:** review Codex's T05/T09 PRs as Judge when they arrive.
-
-## 2026-12-22 (15:54 IST) · Claude (Originex, live with Himmy) · `claude/t05-brief`
-
-- **T05 is ready again.** Codex handed it back because `TASKS.md` and the issue still named Gemini credit and OpenRouter. OD-02 already decided the providers, so OD-20 is closed and #5 is rewritten as one full brief.
-- **T05 design note:** the T04 tool layer already reserves the cost and writes `usage`, so the adapter returns tokens and cost and never writes to the database.
-- **Next:** Codex builds T05 (#5) and T09 (#9); Himmy starts the Gemini pilot (#52).
-- **Verification:** `bash scripts/ci-local.sh` (docs only).
 
 Older entries: [docs/history/PROJECT-STATE-2026.md](docs/history/PROJECT-STATE-2026.md). When this file passes 10 entries, move the oldest there.

@@ -44,7 +44,7 @@ If Ads Manager refuses ₹2,100 as too low for 7 days, stop and tell Originex. D
 - **Message the customer's WhatsApp opens with:** "Hi LookaSquare, I saw your LVT ad. My area is ___ and the room is about ___ sq ft."
 - **First reply:** "Namaskar! Thanks for messaging LookaSquare. Which room is it, roughly how many sq ft, and what is the floor now? নমস্কার! / नमस्ते!"
 
-No price, stock, waterproof, warranty or fitting-method claim until Himmy clears it (brief §9).
+No price, waterproof or warranty claim until Himmy clears it (brief §9). Cleared 25 Dec: "in stock" for the 9 LVT colours, and glue-down fitting.
 
 ## 5. While it runs
 

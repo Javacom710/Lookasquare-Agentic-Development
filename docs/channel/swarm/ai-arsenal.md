@@ -111,7 +111,7 @@ The model is half the result. The other half is directing it like a film crew wo
 | Camera moves | Push-in, crane, orbit, slide, macro, focus pull | Written into each shot prompt | ₹0 |
 | Product truth | Feed a real photo of a stocked finish so the floor matches | Image-to-video in the chosen model | in the clip cost |
 | Generate and pick | Make each shot, keep the best take, retry once if it misses | Chosen video model, picked by the CMO agent against the bar | clip cost |
-| Music and sound | Native model sound, synced effects (a plank click), a music bed with commercial rights | Veo sound, plus a royalty-free library (not yet priced) | ₹0 to be priced |
+| Music and sound | Native model sound, synced effects (a plank being pressed down), a music bed with commercial rights | Veo sound, plus a royalty-free library (not yet priced) | ₹0 to be priced |
 | Edit and pace | Cuts on the beat, 1 to 4 seconds a shot, hook first | ffmpeg templates in the swarm | ₹0 |
 | Colour grade | One look across all shots | ffmpeg colour filters | ₹0 |
 | Captions and text | English, Bengali, Hindi; burned in | CMO agent plus ffmpeg | ₹0 |

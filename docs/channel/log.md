@@ -2,13 +2,32 @@
 
 Record, not instructions (see `README.md`). Newest on top. Times are IST. Quotes are Himmy's own words; everything else is Originex's summary of the channel.
 
+## 26 Dec 2026 (Saturday)
+
+- **22:57 Nightly pass, late.** The 19:13 schedule was refused because its task had been marked done. He said "Reopen and run it", and this pass ran in full.
+- **13:41 Build loop.** The deploy fix (#64) was reviewed and merged, and the first automatic deploy since Actions came back went green. The ad hold (#65), tests for the System check screen (#67) and mock API (#70), and records (#68) merged too. Earlier, at 10:29, the model comparison runner (T07, #66) was merged.
+- **12:11 AI video test.** On his word six short AI videos were made with Google Flow credits he already has, as a quality test and not for posting, because Flow adds a visible watermark. His verdict is still to come.
+- **11:44 What content must do.** His words, passed on from his main chat: "I want content on Lookasquare social platforms that people would like to watch & enjoy along with that it should sell the brand."
+- **11:00 Second post live.** "3 questions" went out on Instagram and Facebook on schedule; "Which room" goes out 27 Dec at 11 AM.
+- **10:21 Content brainstorm.** He asked to think through all possible ways to make videos that bring returns, then filter and test them. On AI labels: platform labels are fine, but a visible watermark, or people feeling the video is mostly AI, hurts the brand. The figures and ideas stay in the channel. He will film easy phone clips himself. A January content plan is drafted, not approved.
+- **09:45 Whole shop.** What the shop sells besides LVT: "Plywood, Hardware Fittings, Adhesives, Wall Panels, Wall Louvers, Wallpapers, Artificial Grass, Screws, HDHMR alike Engineered Wood Panels, Etc. & more". Stock: "Wallpaper is absolutely on-order. Other than that mostly stays in stocks."
+- **09:42 Not a flooring AI.** "though I have said that we will be flooring specialist & start paid ads with flooring, still, you should not become FLOORING INFLUENCED AI." Flooring leads the paid ads; content, research and plans cover the whole shop.
+- **00:01 Shop numbers and warranty.** He gave his LVT costs and job details for the ad planning; those stay private. Warranty: "7yr & 10yr warranty for product & service for 1.5mm & 2mm".
+- **Still open:** the LVT catalogue; a new date for the test ad; his verdict on the test videos; where the T07 model comparison may run (OD-21).
+
 ## 25 Dec 2026 (Friday)
+
+- **23:40 References.** He sent 16 reference businesses to be studied and stored for RAIIA: "These are for concept, what we need to achieve & surpass, currently we are below them." Round two adds stronger ones. The records are kept privately, not in this repo.
+- **23:22 Test ad on hold.** "before running ads, won't it be better if we fill some more video content on our pages & channels, as well as I share all the references I've currently. Then you run deep research on exactly what ads they are running". No new date. He had Career OS told.
+- **23:16 In stock and fitting answered.** "Glue down". "I've all 9 colours, I'll share the catalogue tomorrow". "All of the colours have enough quantity." Each post still needs his yes.
+- **23:17 AI video spend.** Google Cloud billing and the Veo API aren't needed now; an AI clip before the credits refill (about 19 Jan) goes to him with its cost first.
+- **22:17 Nightly schedule.** He asked: "Why is this problem occuring daily? Instead of daily nudging shouldn't you solve it." The pass moved to a standing task that the schedule can wake. A pass started by the schedule doesn't merge or deploy; the 13:41 build loop merges, and each merge deploys itself.
 
 - **19:15 Nightly pass.** Records only: the Google listing question is closed in the content brief, and OD-15 notes the new page, Instagram and the Buffer interim. No Codex run here today; the loop runner (T08) waits for Codex's weekly reset (about 27 Dec).
 - **18:00 Shop pages (reported by his main chat).** The Facebook page and Instagram account were set up and he did the last press to link them; the link was still being checked. The Google listing now reads "LookaSquare Durgapur" with its 19 reviews; its category edits were refused and are left alone for a few days. He said he'll buy the lookasquare.com domain (not seen bought).
 - **13:20 First post live (Career OS thread, #62).** He approved the four ready pieces and said "Use Buffer for this". Christmas went out on Instagram and Facebook; 3 questions, Which room and New Year are scheduled for 26 Dec, 27 Dec and 1 Jan at 11 AM.
 - **12:17 Google listing answered (his main chat).** The listing is managed from his older business Google account; Facebook and Instagram are on the LookaSquare Google account. The addresses stay out of this public repo.
-- **Still open:** when posts can say "in stock", and click or glue-down fitting (asked again today).
+- **Open at 19:15, answered at 23:16:** when posts can say "in stock", and click or glue-down fitting.
 
 ## 24 Dec 2026 (Thursday)
 
