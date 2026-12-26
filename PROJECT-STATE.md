@@ -18,7 +18,7 @@ Durable status record. Conversation history is temporary; this file is not. Newe
   - **Codex:** no swarm run recorded after 10:15; T08 (#8) is ready and unclaimed.
   - **Public repo:** wording tidied in `docs/SETUP.md`. The channel mirror leaves out Himmy's cost and profit figures, the content brainstorm and the RAIIA research; a search of `main` and its history found none of his figures.
   - **Next:** T08 (Aurelian), then its review; the LVT catalogue names go in the brief when they arrive.
-- **Codex is back, 23:55 IST (`claude/judge-nightly-26dec-queue`):**
+- **Codex is back, 23:45 IST (`claude/judge-nightly-26dec-queue`):**
   - Himmy at 23:42: "Codex is reset". This replaces every "resets about 27 Dec" note below. Next swarm run: 27 Dec, 10:15 IST.
   - **T08 (#8) is first in the queue:** ready, unclaimed, its dependencies merged, its brief checked against `f36e710`. A comment there settles the model, token-bound and gate questions that could have stopped a run.
   - **T17 (#72, CMO schema) is lined up behind it.** T17 to T21 were approved with SPEC-03 but missing from `docs/TASKS.md`, where Codex checks dependencies; they are listed now.
