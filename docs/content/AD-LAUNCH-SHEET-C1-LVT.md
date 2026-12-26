@@ -2,11 +2,13 @@
 
 **STATUS: budget approved by Himmy, 24 Dec 2026 ("Yes" to ₹2,100, about ₹2,478 with GST). Not launched.** Himmy opens the ad account, pays, approves the final ad and presses Publish (OD-09, OD-11). Setup facts were checked on 24 Dec 2026; button names can differ slightly in the app.
 
+**ON HOLD (Himmy, 25 Dec 2026). Do not launch.** He wants more video on the pages, his references shared, and research on the ads others run, before the test. No new date is set.
+
 ## 1. Dates
 
-- **Run: Wed 6 Jan to Tue 12 Jan** (7 days). Latest start is Thu 7 Jan, so it ends on 13 Jan, before the Delhi trip on 14 Jan.
-- **Pick the ad on Tue 5 Jan**, after 10 or more days of posts.
-- If the pages or the ad account aren't open by 7 Jan, move the test to after 28 Jan. Don't run it from Delhi: someone has to answer the chats.
+- **No dates while on hold.** The earlier plan (6 to 12 Jan) is withdrawn. Himmy sets the new dates.
+- The run stays 7 days. Pick the ad the day before it starts, from the posts' numbers and the research.
+- Don't run it during the Delhi trip (14 to 28 Jan): someone has to answer the chats.
 
 ## 2. What has to exist first (Himmy)
 
@@ -23,7 +25,7 @@
 | Campaign name | `C1-LVT-test-1` |
 | Where it sends people | Messaging apps, then WhatsApp only [3] |
 | Budget | **Lifetime budget ₹2,100**, not a daily one. Meta may spend up to 25% over a daily budget on some days, but it doesn't charge more than a lifetime budget [4] |
-| Start and end | 6 Jan, 9 AM to 12 Jan, 9 PM IST |
+| Start and end | **Not set (on hold).** 7 days, 9 AM on day 1 to 9 PM on day 7, IST |
 | Place | Durgapur, 15 km around the shop, people living there |
 | Age | 25 to 55, all genders |
 | Interests | None. Let Meta find buyers |
@@ -34,7 +36,7 @@ If Ads Manager refuses ₹2,100 as too low for 7 days, stop and tell Originex. D
 
 ## 4. The ad
 
-**Which post:** the LVT post with the most messages by 5 Jan. If none brought a message, the one with the most saves and shares. If there are too few posts to judge, use the ready-made image "Thinking of a new floor?" (`05-ad-static`).
+**Which post:** the LVT post with the most messages by the day before the run starts. If none brought a message, the one with the most saves and shares. If there are too few posts to judge, use the ready-made image "Thinking of a new floor?" (`05-ad-static`).
 
 - **Text:** "Thinking of a new floor? Send us your area and rough room size on WhatsApp, and we'll help you pick an LVT that fits. Supply and fitting by our own team, in Durgapur. মেঝে বদলান, ঘর বদলান।"
 - **Headline:** "LVT flooring in Durgapur"

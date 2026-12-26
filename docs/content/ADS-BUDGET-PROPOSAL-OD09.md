@@ -2,6 +2,8 @@
 
 **STATUS: BUDGET APPROVED by Himmy, 24 Dec 2026 ("Yes").** Written by Originex 19 Dec. The yes covers this one ₹2,100 test (about ₹2,478 with GST). Himmy still approves the final ad and launches it himself in Meta Ads Manager (SPEC-03 §0 rule 2 and M11): [launch sheet](AD-LAUNCH-SHEET-C1-LVT.md). Every number below is marked **verified**, **estimate** or **unknown** (OD-11).
 
+**LAUNCH ON HOLD (Himmy, 25 Dec 2026):** more video on the pages, his references and ad research come first. No new date is set.
+
 ## 1. What I propose
 
 | | Proposal |
@@ -12,7 +14,7 @@
 | Who | Ages 25 to 55, broad interests (let Meta find buyers); one ad set |
 | Ad | The best-performing organic LVT post from the first calendar (25 Dec to 7 Jan, moved on 24 Dec), re-cut as a 9:16 clip or carousel. Himmy approves the ad itself like any post |
 | Budget | **₹300 a day × 7 days = ₹2,100 ad spend**, about **₹2,478 with 18% GST** |
-| When | After the first posts have run for at least a week, so the ad uses a proven post: earliest 5 Jan, latest start 8 Jan so it ends before the 14 Jan Delhi trip (C2 date 12 Jan) |
+| When | After the first posts have run for at least a week, so the ad uses a proven post: **on hold since 25 Dec, no date set** (was 5 to 8 Jan start) |
 | Campaign cap (M6) | **₹2,500 per campaign, GST included.** A proposal above it can't be approved in the Console |
 | Stop rule | Pause the ad if, after ₹1,000 spent, there are no WhatsApp chats, or each chat costs more than ₹250 |
 
