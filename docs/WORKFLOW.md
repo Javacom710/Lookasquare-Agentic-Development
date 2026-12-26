@@ -10,21 +10,10 @@ Same protocol as the Legends repos ([archon `docs/WORKFLOW.md`](https://github.c
 | Owner gates | As archon WORKFLOW §3, plus: anything that sends a message to a customer, any real customer data on a free model tier |
 | Spec source | `docs/specs/`. Business decisions live in the Business KB (OneDrive) — LookaSquare decisions D1-049 → D1-051 |
 
-## While GitHub Actions is blocked (OD-08, until the 1 Jan reset)
+## Merge and deploy gates (OD-08 ended)
 
-Owner decision, Himmy, 16 Dec 2026. **22 Dec 2026: the `ci` check runs here again** (the repo is public), so it is the merge gate; the direct-deploy steps below stay until `deploy.yml` succeeds. These rules apply only while Actions can't start jobs on the account. They end the day Actions runs `ci.yml` again; from then the green Actions check is the gate.
+Actions runs here again: the repo is public, so its minutes are free. **26 Dec 2026:** the first automatic deploy after the Supabase CLI v3 fix (#64) passed on `dac3b1b` (link, `db push --remote`, `functions deploy`), so the by-hand deploy steps that OD-08 needed are retired.
 
-**Local CI is the PR check.** `ci.yml` runs nothing but `bash scripts/ci-local.sh`, so the same script on a clean checkout is the same gate.
-
-**Judge merge rule.** Originex (the Judge) may accept posted local CI output as the CI evidence for a merge when all of these hold:
-1. A PR comment holds the output of `bash scripts/ci-local.sh`, run on a clean checkout of the PR's head.
-2. The `Head:` line in that output equals the PR's current head SHA. Any later push needs new evidence.
-3. The output ends with `Result: passed.` Anything else, or a missing line, is a fail.
-4. Every other merge rule still holds: cross-review or Originex review (AGENTS.md rule 11), owner gates, no push to `main`.
-
-Budget: the fast suite only, run once per head. No repeat runs of a passing head.
-
-**Direct deploy.** `deploy.yml` can't run, so after a merge to `main` Originex deploys by hand, only after local CI passed on the merged head:
-- Supabase (Mumbai, `ldvtgyfhyoktqjniguyz`): apply pending migrations through the Supabase connector with history versions equal to the repo filenames, and deploy changed Edge Functions. Verify with the migration list, the function source and version, and the security advisors.
-- Swarm Console: Cloudflare Pages builds `main` through its Git integration (no Actions). Creating any new Cloudflare project or Worker needs Himmy's yes first.
-- Record what was deployed and how it was verified in `PROJECT-STATE.md`.
+- **Merge gate:** the green `ci` check on the PR's head (it runs `bash scripts/ci-local.sh`), plus cross-review or Originex review (AGENTS.md rule 11), owner gates, no push to `main`.
+- **Deploy:** every merge to `main` runs `deploy.yml` (migrations and Edge Functions to Supabase Mumbai, `ldvtgyfhyoktqjniguyz`); Cloudflare Pages builds the Swarm Console through its Git integration. Creating any new Cloudflare project or Worker needs Himmy's yes first.
+- **After a merge,** the Judge checks that the Deploy run on the merged head is green and records it in `PROJECT-STATE.md`. If it fails, the Judge fixes the workflow in a PR; deploying by hand through the Supabase connector is the fallback only while that PR waits, verified with the migration list, the function version and the security advisors.

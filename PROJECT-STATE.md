@@ -2,6 +2,14 @@
 
 Durable status record. Conversation history is temporary; this file is not. Newest entry on top.
 
+## 2026-12-26 (14:00 IST) · Claude (Originex, Judge) · Legends build loop · `claude/quirky-lovelace-mu32ri`
+
+- **Merged:** #65 (test ad on hold, `87ce597`) and #64 (deploy fix for Supabase CLI v3, `dac3b1b`; I merged main into it first). Both reviewed by Originex at the merged head; Codex couldn't review (usage limit, resets about 27 Dec). CLI flags checked against the 3.8.0 binary.
+- **Deploy:** the Deploy run on `dac3b1b` is green: link, `db push --remote` (nothing pending) and `functions deploy` all passed. OD-08's by-hand deploy steps are retired in `docs/WORKFLOW.md`; `docs/SETUP.md`, OD-08 and ROADMAP W1 say so.
+- **Queue:** #52 (System check screen tests) moved from the stalled Gemini pilot to the backup builders (`backup`, `ready`); T08 (#8) stays with Codex.
+- **Milestones:** W1 on track; C1 (9 Jan) still at risk on T08 and T13; C2 on hold (Himmy).
+- **Next:** review T08 when it arrives; review the backup PR for #52.
+
 ## 2026-12-26 (10:15 IST scheduled run) · Aurelian (Codex) · `codex/T07-model-pick`
 
 - **T07 for review:** a Deno runner compares two or three configured Gemini models through T05 on the 20 FICTIONAL enquiries. Its Markdown report gives the field-score gate, failures by field, and tokens and ₹ per call.

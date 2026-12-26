@@ -37,4 +37,4 @@ Everything is wired in code. Himmy only types secret values into the pages below
 
 ## Known blocker
 
-GitHub Actions on Himmy's account currently refuses to start jobs ("recent account payments have failed or your spending limit needs to be increased"). Until that clears (owner decision OD-08), merges to `main` do not deploy, and PR checks run through `bash scripts/ci-local.sh`.
+None since 26 Dec 2026. Actions runs again (the repo is public) and the first automatic deploy after the Supabase CLI v3 fix passed. History: OD-08 in `docs/DECISIONS.md`.
