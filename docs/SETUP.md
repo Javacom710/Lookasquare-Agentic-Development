@@ -21,12 +21,12 @@ Everything is wired in code. Himmy only types secret values into the pages below
 - **Cloudflare connected** (Cloudflare connector, account of mitra.sumita@gmail.com, no Pages projects yet). Plan: Cloudflare Pages builds the Console itself from this repo on every push to `main` (Git integration) — no GitHub Actions needed, so **#4 and #5 are no longer needed**. Blocked on one owner step: connect GitHub to Cloudflare Pages once (Cloudflare → Workers & Pages → Create → Pages → Connect to Git → authorize the `Javacom710` GitHub account, this repo only). The API refused project creation until then (error 8000011).
 - Still to enter: #1–#3, only for automatic database deploys once Actions is back (Originex deploys through the Supabase connector until then). `SUPABASE_PROJECT_REF` is now `ldvtgyfhyoktqjniguyz`.
 
-**Update (19 Dec 2026):** GitHub is connected to Cloudflare Pages; project `swarm-console` builds `main` through its Git integration and builds a preview for each pull request, so the Console itself doesn't need #4 and #5. Supabase Mumbai now has six migrations applied by hand (through `20261219200000_tool_layer`), history versions equal to the filenames. Automatic database deploys once Actions is back need all of #1–#5: `deploy.yml` checks the five GitHub secrets before it runs any job.
+**Update (19 Dec 2026):** GitHub is connected to Cloudflare Pages; project `swarm-console` builds `main` through its Git integration and builds a preview for each pull request, so the Console itself doesn't need #4 and #5. Supabase Mumbai now has six migrations applied by hand (through `20261219200000_tool_layer`), history versions equal to the filenames. Automatic database deploys need #1–#3 (#4 and #5 are no longer used since 25 Dec).
 
 ## What happens after
 
-- **Every merge to `main`** runs `.github/workflows/deploy.yml`: database migrations and Edge Functions go to Supabase, then the Swarm Console builds and deploys to Cloudflare Pages (project `swarm-console`, address `swarm-console.pages.dev` unless the name is taken).
-- If any GitHub secret is missing, the deploy is **skipped with a warning**, never half-run.
+- **Every merge to `main`** runs `.github/workflows/deploy.yml`: database migrations and Edge Functions go to Supabase. Cloudflare Pages builds the Swarm Console itself (project `swarm-console`).
+- If any of #1–#3 is missing, the deploy is **skipped with a warning**, never half-run.
 - The Console's first screen is a **system check**: it shows which secrets are present (names only) and can send one fictional test prompt through the model policy.
 
 ## Rules the code enforces
