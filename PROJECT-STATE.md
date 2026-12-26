@@ -24,6 +24,7 @@ Durable status record. Conversation history is temporary; this file is not. Newe
   - **T17 (#72, CMO schema) is lined up behind it.** T17 to T21 were approved with SPEC-03 but missing from `docs/TASKS.md`, where Codex checks dependencies; they are listed now.
   - **C1 (9 Jan) stays at risk:** T08, T18 and T19 have to be built one after another.
   - **OD-21 decided** (Himmy: "Set it up"): the hand-started model test comes in its own pull request. The key waits for him, not before 29 Dec.
+  - **Model test built (`claude/project-thread-3bawak`):** a hand-started workflow, a committed two-model config, a pause between calls for the free tier, and an INCOMPLETE result when the service fails. Run end to end with a made-up key: Google refused it and nothing leaked. The first real run waits for Himmy's key, not before 29 Dec.
   - **Next:** Aurelian claims T08; a separate Originex run or Codex reviews the model-test workflow.
 
 ## 2026-12-26 (10:15 IST scheduled run) · Aurelian (Codex) · `codex/T07-model-pick`

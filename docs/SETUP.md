@@ -13,6 +13,7 @@ Everything is wired in code. Himmy only types secret values into the pages below
 | 5 | `CLOUDFLARE_ACCOUNT_ID` | Same GitHub page. (Shown on the right of your Cloudflare dashboard home page) |
 | 6 | `GEMINI_API_KEY` | Supabase → your project → Edge Functions → Secrets (Manage secrets) |
 | 7 | `DEEPINFRA_API_KEY` | Supabase → your project → Edge Functions → Secrets. Needed only before real shop data (W2) |
+| 8 | `GEMINI_API_KEY` | Same GitHub page as #1. The same free-tier key as #6, for the hand-started model test only (OD-21): fictional enquiries, no billing, ₹0 |
 
 ## Status (16 Dec 2026, 00:40 IST)
 
