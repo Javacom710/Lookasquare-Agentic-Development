@@ -18,6 +18,8 @@ A clip goes to you only if it passes all of these:
 
 ## The clip: "Floor first"
 
+**Change before any reuse (Himmy, 25 Dec: "Glue down"):** shot 2 below shows a plank clicking in. The shop's LVT is glued down, so show a plank being laid on glue and pressed flat, with no click sound.
+
 12 seconds, vertical 9:16 for Reels. Three shots of about 4 seconds each, cut together.
 
 | Time | Shot | Camera | Light | Sound | Text on screen |

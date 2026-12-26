@@ -31,7 +31,9 @@ Setup steps, bios and image sizes for each page: [PAGE-SETUP-PACK.md](PAGE-SETUP
 
 ## 3. Products
 
-**Focus: LVT flooring first** (Himmy: "let's get the systems set up with LVT, and then we will go to the other"). Campaign tag `C1-LVT`.
+**Whole shop, not only floors (Himmy, 26 Dec):** "you should not become FLOORING INFLUENCED AI." LVT leads the paid ads; organic posts, research and plans cover everything the shop sells: "Plywood, Hardware Fittings, Adhesives, Wall Panels, Wall Louvers, Wallpapers, Artificial Grass, Screws, HDHMR alike Engineered Wood Panels, Etc. & more". This narrows the 18 Dec line below.
+
+**Focus: LVT flooring first** (Himmy, 18 Dec: "let's get the systems set up with LVT, and then we will go to the other"). Campaign tag `C1-LVT`.
 
 | Order | Category | When | Campaign tag |
 |---|---|---|---|
@@ -43,12 +45,12 @@ Shop and trust posts that aren't about one product carry `C0-SHOP`.
 
 **Prices:** none shown until Himmy types a price band and its date. No price, discount or offer appears in any post unless he wrote it (SPEC-03 §4 rules 2 and 5). **TO FILL when he wants prices shown:** LVT price band per sq ft, with or without fitting.
 
-**LVT brands, ranges and finishes in stock:** **TO FILL** (names as he wants them shown).
+**LVT brands, ranges and finishes in stock:** 9 colours, all in stock (Himmy, 25 Dec). **TO FILL:** their names, from the catalogue he is sending.
 
 ## 4. What sets the shop apart (Himmy, 18 Dec: "all of these are true")
 
-1. **Stock on hand in Durgapur:** the customer sees and takes the product here, no waiting on a city order. *(Review 19 Dec: posts don't say "in stock" or "take it home", and don't name a fitting method, until the exact product and lot are checked and Himmy clears the wording. Until then they say "see it at the shop" and ask for area, room size and current floor.)*
-2. **Own fitting team:** supply and fitting from one shop.
+1. **Stock on hand in Durgapur:** the customer sees and takes the product here, no waiting on a city order. *(Cleared by Himmy, 25 Dec: all 9 LVT colours are in stock with enough quantity, so LVT posts may say "in stock". On other products he said, 26 Dec: "Wallpaper is absolutely on-order. Other than that mostly stays in stocks", so wallpaper posts say "pick your design, we order it for you", and no post promises every size or design.)*
+2. **Own fitting team:** supply and fitting from one shop. **LVT is glued down** (Himmy, 25 Dec: "Glue down"). No post, clip or script shows or describes planks clicking together; change any that does before it's used.
 3. **Area covered:** Durgapur and nearby (localities TO FILL).
 4. **Clear timings:** the shop is open when it says (timings TO FILL).
 5. **Quality assurance and warranties** (Himmy added this). **Warranty terms TO FILL:** until Himmy writes what is covered and for how long, posts may say the shop checks quality and stands behind its work, but never a warranty length, cover or brand guarantee.
@@ -91,6 +93,6 @@ SPEC-03 §4 applies in full. For this shop specifically:
 1. Instagram handle, Facebook page name, Google Business profile name. *(25 Dec: the listing is managed from Himmy's older business Google account and reads "LookaSquare Durgapur"; Facebook and Instagram are on the LookaSquare Google account, set up 25 Dec. Handles still to fill.)*
 2. Shop phone number and map link.
 3. Localities covered and shop timings.
-4. LVT brands/ranges in stock, and any price band he wants shown.
+4. The LVT catalogue (names and photos of the 9 colours), and any price band he wants shown.
 5. Warranty terms (what, how long).
 6. Yes/no on the three proposed extras in §4.
