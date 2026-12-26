@@ -39,12 +39,15 @@ export interface ModelPickCandidate {
 
 export interface ModelPickConfig {
   orgId: number;
+  /** Wait before every call after the first, so a free tier's per-minute limit isn't hit. Default 0. */
+  secondsBetweenCalls?: number;
   models: readonly ModelPickCandidate[];
 }
 
 interface ModelPickTransport {
   geminiApiKey: string;
   http?: typeof fetch;
+  wait?: (ms: number) => Promise<void>;
 }
 
 interface ModelScore {
@@ -52,7 +55,7 @@ interface ModelScore {
   cases: { id: string; correct: number; total: number }[];
   incorrectByField: Map<string, number>;
   calls: number;
-  adapterFailures: number;
+  failures: Map<string, number>;
   tokensIn: number;
   tokensOut: number;
   costInr: number;
@@ -64,6 +67,10 @@ function checkConfig(config: ModelPickConfig, apiKey: string): void {
   if (config?.orgId !== DEMO_ORG_ID) throw new ModelPickInputError("Model pick requires fictional org 0.");
   if (!Array.isArray(config.models) || config.models.length < 2 || config.models.length > 3) {
     throw new ModelPickInputError("Configure two or three Gemini API model IDs.");
+  }
+  const pause = config.secondsBetweenCalls ?? 0;
+  if (!Number.isInteger(pause) || pause < 0 || pause > 60) {
+    throw new ModelPickInputError("The wait between calls must be 0 to 60 whole seconds.");
   }
   if (typeof apiKey !== "string" || !apiKey.trim()) throw new ModelPickInputError("The Gemini API key is missing.");
 
@@ -94,11 +101,14 @@ function makePrompt(enquiry: string): string {
   ].join("\n");
 }
 
+/** Failures of the service, not of the model's answer: a low score with these proves nothing. */
+const SERVICE_FAILURES = new Set(["rate_limited", "provider_unavailable", "provider_error", "timeout", "aborted"]);
+
 function markdown(models: readonly ModelScore[]): string {
   const lines = [
     "# FICTIONAL model-pick evaluation",
     "",
-    "The gate uses the exact field score. Usage per call uses adapter-reported counts and includes retries. Provider failures score zero for the affected case.",
+    "The gate uses the exact field score. Usage per call uses adapter-reported counts and includes retries. Provider failures score zero for the affected case, so a model below the gate with service failures is INCOMPLETE, not FAIL: run it again.",
     "",
     "| Model | Field accuracy | ≥ " + ACCURACY_GATE_PERCENT + "% gate | HTTP attempts | Input tokens/call | Output tokens/call | ₹/call | Adapter failures |",
     "| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |",
@@ -107,9 +117,11 @@ function markdown(models: readonly ModelScore[]): string {
     const correct = model.cases.reduce((sum, row) => sum + row.correct, 0);
     const total = model.cases.reduce((sum, row) => sum + row.total, 0);
     const percent = 100 * correct / total;
-    const gate = passesGate({ correct, total }) ? "PASS" : "FAIL";
+    const adapterFailures = [...model.failures.values()].reduce((sum, count) => sum + count, 0);
+    const serviceFailed = [...model.failures.keys()].some(status => SERVICE_FAILURES.has(status));
+    const gate = passesGate({ correct, total }) ? "PASS" : serviceFailed ? "INCOMPLETE" : "FAIL";
     const mean = (sum: number, digits: number) => model.calls ? (sum / model.calls).toFixed(digits) : "n/a";
-    lines.push(`| ${model.id} | ${percent.toFixed(2)}% (${correct}/${total}) | ${gate} | ${model.calls} | ${mean(model.tokensIn, 2)} | ${mean(model.tokensOut, 2)} | ${mean(model.costInr, 6)} | ${model.adapterFailures} |`);
+    lines.push(`| ${model.id} | ${percent.toFixed(2)}% (${correct}/${total}) | ${gate} | ${model.calls} | ${mean(model.tokensIn, 2)} | ${mean(model.tokensOut, 2)} | ${mean(model.costInr, 6)} | ${adapterFailures} |`);
   }
   for (const model of models) {
     lines.push("", `## ${model.id}`, "", "| FICTIONAL case | Fields correct |", "| --- | ---: |");
@@ -118,6 +130,12 @@ function markdown(models: readonly ModelScore[]): string {
     const failures = [...model.incorrectByField].sort(([a], [b]) => a.localeCompare(b));
     for (const [field, count] of failures) lines.push(`| ${field} | ${count} |`);
     if (failures.length === 0) lines.push("| None | 0 |");
+    if (model.failures.size > 0) {
+      lines.push("", "| Adapter failure | Cases |", "| --- | ---: |");
+      for (const [status, count] of [...model.failures].sort(([a], [b]) => a.localeCompare(b))) {
+        lines.push(`| ${status} | ${count} |`);
+      }
+    }
   }
   return lines.join("\n") + "\n";
 }
@@ -127,12 +145,19 @@ export async function runModelPick(config: ModelPickConfig, transport: ModelPick
   checkConfig(config, transport.geminiApiKey);
   const results: ModelScore[] = [];
   const send = transport.http ?? fetch;
+  const wait = transport.wait ?? (ms => new Promise<void>(resolve => setTimeout(resolve, ms)));
+  const pauseMs = (config.secondsBetweenCalls ?? 0) * 1_000;
+  // A case makes at most two calls, and the pauses before them must not eat its 20 seconds.
+  const caseTimeoutMs = 20_000 + 2 * pauseMs;
+  let callsSent = 0;
   for (const candidate of config.models) {
     const result: ModelScore = {
-      id: candidate.id, cases: [], incorrectByField: new Map(), calls: 0, adapterFailures: 0,
+      id: candidate.id, cases: [], incorrectByField: new Map(), calls: 0, failures: new Map(),
       tokensIn: 0, tokensOut: 0, costInr: 0,
     };
-    const http: typeof fetch = (input, init) => {
+    const http: typeof fetch = async (input, init) => {
+      if (callsSent > 0 && pauseMs > 0) await wait(pauseMs);
+      callsSent += 1;
       result.calls += 1;
       return send(input, init);
     };
@@ -147,7 +172,7 @@ export async function runModelPick(config: ModelPickConfig, transport: ModelPick
     for (const testCase of cases) {
       const response = await runModel(adapter, {
         orgId: config.orgId, prompt: makePrompt(testCase.text), schema,
-      }, { maxTokens: candidate.maxTokens, signal: AbortSignal.timeout(20_000) });
+      }, { maxTokens: candidate.maxTokens, signal: AbortSignal.timeout(caseTimeoutMs) });
       result.tokensIn += response.tokensIn ?? 0;
       result.tokensOut += response.tokensOut ?? 0;
       result.costInr += response.costInr ?? 0;
@@ -161,7 +186,8 @@ export async function runModelPick(config: ModelPickConfig, transport: ModelPick
           ? ["no_action"]
           : score.mismatches.map(mismatch => mismatch.field);
       } else {
-        result.adapterFailures += 1;
+        const status = response.output.status;
+        result.failures.set(status, (result.failures.get(status) ?? 0) + 1);
         result.cases.push({ id: testCase.id, correct: 0, total: Math.max(1, fields.length) });
         incorrect = fields.length === 0 ? ["no_action"] : fields;
       }
