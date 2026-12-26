@@ -27,5 +27,17 @@ Review: A↔G cross-review · **O reviews every task marked 🔒**
 | T23 | A | Control room (OD-17, added 18 Dec), Founder-only, opened from a "Control" header entry (the 4 tabs stay): **Health** (runs, scheduled jobs, errors, ₹ vs caps, pending approvals, last backup; green/amber/red), **Agents** (pause/resume each, stop-everything switch; manual commands keep working; resume after a stop goes through approval), **Settings** (allow-list, caps, content brief; every change is a pending approval), **Activity** (read-only event-log view). Edge Functions with a Founder check; the client never writes agents, caps or operators | T03, T09, T10, after T22 A | Founder-only, kill switch (T9 pattern), every change logged and approved, no client writes | 🔒 |
 | T16 | O | Security review of 🔒 tasks, full acceptance run T1–T20 on org 0, release package for Founder approval | all | all | |
 
+## SPEC-03 tasks (CMO v0)
+
+Approved 18 Dec (SPEC-03 §9, decision M9) and queued after the shared core tasks. Full scope and tests: [SPEC-03](specs/SPEC-03.md) §9 and §6. An issue is opened when a task's turn comes near.
+
+| # | Lane | Task | Depends on | Covers tests | 🔒 |
+|---|---|---|---|---|---|
+| T17 | A | CMO schema: content brief, content items, connections, metrics, ad proposals; status transitions enforced in the database. Brief: #72 | T03 | CM8, CM14, CM16 (database half) | 🔒 |
+| T18 | A | CMO loop config, versioned templates, content rules in code, ad cap check | T08, T09, T17 | CM1–CM7, CM10, CM11, CM13 | 🔒 |
+| T19 | A | Content tab, draft and final cards, media upload, one-tap share, Approvals and Today additions | T11, T18 | CM15, CM16 | |
+| T20 | A | Monday campaign numbers and fictional demo content data | T10, T17 | CM12 | |
+| T21 | A | Publishing adapter: Instagram and Facebook publishing and metrics behind the channel interface | T17, T18, OD-15 | CM9, CM17, CM18 | 🔒 |
+
 **Start now (no blockers):** T01 (A). T11 can start in parallel once T01 exists (G).
 **Founder actions before T01/T05:** create Supabase + Cloudflare accounts (T01 step list) · Account 1 API key on the free tier (OD-02, done 15 Dec) · tell Originex which Gmail is Account 1–4 · Android or iPhone.
