@@ -11,11 +11,17 @@
 
 Run `npm test -- evals/modelPick.test.ts` to test the comparison locally with fake HTTP responses. It exercises the same T05 adapter as the live evaluation.
 
-For the separate Judge run, create a JSON file with `orgId` set to `0` and a `models` array containing two or three entries. Each entry has an `id` for a Gemini API model confirmed on the free tier, a `maxInputTokens` bound covering the longest benchmark prompt plus provider framing, and a larger `maxTokens` limit for both attempts combined. Keep the key out of the file. Run this in the approved environment with the existing free-tier `GEMINI_API_KEY` binding.
+**Live run (OD-21):** the `Model test` workflow (`.github/workflows/model-pick.yml`) runs the 20 FICTIONAL enquiries on the models in `evals/model-pick.json`. It starts only by hand or from the Judge loop, only on `main`, and needs the `GEMINI_API_KEY` GitHub secret (docs/SETUP.md, #8). It takes about four minutes:
 
 ```sh
-deno run --no-lock --allow-env=GEMINI_API_KEY --allow-net=generativelanguage.googleapis.com \
-  --allow-read=model-pick.json --allow-write=model-pick.md evals/modelPick.ts model-pick.json model-pick.md
+gh api -X POST repos/{owner}/{repo}/actions/workflows/model-pick.yml/dispatches -f ref=main
 ```
 
-The report gives the exact field-score gate, failures by field, and adapter-reported tokens and ₹ per HTTP call, including retries. The Founder approves the model after reviewing the live report.
+This repo is public, so the run page and its log are public too. They show scores, token counts and failure names, never the key, prompts or model text. Keep it that way: no artifacts, no debug logging, no `pull_request` trigger. `evals/modelPick.test.ts` checks this.
+
+- **Models:** `gemini-3.5-flash-lite` and `gemini-3.1-flash-lite`, both free of charge on [Google's price list](https://ai.google.dev/gemini-api/docs/pricing) (read 26 Dec 2026).
+- **Pace:** one call every 5 seconds. Google no longer publishes free limits for these models; two independent readings (2 Sep and 21 Oct 2026) give 15 calls a minute and 500 a day. The Flash models are left out because the same readings give them 20 a day, which one retry would exceed.
+- **Token limits:** `maxInputTokens` covers the longest prompt with its schema; `maxTokens` covers both attempts of a case, thinking included.
+- **INCOMPLETE** means the service failed, so the score proves nothing: run it again. `provider_error` on every case usually means the key was pasted wrong.
+
+The report gives the exact field-score gate, failures by field, and adapter-reported tokens and ₹ per HTTP call, including retries. The Founder approves the model after reviewing the live report. It covers demo org 0; the shop's model runs on DeepInfra and needs its own test (OD-06).

@@ -1,6 +1,10 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 import { runModelPick, type ModelPickConfig } from "./modelPick.ts";
 import fixture from "./enquiries/FICTIONAL-enquiries.json" with { type: "json" };
+import liveConfig from "./model-pick.json" with { type: "json" };
+
+const workflow = readFileSync(new URL("../.github/workflows/model-pick.yml", import.meta.url), "utf8");
 
 const config: ModelPickConfig = {
   orgId: 0,
@@ -102,5 +106,72 @@ describe("T07 fictional model-pick runner", () => {
     await expect(runModelPick({ ...config, models }, { geminiApiKey: fixtureKey, http }))
       .rejects.toThrow(/^Each candidate needs a positive input bound below its total token limit\.$/);
     expect(http).not.toHaveBeenCalled();
+  });
+
+  it("waits before every call after the first, retries and model changes included", async () => {
+    const order: string[] = [];
+    let first = true;
+    const http = vi.fn<typeof fetch>(async (input, init) => {
+      order.push("call");
+      const { testCase } = requestDetails(input, init);
+      if (first) {
+        first = false;
+        return provider(rawResponseText);
+      }
+      return provider(JSON.stringify(testCase.expected));
+    });
+    const wait = vi.fn(async (ms: number) => { order.push("wait " + ms); });
+
+    await runModelPick({ ...config, secondsBetweenCalls: 5 }, { geminiApiKey: fixtureKey, http, wait });
+
+    expect(http).toHaveBeenCalledTimes(41);
+    expect(order).toEqual(["call", ...Array.from({ length: 40 }, () => ["wait 5000", "call"]).flat()]);
+    await expect(runModelPick({ ...config, secondsBetweenCalls: 61 }, { geminiApiKey: fixtureKey, http, wait }))
+      .rejects.toThrow(/^The wait between calls must be 0 to 60 whole seconds\.$/);
+  });
+
+  it("marks a model INCOMPLETE when the service failed, and FAIL when only its answers were wrong", async () => {
+    const http = vi.fn<typeof fetch>(async (input, init) =>
+      requestDetails(input, init).model === config.models[0].id
+        ? new Response(rawResponseText, { status: 429 })
+        : provider(rawResponseText));
+
+    const report = await runModelPick(config, { geminiApiKey: fixtureKey, http });
+
+    expect(report).toMatch(/\| evaluation-candidate-a \| 0\.00% \(0\/\d+\) \| INCOMPLETE \| 20 \|/);
+    expect(report).toContain("| rate_limited | 20 |");
+    expect(report).toMatch(/\| evaluation-candidate-b \| 0\.00% \(0\/\d+\) \| FAIL \| 40 \|/);
+    expect(report).toContain("| invalid_output | 20 |");
+    expect(report).not.toContain(rawResponseText);
+  });
+});
+
+describe("the committed live run", () => {
+  it("uses a config the runner accepts, on org 0, with room for every prompt", async () => {
+    let longest = 0;
+    const http = vi.fn<typeof fetch>(async (input, init) => {
+      const { prompt, testCase } = requestDetails(input, init);
+      longest = Math.max(longest, prompt.length);
+      return provider(JSON.stringify(testCase.expected));
+    });
+    const report = await runModelPick(liveConfig, { geminiApiKey: fixtureKey, http, wait: async () => {} });
+
+    expect(liveConfig.orgId).toBe(0);
+    expect(report.match(/\| PASS \|/g)).toHaveLength(liveConfig.models.length);
+    // Two characters a token is a pessimistic count for this English and JSON prompt.
+    for (const model of liveConfig.models) expect(model.maxInputTokens).toBeGreaterThan(longest / 2);
+  });
+
+  it("starts by hand only and gives the key to one step", () => {
+    const code = workflow.replace(/^\s*#.*$/gm, "");
+    expect(code).toMatch(/^on:\n {2}workflow_dispatch:\npermissions:\n {2}contents: read\n/m);
+    expect(code).toContain("if: github.ref == 'refs/heads/main'");
+    expect(code).toContain("persist-credentials: false");
+    // The first mention only tests whether the secret exists; the second is the run step.
+    expect(code.match(/secrets\.\w+/g)).toEqual(["secrets.GEMINI_API_KEY", "secrets.GEMINI_API_KEY"]);
+    expect(code.match(/GEMINI_API_KEY: \$\{\{ secrets\.GEMINI_API_KEY \}\}/g)).toHaveLength(1);
+    expect(code).toContain("${{ secrets.GEMINI_API_KEY != '' }}");
+    expect(code).not.toMatch(/upload-artifact|actions\/cache|set -x|ACTIONS_STEP_DEBUG/);
+    for (const [, ref] of code.matchAll(/uses: \S+@(\S+)/g)) expect(ref).toMatch(/^[0-9a-f]{40}$/);
   });
 });

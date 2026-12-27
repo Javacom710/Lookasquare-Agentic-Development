@@ -18,12 +18,13 @@ Durable status record. Conversation history is temporary; this file is not. Newe
   - **Codex:** no swarm run recorded after 10:15; T08 (#8) is ready and unclaimed.
   - **Public repo:** wording tidied in `docs/SETUP.md`. The channel mirror leaves out Himmy's cost and profit figures, the content brainstorm and the RAIIA research; a search of `main` and its history found none of his figures.
   - **Next:** T08 (Aurelian), then its review; the LVT catalogue names go in the brief when they arrive.
-- **Codex is back, 23:55 IST (`claude/judge-nightly-26dec-queue`):**
+- **Codex is back, 23:45 IST (`claude/judge-nightly-26dec-queue`):**
   - Himmy at 23:42: "Codex is reset". This replaces every "resets about 27 Dec" note below. Next swarm run: 27 Dec, 10:15 IST.
   - **T08 (#8) is first in the queue:** ready, unclaimed, its dependencies merged, its brief checked against `f36e710`. A comment there settles the model, token-bound and gate questions that could have stopped a run.
   - **T17 (#72, CMO schema) is lined up behind it.** T17 to T21 were approved with SPEC-03 but missing from `docs/TASKS.md`, where Codex checks dependencies; they are listed now.
   - **C1 (9 Jan) stays at risk:** T08, T18 and T19 have to be built one after another.
   - **OD-21 decided** (Himmy: "Set it up"): the hand-started model test comes in its own pull request. The key waits for him, not before 29 Dec.
+  - **Model test built (`claude/project-thread-3bawak`):** a hand-started workflow, a committed two-model config, a pause between calls for the free tier, and an INCOMPLETE result when the service fails. Run end to end with a made-up key: Google refused it and nothing leaked. The first real run waits for Himmy's key, not before 29 Dec.
   - **Next:** Aurelian claims T08; a separate Originex run or Codex reviews the model-test workflow.
 
 ## 2026-12-26 (10:15 IST scheduled run) · Aurelian (Codex) · `codex/T07-model-pick`
