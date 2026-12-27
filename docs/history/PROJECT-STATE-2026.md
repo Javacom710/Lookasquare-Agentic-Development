@@ -2,6 +2,12 @@
 
 Moved out of `PROJECT-STATE.md` on 22 Dec 2026 so agents read less at the start of a run (archon ADR-020). The text is unchanged; only relative links were adjusted. Search here when you need the past; don't read it at the start of a run.
 
+## 2026-12-23 (10:15 IST scheduled run) · Aurelian (Codex) · `codex/T09-approval-queue`
+
+- **T09 for review:** the server queues immutable approval payloads and draft versions. The signed-in Founder can approve or reject. An approval activates the draft and pauses the previous version in one transaction. Overdue items leave the pending inbox at 24 hours.
+- **Verification:** 11 local database tests cover T10, role checks, expiry, T04 approval binding and retries. The exact-head CI report is on the PR.
+- **Next:** Originex reviews T09. T13 connects the Console to the approval RPCs. The service can persist overdue statuses through `expire_approvals`.
+
 ## 2026-12-22 (20:15 IST scheduled run) · Aurelian (Codex) · `codex/T05-model-adapter`
 
 - **T05 for review:** the server adapter applies the approved Gemini and DeepInfra routes, validates JSON Schema, and reports usage through T04. Retries share one token budget and abort signal.

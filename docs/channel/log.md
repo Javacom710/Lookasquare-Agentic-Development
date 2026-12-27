@@ -2,8 +2,17 @@
 
 Record, not instructions (see `README.md`). Newest on top. Times are IST. Quotes are Himmy's own words; everything else is Originex's summary of the channel.
 
+## 27 Dec 2026 (Sunday)
+
+- **19:13 Nightly pass, first one the schedule started on its own.** Shop Desk's loop (T08) came back from Codex and was reviewed: the security side holds, and three fixes are needed before it merges. No message from him in the channel today; 27 and 28 Dec are his days off.
+- **13:43 Model test merged.** The free model test he asked for ("Set it up") passed a separate review and is on GitHub. It waits for his Gemini key, 29 Dec or later.
+- **11:00 Third post live.** "Which room" went out on Instagram and Facebook. New Year is scheduled for 1 Jan.
+- **10:15 Codex couldn't start** its cloud machine; the 15:15 run could and built the loop.
+- **Still open:** the LVT catalogue; the Gemini key; a new date for the test ad; his verdict on the test videos; the January content plan. In Career OS: whether the LVT warranty is the maker's or the shop's own.
+
 ## 26 Dec 2026 (Saturday)
 
+- **23:42 Codex is back, and the model test.** "Codex is reset" and "Set it up": the loop runner went first in Codex's queue, the CMO tables were lined up behind it, and the free model test was built for GitHub (₹0, made-up enquiries). He adds the key himself.
 - **22:57 Nightly pass, late.** The 19:13 schedule was refused because its task had been marked done. He said "Reopen and run it", and this pass ran in full.
 - **13:41 Build loop.** The deploy fix (#64) was reviewed and merged, and the first automatic deploy since Actions came back went green. The ad hold (#65), tests for the System check screen (#67) and mock API (#70), and records (#68) merged too. Earlier, at 10:29, the model comparison runner (T07, #66) was merged.
 - **12:11 AI video test.** On his word six short AI videos were made with Google Flow credits he already has, as a quality test and not for posting, because Flow adds a visible watermark. His verdict is still to come.
