@@ -59,8 +59,8 @@ function httpFor(...answers: unknown[]) {
   });
 }
 
-function desk(http: typeof fetch, configured = true) {
-  return createRpcShopDesk(client, {
+function desk(http: typeof fetch, configured = true, runnerClient = client) {
+  return createRpcShopDesk(runnerClient, {
     env: { GEMINI_API_KEY: "FICTIONAL-http-key" }, http,
     models: configured ? { [model]: { inputInrPerMillion: 0, outputInrPerMillion: 0, inputTokenUpperBound: () => 120 } } : {},
   }, () => new Date("2026-12-16T10:00:00+05:30"));
@@ -70,6 +70,17 @@ const begin = (message: string) => ({ kind: "start" as const, agentId: agent, re
 const approve = (runId: string, reviewId = runId) => ({ kind: "approve" as const, runId, reviewId, requestId: crypto.randomUUID() });
 const recordCount = () => one<{ count: number }>("select count(*)::int as count from opportunities where org_id = 0");
 const toolCount = (tool: string) => one<{ count: number }>("select count(*)::int as count from tool_calls where tool = $1", [tool]);
+const expireTurn = (requestId: string) => db.query(
+  "update loop_turns set started_at = clock_timestamp() - interval '65 seconds' where request_id = $1", [requestId],
+);
+
+async function seedOpportunity() {
+  const contact = await one<{ id: string }>(
+    "insert into contacts (org_id, phone, name) values (0, '+910000000012', 'Ravi') returning id",
+  );
+  await db.query(`insert into opportunities (org_id, contact_id, need, next_action, next_action_due)
+    values (0, $1, 'FICTIONAL work', 'call', '2026-12-21T00:00:00+05:30')`, [contact.id]);
+}
 
 beforeAll(async () => {
   await db.exec(`
@@ -84,10 +95,10 @@ beforeAll(async () => {
       'select (auth.jwt() ->> ''sub'')::uuid';
     alter default privileges in schema public grant execute on functions to anon, authenticated, service_role;
   `);
-  for (const file of ["20261218000000_business_schema.sql", "20261219000000_core_schema.sql",
-    "20261219200000_tool_layer.sql", "20261223050000_approval_queue.sql", "20261227093000_shop_desk_loop.sql"]) {
-    await db.exec(await readFile(new URL(`./${file}`, import.meta.url), "utf8"));
-  }
+  const migrations = ["20261218000000_business_schema.sql", "20261219000000_core_schema.sql",
+    "20261219200000_tool_layer.sql", "20261223050000_approval_queue.sql", "20261227093000_shop_desk_loop.sql"];
+  const sql = await Promise.all(migrations.map(file => readFile(new URL(`./${file}`, import.meta.url), "utf8")));
+  await db.exec(sql.join("\n"));
   await db.query("insert into operators (id, org_id, email, role) values ($1, 0, 'fictional-operator@example.test', 'operator'), ($2, 0, 'fictional-other@example.test', 'operator'), ($3, 0, 'fictional-founder@example.test', 'founder')",
     [operator, other, founder]);
   await db.query("insert into agents (id, org_id, name) values ($1, 0, 'FICTIONAL Shop Desk')", [agent]);
@@ -191,11 +202,7 @@ describe("T08 Shop Desk loop", () => {
   });
 
   it("T5: proposes Won and clears follow-up only on approval", async () => {
-    const contact = await one<{ id: string }>(
-      "insert into contacts (org_id, phone, name) values (0, '+910000000012', 'Ravi') returning id",
-    );
-    await db.query(`insert into opportunities (org_id, contact_id, need, next_action, next_action_due)
-      values (0, $1, 'FICTIONAL work', 'call', '2026-12-21T00:00:00+05:30')`, [contact.id]);
+    await seedOpportunity();
     const run = desk(httpFor({ kind: "update", target: "Ravi", fields: { stage: "Won", amount: 42000 } }));
     const command = begin("FICTIONAL: Ravi paid full, 42000");
     expect(await run(identity, command)).toMatchObject({ status: "waiting_review", proposal: {
@@ -205,6 +212,117 @@ describe("T08 Shop Desk loop", () => {
     expect(await run(identity, approve(command.requestId))).toMatchObject({ status: "done", outcome: "saved" });
     expect(await one("select stage, won_amount_inr::int, next_action, next_action_due from opportunities where org_id = 0"))
       .toEqual({ stage: "Won", won_amount_inr: 42000, next_action: null, next_action_due: null });
+  });
+
+  it.each(["+910000000012", undefined])("preserves the pending Won update on a partial clarification (target %s)", async (target) => {
+    await seedOpportunity();
+    const run = desk(httpFor(
+      { kind: "update", target: "Ravi", fields: { stage: "Won" } },
+      { kind: "update", target, fields: { amount: 42000 } },
+    ));
+    const start = begin("FICTIONAL: Ravi paid in full.");
+    expect(await run(identity, start)).toMatchObject({ status: "waiting_review", missing: ["amount"] });
+
+    const correction = { kind: "rephrase" as const, runId: start.requestId, reviewId: start.requestId,
+      requestId: crypto.randomUUID(), message: "FICTIONAL: 42000." };
+    expect(await run(identity, correction)).toMatchObject({
+      status: "waiting_review", missing: [], proposal: { fields: { stage: "Won", amount: 42000 } },
+    });
+    expect(await run(identity, approve(start.requestId, correction.requestId))).toMatchObject({ outcome: "saved" });
+    expect(await one("select stage, won_amount_inr::int, next_action from opportunities where org_id = 0"))
+      .toEqual({ stage: "Won", won_amount_inr: 42000, next_action: null });
+  });
+
+  it("keeps an earlier update separate when clarification names another opportunity", async () => {
+    await seedOpportunity();
+    const contact = await one<{ id: string }>(
+      "insert into contacts (org_id, phone, name) values (0, '+910000000045', 'Sanjay') returning id",
+    );
+    await db.query(`insert into opportunities (org_id, contact_id, need, next_action, next_action_due)
+      values (0, $1, 'FICTIONAL follow-up', 'call', '2026-12-21T00:00:00+05:30')`, [contact.id]);
+    const run = desk(httpFor(
+      { kind: "update", target: "Ravi", fields: { stage: "Won" } },
+      { kind: "update", target: "Sanjay", fields: { nextAction: "send price" } },
+    ));
+    const start = begin("FICTIONAL: Ravi paid in full.");
+    await run(identity, start);
+    const correction = { kind: "rephrase" as const, runId: start.requestId, reviewId: start.requestId,
+      requestId: crypto.randomUUID(), message: "FICTIONAL: Switch to Sanjay and send the price." };
+    const updated = await run(identity, correction);
+    expect(updated).toMatchObject({ proposal: { fields: { nextAction: "send price" } }, missing: [] });
+    expect(JSON.stringify(updated)).not.toContain('"Won"');
+  });
+
+  it("recovers a review interrupted before its write and allows a new confirmation", async () => {
+    const run = desk(httpFor(walkIn));
+    const start = begin("FICTIONAL: Ravi enquiry.");
+    const card = await run(identity, start);
+    const abandoned = approve(start.requestId);
+    const acquired = await createRpcLoopStore<DeskResult>(client).claim(identity, {
+      requestId: abandoned.requestId, runId: start.requestId, agentId: null,
+      expectedReviewId: start.requestId, hash: await inputHash(abandoned),
+    });
+    if (acquired.status !== "acquired") throw new Error("The test could not claim the abandoned turn.");
+    expect(await run(identity, abandoned)).toEqual({ status: "busy" });
+    await expireTurn(abandoned.requestId);
+
+    const next = approve(start.requestId);
+    expect(await run(identity, next)).toMatchObject({ outcome: "saved" });
+    expect(await run(identity, abandoned)).toEqual(card);
+    expect(await toolCount("shop_desk_save")).toEqual({ count: 1 });
+    expect(await recordCount()).toEqual({ count: 1 });
+  });
+
+  it("closes an interrupted initial turn without restarting its model call", async () => {
+    const http = httpFor();
+    const run = desk(http);
+    const start = begin("FICTIONAL: Ravi enquiry.");
+    expect(await createRpcLoopStore<DeskResult>(client).claim(identity, {
+      requestId: start.requestId, runId: start.requestId, agentId: agent,
+      expectedReviewId: null, hash: await inputHash(start),
+    })).toMatchObject({ status: "acquired" });
+    await expireTurn(start.requestId);
+
+    expect(await run(identity, start)).toMatchObject({ status: "stopped",
+      message: expect.stringContaining("interrupted") });
+    expect(await one("select active_request_id from loop_runs where id = $1", [start.requestId]))
+      .toEqual({ active_request_id: null });
+    expect(http).not.toHaveBeenCalled();
+  });
+
+  it.each([false, true])("reconciles a committed save after loss of the turn response (ledger interrupted %s)", async (failLedger) => {
+    let interrupt = false;
+    const network: RpcClient = {
+      rpc(fn, args) {
+        if (interrupt && (fn === "loop_turn_finish" || (failLedger && fn === "tool_call_finish"))) {
+          return Promise.resolve({ data: null, error: { message: "FICTIONAL connection interruption" } });
+        }
+        return client.rpc(fn, args);
+      },
+    };
+    const run = desk(httpFor(walkIn), true, network);
+    const start = begin("FICTIONAL: Ravi enquiry.");
+    await run(identity, start);
+    const save = approve(start.requestId);
+
+    interrupt = true;
+    await expect(run(identity, save)).rejects.toThrow("Could not record the loop turn.");
+    expect(await recordCount()).toEqual({ count: 1 });
+    expect(await one("select status from tool_calls where tool = 'shop_desk_save'")).toEqual({
+      status: failLedger ? "running" : "succeeded",
+    });
+    interrupt = false;
+    await expireTurn(save.requestId);
+
+    const saved = await run(identity, save);
+    expect(saved).toMatchObject({ status: "done", outcome: "saved" });
+    expect(await run(identity, save)).toEqual(saved);
+    expect(await run(identity, approve(start.requestId))).toEqual({ status: "stale" });
+    expect(await recordCount()).toEqual({ count: 1 });
+    expect(await toolCount("shop_desk_save")).toEqual({ count: 1 });
+    expect(await one("select status from tool_calls where tool = 'shop_desk_save'")).toEqual({ status: "succeeded" });
+    expect(await one("select count(*)::int as count from outcomes where metric = 'record_saved'"))
+      .toEqual({ count: 1 });
   });
 
   it("T13: ignores a pasted instruction without making a tool call", async () => {

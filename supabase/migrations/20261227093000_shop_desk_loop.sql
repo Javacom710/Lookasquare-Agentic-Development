@@ -15,9 +15,11 @@ create table public.loop_turns (
   loop_run_id uuid not null,
   input_hash text not null check (input_hash ~ '^[0-9a-f]{64}$'),
   started_at timestamptz not null default clock_timestamp(),
+  save_call_id uuid,
   result jsonb,
   primary key (org_id, request_id),
-  foreign key (org_id, loop_run_id) references public.loop_runs (org_id, id)
+  foreign key (org_id, loop_run_id) references public.loop_runs (org_id, id),
+  foreign key (org_id, save_call_id) references public.tool_calls (org_id, id)
 );
 alter table public.loop_turns enable row level security;
 revoke all on public.loop_turns from public, anon, authenticated, service_role;
@@ -34,8 +36,11 @@ as $$
 declare
   run public.loop_runs%rowtype;
   turn public.loop_turns%rowtype;
+  interrupted public.loop_turns%rowtype;
   version public.agent_versions%rowtype;
+  org_token_limit integer;
   prior jsonb;
+  recovered jsonb;
   token_limit integer;
 begin
   if p_org_id is null or p_operator_id is null or p_run_id is null or p_request_id is null
@@ -48,7 +53,16 @@ begin
     return jsonb_build_object('status', 'unavailable');
   end if;
 
+  -- T04 takes this lock before it can reserve or finish a tool call. Keep the
+  -- same lock order when a turn may need to reconcile its write receipt.
+  select max_tokens_per_call into org_token_limit from public.caps where org_id = p_org_id for update;
+  if not found then raise exception 'loop organization has no caps' using errcode = '42501'; end if;
+
   if p_agent_id is not null then
+    if exists (select 1 from public.loop_turns where org_id = p_org_id
+        and request_id = p_request_id and loop_run_id <> p_run_id) then
+      return jsonb_build_object('status', 'stale');
+    end if;
     select * into version from public.agent_versions
     where org_id = p_org_id and agent_id = p_agent_id and status = 'active';
     if found then
@@ -69,12 +83,20 @@ begin
       return jsonb_build_object('status', 'stale');
     end if;
     if turn.result is not null then return jsonb_build_object('status', 'replay', 'result', turn.result); end if;
-    if turn.started_at <= clock_timestamp() - interval '1 minute' then
-      return jsonb_build_object('status', 'unavailable');
-    end if;
-    return jsonb_build_object('status', 'busy');
   end if;
-  if run.active_request_id is not null then return jsonb_build_object('status', 'busy'); end if;
+  if run.active_request_id is not null then
+    select * into interrupted from public.loop_turns
+    where org_id = run.org_id and loop_run_id = run.id and request_id = run.active_request_id;
+    if not found then raise exception 'active loop turn missing' using errcode = '55000'; end if;
+    if interrupted.started_at > clock_timestamp() - interval '1 minute' then
+      return jsonb_build_object('status', 'busy');
+    end if;
+    recovered := swarm_private.recover_loop_turn(run, interrupted);
+    if interrupted.request_id = p_request_id then
+      return jsonb_build_object('status', 'replay', 'result', recovered);
+    end if;
+    select * into run from public.loop_runs where id = run.id;
+  end if;
 
   if p_agent_id is null then
     if run.status <> 'waiting_review' or run.review_request_id is distinct from p_expected_review_id then
@@ -87,9 +109,7 @@ begin
   end if;
 
   select * into version from public.agent_versions where org_id = run.org_id and id = run.agent_version_id;
-  select floor(swarm_private.tighter_cap(max_tokens_per_call, version.caps, 'max_tokens_per_call'))::integer
-  into token_limit from public.caps where org_id = run.org_id;
-  if token_limit is null then raise exception 'loop organization has no caps' using errcode = '42501'; end if;
+  token_limit := floor(swarm_private.tighter_cap(org_token_limit, version.caps, 'max_tokens_per_call'))::integer;
 
   insert into public.loop_turns (org_id, request_id, loop_run_id, input_hash)
   values (p_org_id, p_request_id, run.id, p_input_hash)
@@ -168,6 +188,58 @@ begin
 end
 $$;
 
+-- Called with the org's T04 lock and the run row locked. A committed mutation
+-- has a receipt even if the worker died before recording its tool or turn result.
+create function swarm_private.recover_loop_turn(run public.loop_runs, turn public.loop_turns)
+returns jsonb
+language plpgsql
+set search_path = ''
+as $$
+declare
+  recovered jsonb;
+  idle_from timestamptz;
+  recovery_time timestamptz := clock_timestamp();
+  call_prefix text := 'loop:' || run.id || ':' || turn.request_id || ':';
+begin
+  if turn.save_call_id is not null then
+    perform public.tool_call_finish(run.org_id, turn.save_call_id, true, 'save recovered');
+    recovered := jsonb_build_object('status', 'done', 'stage', 13, 'roundsUsed', run.rounds_used, 'outcome', 'saved');
+    perform public.loop_turn_finish(run.org_id, run.operator_id, run.id, turn.request_id,
+      recovered, array[10, 11, 12, 13], null, '{"metric":"record_saved","value":1}'::jsonb);
+    return recovered;
+  end if;
+
+  select result into recovered from public.loop_turns
+  where org_id = run.org_id and loop_run_id = run.id and request_id = run.review_request_id;
+  if recovered is null then
+    recovered := jsonb_build_object('status', 'stopped', 'stage', run.stage, 'roundsUsed', run.rounds_used,
+      'message', 'The previous request was interrupted. Start a new enquiry or use the manual Add form.');
+    perform public.loop_turn_finish(run.org_id, run.operator_id, run.id, turn.request_id,
+      recovered, array[]::integer[], null, null);
+    return recovered;
+  end if;
+
+  -- Restore the last reviewed proposal. Leave uncertain tool usage reserved by
+  -- T04, and exclude only time after all recorded work is known to have stopped.
+  select case when count(*) filter (where status = 'running') = 0
+    then greatest(turn.started_at, max(finished_at)) end
+  into idle_from from public.tool_calls
+  where org_id = run.org_id and loop_run_id = run.id
+    and left(idempotency_key, length(call_prefix)) = call_prefix;
+
+  update public.loop_turns set result = recovered
+  where org_id = run.org_id and request_id = turn.request_id and loop_run_id = run.id;
+  update public.loop_runs set status = 'waiting_review', active_request_id = null,
+    review_time = review_time + coalesce(greatest(recovery_time - idle_from, interval '0'), interval '0'),
+    review_started_at = recovery_time
+  where id = run.id;
+  insert into public.events (org_id, actor_kind, actor, tool, input_ref, result, idempotency_key, loop_run_id)
+  values (run.org_id, 'system', 'loop runner', 'loop_runner', 'turn:' || turn.request_id,
+          'review restored after interruption', call_prefix || 'recovered', run.id);
+  return recovered;
+end
+$$;
+
 create function public.shop_desk_lookup(p_org_id integer, p_query text, p_value text, p_today date)
 returns jsonb
 language plpgsql
@@ -221,6 +293,9 @@ as $$
 declare
   contact_id uuid;
   reviewed jsonb;
+  claim_id uuid;
+  call_id uuid;
+  receipt uuid;
   fields jsonb := p_proposal -> 'fields';
   target jsonb := p_proposal -> 'target';
   current_row public.opportunities%rowtype;
@@ -229,17 +304,29 @@ declare
   next_due timestamptz;
   until_date timestamptz;
 begin
-  select t.result into reviewed
+  select t.result, r.active_request_id, c.id into reviewed, claim_id, call_id
   from public.loop_runs r
   join public.loop_turns t on (t.org_id, t.loop_run_id, t.request_id) = (r.org_id, r.id, r.review_request_id)
   join public.tool_calls c on (c.org_id, c.loop_run_id) = (r.org_id, r.id)
   where r.org_id = p_org_id and r.id = p_run_id and r.operator_id = p_operator_id
     and r.active_request_id is not null and c.tool = 'shop_desk_save' and c.status = 'running'
     and c.idempotency_key = p_key
-    and c.idempotency_key = 'loop:' || r.id || ':' || r.active_request_id || ':shop_desk_save';
+    and c.idempotency_key = 'loop:' || r.id || ':' || r.active_request_id || ':shop_desk_save'
+  for update of r;
   if not found or (reviewed -> 'proposal') is distinct from p_proposal
      or (reviewed -> 'missing') is distinct from '[]'::jsonb then
     raise exception 'Shop Desk write needs a confirmed, checked proposal' using errcode = '42501';
+  end if;
+  -- The receipt and the record change commit or roll back together. A late
+  -- worker cannot save after recovery has cleared or replaced its request.
+  update public.loop_turns set save_call_id = call_id
+  where org_id = p_org_id and request_id = claim_id and loop_run_id = p_run_id
+    and save_call_id is null and result is null;
+  if not found then
+    select save_call_id into receipt from public.loop_turns
+    where org_id = p_org_id and request_id = claim_id and loop_run_id = p_run_id;
+    if receipt = call_id then return; end if;
+    raise exception 'Shop Desk turn already finalized' using errcode = '55000';
   end if;
 
   if p_proposal ->> 'kind' = 'capture' then
@@ -295,6 +382,10 @@ cross join (values ('shop_desk_parse', 'read', array[]::text[]),
   ('shop_desk_lookup', 'read', array['contacts', 'opportunities']),
   ('shop_desk_save', 'write', array['contacts', 'opportunities'])) as spec(name, access, tables)
 on conflict (org_id, name) do nothing;
+
+revoke all on function swarm_private.recover_loop_turn(public.loop_runs, public.loop_turns)
+  from public, anon, authenticated, service_role;
+grant execute on function swarm_private.recover_loop_turn(public.loop_runs, public.loop_turns) to service_role;
 
 revoke all on function public.loop_turn_claim(integer, uuid, uuid, uuid, uuid, uuid, text),
   public.loop_turn_finish(integer, uuid, uuid, uuid, jsonb, integer[], jsonb, jsonb),
@@ -372,6 +463,10 @@ begin
 
   if run.status <> 'running' then
     return swarm_private.tool_call_denied(p_org_id, actor, p_tool, p_idempotency_key, run.id, 'run_not_running');
+  end if;
+  if run.operator_id is not null and (run.active_request_id is null or
+      p_idempotency_key <> 'loop:' || run.id || ':' || run.active_request_id || ':' || p_tool) then
+    return swarm_private.tool_call_denied(p_org_id, actor, p_tool, p_idempotency_key, run.id, 'stale_loop_turn');
   end if;
   if ver.status <> 'active' then
     return swarm_private.tool_call_denied(p_org_id, actor, p_tool, p_idempotency_key, run.id, 'agent_not_active');

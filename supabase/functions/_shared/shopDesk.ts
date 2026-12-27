@@ -48,7 +48,7 @@ type Lookup =
   | { query: "due_today" };
 type Plan =
   | { kind: "capture"; fields: CaptureFields }
-  | { kind: "update"; target: string; fields: UpdateFields }
+  | { kind: "update"; target?: string; fields: UpdateFields }
   | { kind: "lookup"; lookup: Exclude<Lookup, { query: "opportunity" }> }
   | { kind: "ignore" };
 
@@ -78,7 +78,7 @@ const planSchema: ModelRequest["schema"] = {
     { type: "object", additionalProperties: false, required: ["kind", "fields"], properties: {
       kind: { const: "capture" }, fields: captureFields,
     } },
-    { type: "object", additionalProperties: false, required: ["kind", "target", "fields"], properties: {
+    { type: "object", additionalProperties: false, required: ["kind", "fields"], properties: {
       kind: { const: "update" }, target: { type: "string", minLength: 1, maxLength: 200 }, fields: updateFields,
     } },
     { type: "object", additionalProperties: false, required: ["kind", "lookup"], properties: {
@@ -237,6 +237,7 @@ function prompt(message: string, today: string, previous?: Proposal): string {
     "Look-ups are contact by name, category this week, or due today. Unsupported and non-enquiry messages are ignored.",
     "Today in India: " + today,
     previous ? "Keep earlier facts unless the operator corrects them. Previous checked fields: " + JSON.stringify(previous.fields) : "",
+    previous?.kind === "update" ? "An update clarification may omit the target to keep the previously checked opportunity." : "",
     "Quoted enquiry: " + JSON.stringify(message),
   ].filter(Boolean).join("\n");
 }
@@ -349,7 +350,11 @@ export function createShopDesk(deps: Dependencies) {
       return finish(proposalReview({ kind: "capture", fields }, context, roundsUsed));
     }
 
-    const lookup: Lookup = plan.kind === "lookup" ? plan.lookup : { query: "opportunity", value: plan.target.trim() };
+    if (plan.kind === "update" && !plan.target?.trim()) {
+      if (before?.kind !== "update") return finish(review(context, roundsUsed, ["uniqueOpportunity"]));
+      return finish(proposalReview({ ...before, fields: { ...before.fields, ...plan.fields } }, context, roundsUsed));
+    }
+    const lookup: Lookup = plan.kind === "lookup" ? plan.lookup : { query: "opportunity", value: plan.target!.trim() };
     if ("value" in lookup && !lookup.value.trim()) return finish(stop());
     const handler = defineLoopTool(SHOP_DESK_TOOLS.lookup, "read", () => lookup,
       (query, signal) => data.lookup(context, query, today, signal));
@@ -361,6 +366,10 @@ export function createShopDesk(deps: Dependencies) {
     if (found.output.length !== 1) {
       return finish(review(context, roundsUsed, ["uniqueOpportunity"]));
     }
-    return finish(proposalReview({ kind: "update", target: found.output[0] as Target, fields: plan.fields }, context, roundsUsed));
+    const target = found.output[0] as Target;
+    const fields = before?.kind === "update" && before.target.id === target.id
+      ? { ...before.fields, ...plan.fields }
+      : plan.fields;
+    return finish(proposalReview({ kind: "update", target, fields }, context, roundsUsed));
   };
 }
