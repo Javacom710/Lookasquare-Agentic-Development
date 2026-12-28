@@ -33,6 +33,8 @@ interface UpdateFields {
 }
 interface Target {
   id: string;
+  need: string;
+  createdAt: string;
   updatedAt: string;
   stage: OpportunityStage;
   nextAction: string | null;
@@ -40,9 +42,14 @@ interface Target {
   parkedUntil: string | null;
   lostReason: string | null;
 }
+interface UpdateProposal {
+  kind: "update";
+  target: Target;
+  fields: UpdateFields;
+}
 type Proposal =
   | { kind: "capture"; fields: CaptureFields }
-  | { kind: "update"; target: Target; fields: UpdateFields };
+  | UpdateProposal;
 type Lookup =
   | { query: "contact" | "category_week" | "opportunity"; value: string }
   | { query: "due_today" };
@@ -104,10 +111,17 @@ const manual = "Use the manual Add form or search for the record.";
 const requestIdPattern = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 const dayPattern = /^\d{4}-\d{2}-\d{2}$/;
 
+interface PendingOpportunitySelection {
+  fields: UpdateFields;
+  opportunities: Target[];
+  previous?: UpdateProposal;
+}
+
 interface ReviewResult extends LoopResult {
   status: "waiting_review";
   reviewId: string;
   proposal?: Proposal;
+  pendingOpportunitySelection?: PendingOpportunitySelection;
   missing?: string[];
   question?: string;
 }
@@ -142,10 +156,11 @@ export function createRpcShopDeskData(client: RpcClient): ShopDeskData {
   };
 }
 
-type Command =
+export type ShopDeskCommand =
   | { kind: "start"; requestId: string; agentId: string; message: string }
   | { kind: "approve" | "reject"; requestId: string; runId: string; reviewId: string }
   | { kind: "rephrase"; requestId: string; runId: string; reviewId: string; message: string }
+  | { kind: "select_opportunity"; requestId: string; runId: string; reviewId: string; opportunityId: string }
   | { kind: "edit"; requestId: string; runId: string; reviewId: string; fields: unknown };
 
 interface Dependencies {
@@ -188,6 +203,7 @@ function checkProposal(proposal: Proposal): { proposal: Proposal; missing: strin
   const fields = { ...proposal.fields };
   const effectiveStage = fields.stage ?? proposal.target.stage;
   const missing = [];
+  if (fields.amount !== undefined && effectiveStage !== "Won") missing.push("paymentStatus");
   if (effectiveStage === "Won") {
     if (fields.stage === "Won" && !fields.amount) missing.push("amount");
     fields.nextAction = null;
@@ -214,7 +230,8 @@ function checkProposal(proposal: Proposal): { proposal: Proposal; missing: strin
 function review(context: LoopContext, roundsUsed: number, missing: string[], proposal?: Proposal): ReviewResult {
   const labels: Record<string, string> = {
     phone: "the phone number", need: "what the customer needs", nextAction: "the next action",
-    nextActionDue: "when it is due", amount: "the amount paid", lostReason: "the reason it was lost",
+    nextActionDue: "when it is due", amount: "the amount paid", paymentStatus: "the payment status",
+    lostReason: "the reason it was lost",
     parkedUntil: "when to revisit it", rephrase: "a rephrased enquiry", uniqueOpportunity: "the customer or opportunity to update",
   };
   const question = missing.length > 0 ? "What should I use for " + missing.map(field => labels[field]).join(" and ") + "?" : undefined;
@@ -225,6 +242,25 @@ function review(context: LoopContext, roundsUsed: number, missing: string[], pro
 function proposalReview(proposal: Proposal, context: LoopContext, roundsUsed: number): ReviewResult {
   const checked = checkProposal(proposal);
   return review(context, roundsUsed, checked.missing, checked.proposal);
+}
+
+function opportunityReview(
+  context: LoopContext, roundsUsed: number, pendingOpportunitySelection: PendingOpportunitySelection,
+): ReviewResult {
+  return {
+    ...review(context, roundsUsed, ["uniqueOpportunity"]),
+    pendingOpportunitySelection,
+    question: "Which open opportunity should I update? Select one of the listed records.",
+  };
+}
+
+function updateProposal(target: Target, fields: UpdateFields, previous?: Proposal): UpdateProposal {
+  return {
+    kind: "update", target,
+    fields: previous?.kind === "update" && previous.target.id === target.id
+      ? { ...previous.fields, ...fields }
+      : fields,
+  };
 }
 
 function prompt(message: string, today: string, previous?: Proposal): string {
@@ -255,11 +291,15 @@ export function createRpcShopDesk(client: RpcClient, models: LoopModelSettings, 
 export function createShopDesk(deps: Dependencies) {
   const { store, ledger, data, models, now = () => new Date() } = deps;
 
-  return async (identity: LoopIdentity, command: Command): Promise<DeskResult | { status: "busy" | "stale" | "unavailable" }> => {
+  return async (identity: LoopIdentity, command: ShopDeskCommand): Promise<DeskResult | { status: "busy" | "stale" | "unavailable" }> => {
     const start = command.kind === "start";
     const runId = start ? command.requestId : command.runId;
     if (![command.requestId, runId, start ? command.agentId : command.reviewId].every(id => requestIdPattern.test(id))) {
       throw new ToolInputError("A valid request, run and agent or review identifier is required.");
+    }
+    if (command.kind === "select_opportunity"
+      && (typeof command.opportunityId !== "string" || !requestIdPattern.test(command.opportunityId))) {
+      throw new ToolInputError("Select an opportunity from the current review.");
     }
     if ("message" in command && (typeof command.message !== "string" || !command.message.trim() || command.message.length > 5000)) {
       throw new ToolInputError("Provide a short enquiry or correction.");
@@ -272,27 +312,46 @@ export function createShopDesk(deps: Dependencies) {
     if (turn.status !== "acquired") return { status: turn.status };
 
     const { context, previous } = turn;
-    const before = previous?.status === "waiting_review" ? previous.proposal : undefined;
-    const roundsUsed = context.roundsUsed + (start || command.kind === "approve" ? 0 : 1);
+    const previousReview = previous?.status === "waiting_review" ? previous : undefined;
+    const before = previousReview?.proposal;
+    const pending = previousReview?.pendingOpportunitySelection;
+    const revised = command.kind === "reject" || command.kind === "rephrase" || command.kind === "edit";
+    const roundsUsed = context.roundsUsed + (revised ? 1 : 0);
     const stages: LoopStage[] = [];
     const stop = (message: string = manual, status: "stopped" | "failed" = "stopped"): DeskResult =>
       ({ status, stage: stages.at(-1) ?? stage.gather, roundsUsed, message });
     let feedback: LoopFeedback | undefined;
     const finish = async (result: DeskResult) => {
-      if (feedback && result.status === "waiting_review") feedback.after = result.proposal ?? null;
+      if (feedback && result.status === "waiting_review") {
+        feedback.after = result.proposal ?? result.pendingOpportunitySelection?.fields ?? null;
+      }
       const outcome = result.status === "done" && result.outcome === "saved" ? { metric: "record_saved", value: 1 } : undefined;
       await store.finish(context, { result, stages, feedback, outcome });
       return result;
     };
 
-    if (!start && command.kind !== "approve") {
+    if (revised) {
       stages.push(stage.review);
-      feedback = { before: before ?? null, after: null,
+      feedback = { before: before ?? pending?.fields ?? null, after: null,
         comment: command.kind === "rephrase" ? command.message : command.kind };
       if (roundsUsed >= REVISION_LIMIT) return finish(stop("Revision limit reached. " + manual));
     }
     if (command.kind === "reject") {
       return finish(review(context, roundsUsed, ["rephrase"]));
+    }
+    if (command.kind === "select_opportunity") {
+      stages.push(stage.review);
+      if (!pending) {
+        return finish(before ? proposalReview(before, context, roundsUsed) : review(context, roundsUsed, ["rephrase"]));
+      }
+      const selected = pending.opportunities.find(record => record.id === command.opportunityId.toLowerCase());
+      return finish(selected
+        ? proposalReview(updateProposal(selected, pending.fields, pending.previous), context, roundsUsed)
+        : opportunityReview(context, roundsUsed, pending));
+    }
+    if (pending) {
+      if (command.kind === "approve") stages.push(stage.approve);
+      return finish(opportunityReview(context, roundsUsed, pending));
     }
     if (command.kind === "edit") {
       if (!before || !(before.kind === "capture" ? captureValidator : updateValidator).validate(command.fields).valid) {
@@ -352,7 +411,7 @@ export function createShopDesk(deps: Dependencies) {
 
     if (plan.kind === "update" && !plan.target?.trim()) {
       if (before?.kind !== "update") return finish(review(context, roundsUsed, ["uniqueOpportunity"]));
-      return finish(proposalReview({ ...before, fields: { ...before.fields, ...plan.fields } }, context, roundsUsed));
+      return finish(proposalReview(updateProposal(before.target, plan.fields, before), context, roundsUsed));
     }
     const lookup: Lookup = plan.kind === "lookup" ? plan.lookup : { query: "opportunity", value: plan.target!.trim() };
     if ("value" in lookup && !lookup.value.trim()) return finish(stop());
@@ -363,13 +422,15 @@ export function createShopDesk(deps: Dependencies) {
     if (plan.kind === "lookup") {
       return finish({ status: "done", stage: stage.selfCheck, roundsUsed, outcome: "lookup", records: found.output });
     }
-    if (found.output.length !== 1) {
+    if (found.output.length === 0) {
       return finish(review(context, roundsUsed, ["uniqueOpportunity"]));
     }
-    const target = found.output[0] as Target;
-    const fields = before?.kind === "update" && before.target.id === target.id
-      ? { ...before.fields, ...plan.fields }
-      : plan.fields;
-    return finish(proposalReview({ kind: "update", target, fields }, context, roundsUsed));
+    const opportunities = found.output as Target[];
+    if (opportunities.length > 1) {
+      return finish(opportunityReview(context, roundsUsed, {
+        fields: plan.fields, opportunities, previous: before?.kind === "update" ? before : undefined,
+      }));
+    }
+    return finish(proposalReview(updateProposal(opportunities[0], plan.fields, before), context, roundsUsed));
   };
 }

@@ -253,14 +253,13 @@ declare
 begin
   case p_query
     when 'opportunity' then
-      select coalesce(jsonb_agg(to_jsonb(matches)), '[]'::jsonb) into output from (
-        select o.id, o.updated_at as "updatedAt", o.stage,
+      select coalesce(jsonb_agg(to_jsonb(matches) order by matches."createdAt", matches.id), '[]'::jsonb) into output from (
+        select o.id, o.need, o.created_at as "createdAt", o.updated_at as "updatedAt", o.stage,
                o.next_action as "nextAction", o.next_action_due as "nextActionDue",
                o.parked_until as "parkedUntil", o.lost_reason as "lostReason"
         from public.opportunities o join public.contacts c on (c.org_id, c.id) = (o.org_id, o.contact_id)
         where o.org_id = p_org_id and c.deleted_at is null and o.deleted_at is null
           and o.stage not in ('Won', 'Lost') and (lower(c.name) = lower(p_value) or c.phone = p_value)
-        order by o.id limit 2
       ) matches;
     when 'contact' then
       select coalesce(jsonb_agg(to_jsonb(matches)), '[]'::jsonb) into output from (
@@ -354,6 +353,9 @@ begin
   if not found then raise exception 'opportunity changed since review' using errcode = '55000'; end if;
 
   next_stage := coalesce(fields ->> 'stage', current_row.stage);
+  if fields ? 'amount' and next_stage <> 'Won' then
+    raise exception 'a paid amount needs a Won opportunity' using errcode = '23514';
+  end if;
   computed_next_action := case when fields ? 'nextAction' then fields ->> 'nextAction' else current_row.next_action end;
   next_due := case when fields ? 'nextActionDue'
     then (fields ->> 'nextActionDue')::date::timestamp at time zone 'Asia/Kolkata' else current_row.next_action_due end;

@@ -68,6 +68,8 @@ function desk(http: typeof fetch, configured = true, runnerClient = client) {
 
 const begin = (message: string) => ({ kind: "start" as const, agentId: agent, requestId: crypto.randomUUID(), message });
 const approve = (runId: string, reviewId = runId) => ({ kind: "approve" as const, runId, reviewId, requestId: crypto.randomUUID() });
+const selectOpportunity = (runId: string, reviewId: string, opportunityId: string) =>
+  ({ kind: "select_opportunity" as const, runId, reviewId, opportunityId, requestId: crypto.randomUUID() });
 const recordCount = () => one<{ count: number }>("select count(*)::int as count from opportunities where org_id = 0");
 const toolCount = (tool: string) => one<{ count: number }>("select count(*)::int as count from tool_calls where tool = $1", [tool]);
 const expireTurn = (requestId: string) => db.query(
@@ -78,8 +80,14 @@ async function seedOpportunity() {
   const contact = await one<{ id: string }>(
     "insert into contacts (org_id, phone, name) values (0, '+910000000012', 'Ravi') returning id",
   );
-  await db.query(`insert into opportunities (org_id, contact_id, need, next_action, next_action_due)
-    values (0, $1, 'FICTIONAL work', 'call', '2026-12-21T00:00:00+05:30')`, [contact.id]);
+  const opportunity = await addOpportunity(contact.id, "FICTIONAL work");
+  return { contactId: contact.id, opportunityId: opportunity.id };
+}
+
+async function addOpportunity(contactId: string, need: string) {
+  return one<{ id: string }>(`
+    insert into opportunities (org_id, contact_id, need, next_action, next_action_due)
+    values (0, $1, $2, 'call', '2026-12-21T00:00:00+05:30') returning id`, [contactId, need]);
 }
 
 beforeAll(async () => {
@@ -251,6 +259,77 @@ describe("T08 Shop Desk loop", () => {
     const updated = await run(identity, correction);
     expect(updated).toMatchObject({ proposal: { fields: { nextAction: "send price" } }, missing: [] });
     expect(JSON.stringify(updated)).not.toContain('"Won"');
+  });
+
+  it("offers each open opportunity and updates only the selected one after confirmation", async () => {
+    const { contactId, opportunityId } = await seedOpportunity();
+    const second = await addOpportunity(contactId, "FICTIONAL laminate");
+    const third = await addOpportunity(contactId, "FICTIONAL plywood");
+    const closed = await addOpportunity(contactId, "FICTIONAL closed enquiry");
+    await db.query("update opportunities set stage = 'Lost' where id = $1", [closed.id]);
+    const otherContact = await one<{ id: string }>(
+      "insert into contacts (org_id, phone, name) values (0, '+910000000045', 'Sanjay') returning id",
+    );
+    const unlisted = await addOpportunity(otherContact.id, "FICTIONAL shelving");
+    const http = httpFor({ kind: "update", target: "Ravi", fields: { stage: "Won", amount: 42000 } });
+    const run = desk(http);
+    const start = begin("FICTIONAL: Ravi paid in full, 42000.");
+    const fields = { stage: "Won", amount: 42000 };
+    const candidates = [opportunityId, second.id, third.id].sort();
+    const pending = { status: "waiting_review", missing: ["uniqueOpportunity"], roundsUsed: 0,
+      pendingOpportunitySelection: { fields, opportunities: candidates.map(id => expect.objectContaining({ id })) } };
+
+    const question = await run(identity, start);
+    expect(question).toMatchObject(pending);
+    expect(question).toHaveProperty("question", expect.stringContaining("Select one"));
+    expect(await run(identity, start)).toEqual(question);
+
+    const premature = approve(start.requestId);
+    expect(await run(identity, premature)).toMatchObject(pending);
+    const rejected = selectOpportunity(start.requestId, premature.requestId, unlisted.id);
+    expect(await run(identity, rejected)).toMatchObject(pending);
+    expect(await run(identity, selectOpportunity(start.requestId, premature.requestId, third.id)))
+      .toEqual({ status: "stale" });
+
+    const select = selectOpportunity(start.requestId, rejected.requestId, third.id);
+    const proposal = await run(identity, select);
+    expect(proposal).toMatchObject({ status: "waiting_review", roundsUsed: 0, missing: [],
+      proposal: { target: { id: third.id, need: "FICTIONAL plywood" }, fields } });
+    expect(await run(identity, select)).toEqual(proposal);
+    expect(await toolCount("shop_desk_save")).toEqual({ count: 0 });
+    expect(await run(identity, approve(start.requestId, select.requestId))).toMatchObject({ outcome: "saved" });
+    const { rows } = await db.query("select id, stage from opportunities where stage <> 'New'");
+    expect(rows).toEqual(expect.arrayContaining([{ id: closed.id, stage: "Lost" }, { id: third.id, stage: "Won" }]));
+    expect(rows).toHaveLength(2);
+    expect(await toolCount("shop_desk_save")).toEqual({ count: 1 });
+    expect(http).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([true, false])("keeps an earlier update only when the selected candidate is the same opportunity (%s)", async (same) => {
+    const { contactId, opportunityId } = await seedOpportunity();
+    const run = desk(httpFor(
+      { kind: "update", target: "Ravi", fields: { stage: "Won" } },
+      { kind: "update", target: "+910000000012", fields: { amount: 42000 } },
+    ));
+    const start = begin("FICTIONAL: Ravi paid in full.");
+    expect(await run(identity, start)).toMatchObject({ missing: ["amount"] });
+    const another = await addOpportunity(contactId, "FICTIONAL additional enquiry");
+
+    const correction = { kind: "rephrase" as const, runId: start.requestId, reviewId: start.requestId,
+      requestId: crypto.randomUUID(), message: "FICTIONAL: 42000 from Ravi." };
+    expect(await run(identity, correction)).toMatchObject({ missing: ["uniqueOpportunity"], roundsUsed: 1 });
+    const select = selectOpportunity(start.requestId, correction.requestId, same ? opportunityId : another.id);
+    const result = await run(identity, select);
+    expect(result).toMatchObject({ status: "waiting_review", roundsUsed: 1, missing: same ? [] : ["paymentStatus"],
+      proposal: { target: { id: select.opportunityId }, fields: { amount: 42000 } } });
+    if (same) {
+      expect(result).toMatchObject({ proposal: { fields: { stage: "Won" } } });
+    } else {
+      expect(JSON.stringify(result)).not.toContain('"Won"');
+      expect(await run(identity, approve(start.requestId, select.requestId)))
+        .toMatchObject({ status: "waiting_review", missing: ["paymentStatus"] });
+    }
+    expect(await toolCount("shop_desk_save")).toEqual({ count: 0 });
   });
 
   it("recovers a review interrupted before its write and allows a new confirmation", async () => {
