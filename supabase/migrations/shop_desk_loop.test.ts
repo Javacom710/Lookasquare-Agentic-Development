@@ -356,6 +356,73 @@ describe("T08 Shop Desk loop", () => {
     expect(http).toHaveBeenCalledTimes(1);
   });
 
+  it("resolves a different customer when the operator rephrases a pending opportunity choice", async () => {
+    const { contactId, opportunityId } = await seedOpportunity();
+    const extra = await addOpportunity(contactId, "FICTIONAL second Ravi enquiry");
+    const otherContact = await one<{ id: string }>(
+      "insert into contacts (org_id, phone, name) values (0, '+910000000045', 'Sanjay') returning id",
+    );
+    const selected = await addOpportunity(otherContact.id, "FICTIONAL Sanjay enquiry");
+    const fields = { stage: "Won", amount: 42000 };
+    const http = httpFor(
+      { kind: "update", target: "Ravi", fields },
+      { kind: "update", target: "Sanjay" },
+    );
+    const run = desk(http);
+    const start = begin("FICTIONAL: Ravi paid in full, 42000.");
+    expect(await run(identity, start)).toMatchObject({ pendingOpportunitySelection: { fields } });
+
+    const correction = { kind: "rephrase" as const, runId: start.requestId, reviewId: start.requestId,
+      requestId: crypto.randomUUID(), message: "FICTIONAL: I meant Sanjay." };
+    expect(await run(identity, correction)).toMatchObject({ status: "waiting_review", roundsUsed: 1, missing: [],
+      proposal: { target: { id: selected.id }, fields } });
+    expect(await run(identity, selectOpportunity(start.requestId, start.requestId, opportunityId)))
+      .toEqual({ status: "stale" });
+    expect(await toolCount("shop_desk_lookup")).toEqual({ count: 2 });
+    expect(await toolCount("shop_desk_save")).toEqual({ count: 0 });
+
+    expect(await run(identity, approve(start.requestId, correction.requestId))).toMatchObject({ outcome: "saved" });
+    expect(await one("select stage, won_amount_inr::int from opportunities where id = $1", [selected.id]))
+      .toEqual({ stage: "Won", won_amount_inr: 42000 });
+    expect(await one("select count(*)::int as count from opportunities where id in ($1, $2) and stage = 'New'",
+      [opportunityId, extra.id])).toEqual({ count: 2 });
+    expect(http).toHaveBeenCalledTimes(2);
+  });
+
+  it.each(["edit", "rephrase"] as const)("applies a field-only %s while keeping the same opportunity choices", async kind => {
+    const { contactId, opportunityId } = await seedOpportunity();
+    const extra = await addOpportunity(contactId, "FICTIONAL second enquiry");
+    const original = { stage: "Won", amount: 42000 };
+    const corrected = { stage: "Won", amount: 44000 };
+    const http = httpFor(
+      { kind: "update", target: "Ravi", fields: original },
+      { kind: "update", fields: { amount: 44000 } },
+    );
+    const run = desk(http);
+    const start = begin("FICTIONAL: Ravi paid in full, 42000.");
+    expect(await run(identity, start)).toMatchObject({ pendingOpportunitySelection: { fields: original } });
+    const base = { runId: start.requestId, reviewId: start.requestId, requestId: crypto.randomUUID() };
+    const correction = kind === "edit"
+      ? { ...base, kind, fields: { amount: 44000 } }
+      : { ...base, kind, message: "FICTIONAL: The amount was 44000." };
+    const candidates = [opportunityId, extra.id].sort().map(id => expect.objectContaining({ id }));
+
+    expect(await run(identity, correction)).toMatchObject({
+      status: "waiting_review", roundsUsed: 1,
+      pendingOpportunitySelection: { fields: corrected, opportunities: candidates },
+    });
+    expect(await one("select before, after from feedback where loop_run_id = $1", [start.requestId]))
+      .toEqual({ before: original, after: corrected });
+    expect(await toolCount("shop_desk_lookup")).toEqual({ count: 1 });
+    const select = selectOpportunity(start.requestId, correction.requestId, extra.id);
+    expect(await run(identity, select)).toMatchObject({ proposal: { fields: corrected, target: { id: extra.id } } });
+    expect(await toolCount("shop_desk_save")).toEqual({ count: 0 });
+    expect(await run(identity, approve(start.requestId, select.requestId))).toMatchObject({ outcome: "saved" });
+    expect(await one("select stage, won_amount_inr::int from opportunities where id = $1", [extra.id]))
+      .toEqual({ stage: "Won", won_amount_inr: 44000 });
+    expect(http).toHaveBeenCalledTimes(kind === "edit" ? 1 : 2);
+  });
+
   it.each([true, false])("keeps an earlier update only when the selected candidate is the same opportunity (%s)", async (same) => {
     const { contactId, opportunityId } = await seedOpportunity();
     const run = desk(httpFor(
