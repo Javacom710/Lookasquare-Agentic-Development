@@ -2,6 +2,17 @@
 
 Record, not instructions (see `README.md`). Newest on top. Times are IST. Quotes are Himmy's own words; everything else is Originex's summary of the channel.
 
+## 29 Dec 2026 (Tuesday)
+
+- **19:13 Nightly pass, back on.** The loop runner (T08) was checked again: the lost payment and the stuck run are fixed, and two smaller points are left. Nothing merged.
+- **11:35 Development goes on.** After first pausing planned tasks ("This is till Saturday. The 2nd of Jan"), he said "Don't halt any development jobs". So building continues; steps that need him, content planning and reminders wait until Sunday 3 Jan. Approved posts still go out. He was told that the 9 and 10 Jan dates will probably slip and that new dates come after the break.
+- **Still open, after 3 Jan:** the Console sign-in set-up; the Gemini key; new dates; the LVT catalogue; a new date for the test ad; his verdict on the test videos; the January content plan.
+
+## 28 Dec 2026 (Monday)
+
+- **19:13 Nightly pass didn't run:** Claude's usage limit was reached. The 27 Dec build loop had stopped for the same reason.
+- **16:41 Console sign-in.** It isn't set up yet. He was given the steps that only he can do.
+
 ## 27 Dec 2026 (Sunday)
 
 - **19:13 Nightly pass, first one the schedule started on its own.** Shop Desk's loop (T08) came back from Codex and was reviewed: the security side holds, and three fixes are needed before it merges. No message from him in the channel today; 27 and 28 Dec are his days off.

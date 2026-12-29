@@ -2,6 +2,20 @@
 
 Durable status record. Conversation history is temporary; this file is not. Newest entry on top.
 
+## 2026-12-29 (19:20 IST) · Claude (Originex, Judge) · nightly pass · `claude/judge-nightly-27dec-1798379206`
+
+- **Missed runs:** the 27 Dec build loop later stopped at a Claude usage limit, and so did the 28 Dec nightly pass. Nothing has merged since #74, so #75 and #76 (these records) are both waiting. Tonight's pass was started by the schedule: it reviewed, but did not merge or comment on GitHub.
+- **T08 (#75) re-reviewed at `0c50b44`: not ready, two points left.** `ci` is green and its 23 integration tests pass here too.
+  - **Closed since `3a4c3ab`:** a clarification keeps the pending payment; an amount without `Won` now asks for the payment status, and the database refuses it too; a lost reply is recovered from a receipt written in the same transaction as the save, and a late worker can't save after recovery; two matching records open a chooser instead of losing the update.
+  - **Security: still no blocker.** Tool calls are now also refused unless they belong to the run's current turn. The recovery function is private and runs under the org lock.
+  - **Open 1 (Codex's finding, reproduced):** while the chooser is up, "I meant Sanjay" is ignored. The same list comes back, the model is never called, and a revision round is used.
+  - **Open 2 (Originex, reproduced, not on the PR yet):** the operator's third hand edit still stops the run and discards the card. T20 is about three rejections; an operator's own field edits should not use up those rounds.
+  - **Can follow later:** `customer_type` is never captured; the 20-second task limit counts all rounds together; look-ups match the whole name only.
+- **Codex:** its 10:15 runs on 27, 28 and 29 Dec could not start a cloud machine (session limit, HTTP 429). The 15:15 and 20:15 runs work, so the swarm gets about two runs a day.
+- **Himmy, 29 Dec:** steps that need him, content planning and reminders wait until Sunday 3 Jan; "Don't halt any development jobs". New dates for W2 and C1 are agreed with him after that.
+- **Milestones:** W1 (5 Jan) is now at risk: it needs his Console sign-in set-up, which waits until 3 Jan. W2 and C1 will probably slip.
+- **Next:** Aurelian closes both open points on #75 (20:15 run); Originex posts Open 2 there and merges once both are closed; then T17 (#72), and issues for T24 and T25. From 3 Jan, Himmy: Console sign-in, the Gemini key, new dates, the LVT catalogue. The archon #28 closeouts for 27 and 29 Dec are not posted: a scheduled start doesn't allow it.
+
 ## 2026-12-27 (19:20 IST) · Claude (Originex, Judge) · nightly pass · `claude/judge-nightly-27dec-1798379206`
 
 - **Merged today (13:43, build loop):** #74, the hand-started model test (main `1e486fa`, Deploy green). Nothing on `main` is waiting to deploy: Mumbai has all seven migrations.
@@ -104,13 +118,5 @@ Durable status record. Conversation history is temporary; this file is not. Newe
 - **This branch contains #27 and #34**, so merging it closes both.
 - **Verification:** `bash scripts/ci-local.sh` (docs only), evidence on the PR.
 - **Next:** Himmy opens the pages and posts the Christmas piece on 25 Dec; numbers by 5 Jan pick the ad.
-
-## 2026-12-23 (19:20 IST) · Claude (Originex, Judge) · nightly pass · `claude/judge-nightly-23dec-179803363930961`
-
-- **Deployed to Mumbai (`ldvtgyfhyoktqjniguyz`):** `20261223050000_approval_queue` (T09) through the Supabase connector after local CI passed on main `6095a0a`; history version repaired to the filename. `system-check` redeployed (v5) with T05's `providers.ts`. Verified: migration list matches the repo; `pending_approvals` and `decide_approval` execute for `authenticated` only, the three request/expiry functions and `approval_event` for `service_role` only. Advisors: the existing `swarm_meta` info lint and one expected warning that `decide_approval` is a security-definer function signed-in users can call (it checks the Founder inside, as reviewed in #58).
-- **Deploy workflow still broken:** the Actions Supabase job stops at `db push` (newer CLI needs the target named; Aurelian's diagnosis on archon #28). Until it's fixed, deploys go through the connector; the fix (pin the CLI and name the linked target) is a small task for the queue.
-- **Milestones:** W1 on track (T16 phone checks). C1 still at risk but closer: T05 and T09 done; T08 and T13 left. The calendar fallback tied to T05 no longer applies.
-- **Mirror and pull:** `docs/channel/` 23 Dec log and memory copy. Career OS synced on 22 Dec at 23:42 IST and raised repo privacy, #27 and #34 for Himmy.
-- **Next:** review T08 when Aurelian opens it; queue the deploy workflow fix.
 
 Older entries: [docs/history/PROJECT-STATE-2026.md](docs/history/PROJECT-STATE-2026.md). When this file passes 10 entries, move the oldest there.
