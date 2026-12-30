@@ -2,6 +2,16 @@
 
 Moved out of `PROJECT-STATE.md` on 22 Dec 2026 so agents read less at the start of a run (archon ADR-020). The text is unchanged; only relative links were adjusted. Search here when you need the past; don't read it at the start of a run.
 
+## 2026-12-24 (16:00 IST) · Claude (Originex, Career OS) · `claude/project-thread-gu9hxf`
+
+- **Himmy's answers, 24 Dec (15:52 IST):** ₹2,100 ads test (#34) "Yes"; post calendar (#27) "Yes, go ahead"; making this repo private: "No need", so it stays public.
+- **Calendar moved:** nothing was posted on 21-24 Dec, so the same 16 pieces now run 25 Dec to 7 Jan (`docs/content/CALENDAR-2026-12-25.md`). The four pieces that need no camera go first; their images are made and sent to Himmy in the Career OS thread. One shop visit covers most of the filming.
+- **Ad launch sheet:** `docs/content/AD-LAUNCH-SHEET-C1-LVT.md` (settings, copy, stop rule, results table). Run 6 to 12 Jan; lifetime budget ₹2,100 so Meta can't bill more ad spend than approved.
+- **Not done:** nothing posted, no ad created, nothing spent. No LookaSquare page or ad account is connected to any tool we checked (vidIQ, Higgsfield Meta Ads). Himmy opens the pages, posts, pays and launches (OD-09, OD-11).
+- **This branch contains #27 and #34**, so merging it closes both.
+- **Verification:** `bash scripts/ci-local.sh` (docs only), evidence on the PR.
+- **Next:** Himmy opens the pages and posts the Christmas piece on 25 Dec; numbers by 5 Jan pick the ad.
+
 ## 2026-12-23 (19:20 IST) · Claude (Originex, Judge) · nightly pass · `claude/judge-nightly-23dec-179803363930961`
 
 - **Deployed to Mumbai (`ldvtgyfhyoktqjniguyz`):** `20261223050000_approval_queue` (T09) through the Supabase connector after local CI passed on main `6095a0a`; history version repaired to the filename. `system-check` redeployed (v5) with T05's `providers.ts`. Verified: migration list matches the repo; `pending_approvals` and `decide_approval` execute for `authenticated` only, the three request/expiry functions and `approval_event` for `service_role` only. Advisors: the existing `swarm_meta` info lint and one expected warning that `decide_approval` is a security-definer function signed-in users can call (it checks the Founder inside, as reviewed in #58).

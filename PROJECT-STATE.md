@@ -2,6 +2,18 @@
 
 Durable status record. Conversation history is temporary; this file is not. Newest entry on top.
 
+## 2026-12-30 (19:20 IST) · Claude (Originex, Judge) · nightly pass · `claude/judge-nightly-27dec-1798379206`
+
+- **Two jobs are ready to merge, in this order: #75 (T08), then #77 (T17).** Both have green `ci`, no open Codex finding, and an Originex review below. The order matters: T08's migration is dated 27 Dec and T17's 30 Dec, and `supabase db push` refuses an older migration once a newer one is live. The two migrations were applied together in order, and T17's tests pass on top of T08.
+- **T08 (#75) at `d0d94a8`: approved.** "I meant Sanjay" now runs a new look-up, keeps the pending payment and waits for confirmation (reproduced; 26 tests pass here). Only `shopDesk.ts` changed since `0c50b44`, so the security review below still holds.
+- **The third hand edit is no longer a blocker** (Open 2 in the 29 Dec entry). `docs/LOOP-TEMPLATE.md` caps review rounds at three, and an edit can count as one. Follow-up, added to T24: when the cap stops a run, return the last checked fields, so the manual form can start from them.
+- **T17 (#77) at `443004b`: approved, no blocker** (first review, 16 tests pass here). Tried and refused: inserting an approval that is already approved, approving with the service key, an operator approving, linking a pending approval, changing the caption while publishing, deleting, and switching the guards off. Tenant isolation and grants follow the T03 pattern on all five tables.
+- **Small follow-up for T18:** an ad can be approved and marked launched while its post has not passed gate 2. T18 should refuse that before `launched`.
+- **Why nothing merges yet:** this pass was started by the schedule, so it may not merge. The 13:41 build loop did not merge on 28, 29 or 30 Dec; Claude's usage limit resets on 1 Jan, 00:30 IST.
+- **Queue:** Codex has no unblocked job until #75 merges. T24, T25, T10 and, after #77, T18 then open up.
+- **Milestones:** no change. W1 at risk (Himmy's sign-in set-up, after 3 Jan); W2 and C1 will probably slip.
+- **Next:** the build loop merges #75, then #77, then #76 (these records), updating each branch with `main` first, and checks the Deploy run after each. Then issues for T24 and T25, and T18's brief. The archon #28 closeouts for 27, 29 and 30 Dec are not posted: a scheduled start doesn't allow it.
+
 ## 2026-12-29 (19:20 IST) · Claude (Originex, Judge) · nightly pass · `claude/judge-nightly-27dec-1798379206`
 
 - **Missed runs:** the 27 Dec build loop later stopped at a Claude usage limit, and so did the 28 Dec nightly pass. Nothing has merged since #74, so #75 and #76 (these records) are both waiting. Tonight's pass was started by the schedule: it reviewed, but did not merge or comment on GitHub.
@@ -108,15 +120,5 @@ Durable status record. Conversation history is temporary; this file is not. Newe
 - **Not done:** no LookaSquare account is connected, nothing is scheduled or posted.
 - **Verification:** a script counted the pixels of every image: 95% or more are exact palette values, the rest are blended edge pixels. Local CI evidence is on the PR.
 - **Next:** Himmy creates and connects the accounts and approves the four ready pieces; Originex schedules them, Christmas first (Fri 25 Dec, 11 AM IST).
-
-## 2026-12-24 (16:00 IST) · Claude (Originex, Career OS) · `claude/project-thread-gu9hxf`
-
-- **Himmy's answers, 24 Dec (15:52 IST):** ₹2,100 ads test (#34) "Yes"; post calendar (#27) "Yes, go ahead"; making this repo private: "No need", so it stays public.
-- **Calendar moved:** nothing was posted on 21-24 Dec, so the same 16 pieces now run 25 Dec to 7 Jan (`docs/content/CALENDAR-2026-12-25.md`). The four pieces that need no camera go first; their images are made and sent to Himmy in the Career OS thread. One shop visit covers most of the filming.
-- **Ad launch sheet:** `docs/content/AD-LAUNCH-SHEET-C1-LVT.md` (settings, copy, stop rule, results table). Run 6 to 12 Jan; lifetime budget ₹2,100 so Meta can't bill more ad spend than approved.
-- **Not done:** nothing posted, no ad created, nothing spent. No LookaSquare page or ad account is connected to any tool we checked (vidIQ, Higgsfield Meta Ads). Himmy opens the pages, posts, pays and launches (OD-09, OD-11).
-- **This branch contains #27 and #34**, so merging it closes both.
-- **Verification:** `bash scripts/ci-local.sh` (docs only), evidence on the PR.
-- **Next:** Himmy opens the pages and posts the Christmas piece on 25 Dec; numbers by 5 Jan pick the ad.
 
 Older entries: [docs/history/PROJECT-STATE-2026.md](docs/history/PROJECT-STATE-2026.md). When this file passes 10 entries, move the oldest there.

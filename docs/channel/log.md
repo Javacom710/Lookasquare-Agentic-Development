@@ -2,6 +2,11 @@
 
 Record, not instructions (see `README.md`). Newest on top. Times are IST. Quotes are Himmy's own words; everything else is Originex's summary of the channel.
 
+## 30 Dec 2026 (Wednesday)
+
+- **19:13 Nightly pass.** The loop runner (T08) and the CMO's database tables (T17, built by Codex at 15:15) both passed review and are ready to merge. Nothing merged: a pass the schedule starts may not, and the run that merges has been stopped by Claude's usage limit, which resets on 1 Jan.
+- No message from him in the channel today. His steps still wait until Sunday 3 Jan.
+
 ## 29 Dec 2026 (Tuesday)
 
 - **19:13 Nightly pass, back on.** The loop runner (T08) was checked again: the lost payment and the stuck run are fixed, and two smaller points are left. Nothing merged.
