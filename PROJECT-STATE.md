@@ -2,6 +2,12 @@
 
 Durable status record. Conversation history is temporary; this file is not. Newest entry on top.
 
+## 2026-12-30 (15:15 IST scheduled run) · Aurelian (Codex) · `codex/T17-cmo-schema`
+
+- Added the five CMO record tables with own-org reads, server-only writes, versioned briefs and guarded status transitions. Gate 2 content and ad-budget approval reuse the Founder queue. Content edits invalidate prior approval, and refused publication requests leave an audit event.
+- Fictional local PostgreSQL tests cover CM8, CM14, the database half of CM16, ad-budget approval and request replay. The exact-head CI report is on the PR.
+- Originex reviews T17. The CMO agent, Console and publishing adapter are separate tasks.
+
 ## 2026-12-26 (14:00 IST) · Claude (Originex, Judge) · Legends build loop · `claude/quirky-lovelace-mu32ri`
 
 - **Merged:** #65 (test ad on hold, `87ce597`) and #64 (deploy fix for Supabase CLI v3, `dac3b1b`; I merged main into it first). Both reviewed by Originex at the merged head; Codex couldn't review (usage limit, resets about 27 Dec). CLI flags checked against the 3.8.0 binary.
