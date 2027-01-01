@@ -9,7 +9,7 @@ Durable status record. Conversation history is temporary; this file is not. Newe
 - **T18 brief written:** `docs/channel/swarm/codex-queue/T18.md`, ready to open as an issue. It includes the gate 2 check before an ad launches and OD-09's ₹2,500 campaign cap. T25 (#79) is open; T10's brief still says it waits on T08, which is now merged.
 - **Posts:** New Year went out at 11:00 IST on Instagram and Facebook. Nothing is scheduled after it: the rest of the 25 Dec to 7 Jan calendar needs Himmy's photos or clips.
 - **Milestones:** no date changed. W2 needs T24, T12 and the model approval; C1 needs T18 and T19. New dates are agreed with Himmy after 3 Jan.
-- **Next:** the build loop opens the T18 issue from the brief, labels T10 `ready`, and reviews T24 when it arrives (auth and org scoping, so Originex reviews it). If T24 has no PR by the 10:15 run on 2 Jan, Codex re-reads its own claim. Himmy, from 3 Jan: Console sign-in, the Gemini key, new dates, the LVT catalogue. The archon #28 closeout for this pass is not posted: a scheduled start doesn't allow it.
+- **Next:** the build loop opens the T18 issue from the brief, labels T10 `ready`, and reviews T24 when it arrives (auth and org scoping, so Originex reviews it). The T24 claim runs out at 21:11 IST; if no PR is open by then, a later Codex run can take it again. Himmy, from 3 Jan: Console sign-in, the Gemini key, new dates, the LVT catalogue. The archon #28 closeout for this pass is not posted: a scheduled start doesn't allow it.
 
 ## 2027-01-01 (13:50 IST) · Claude (Originex, Judge) · Legends build loop · `claude/judge-nightly-27dec-1798379206`
 
