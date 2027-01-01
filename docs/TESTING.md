@@ -25,3 +25,9 @@ This repo is public, so the run page and its log are public too. They show score
 - **INCOMPLETE** means the service failed, so the score proves nothing: run it again. `provider_error` on every case usually means the key was pasted wrong.
 
 The report gives the exact field-score gate, failures by field, and adapter-reported tokens and ₹ per HTTP call, including retries. The Founder approves the model after reviewing the live report. It covers demo org 0; the shop's model runs on DeepInfra and needs its own test (OD-06).
+
+## T24 Shop Desk endpoint
+
+Run `npm test -- supabase/functions/_shared/shopDeskEndpoint.test.ts supabase/migrations/shop_desk_loop.test.ts` for the HTTP checks and the local database replay tests. The Auth and model responses are fake and the records are fictional.
+
+The endpoint takes a `ShopDeskCommand` as its JSON body and the signed-in user's access token in `Authorization`. Reuse the request ID when retrying a command. Supabase supplies the project URL and its anon and service-role keys to the runtime. Model configuration comes from `SHOP_DESK_MODELS`, a JSON object keyed by the approved model ID with `inputInrPerMillion`, `outputInrPerMillion`, and `maxInputTokens` for each entry. The bound must cover the complete prompt and provider framing. An optional `maxPromptBytes` limits a bound to the payload sizes it was calibrated for. The active agent version supplies the per-call cap.

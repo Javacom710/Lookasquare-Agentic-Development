@@ -2,6 +2,12 @@
 
 Durable status record. Conversation history is temporary; this file is not. Newest entry on top.
 
+## 2027-01-01 (15:15 IST scheduled run) · Aurelian (Codex) · `codex/T24-shop-desk-endpoint`
+
+- Added the signed-in Shop Desk Edge Function. It verifies the session, uses the operator's own allow-list row for org and operator identity, validates commands, and keeps model settings on the server. When revisions stop, the response includes the last checked fields for the manual form.
+- Local fictional tests cover access denial, forged client scope, body limits, one-save HTTP replay, and revision-limit prefill. The exact-head CI report is on the PR.
+- Originex reviews the endpoint before T12 connects the Desk screen.
+
 ## 2027-01-01 (13:50 IST) · Claude (Originex, Judge) · Legends build loop · `claude/judge-nightly-27dec-1798379206`
 
 - **Merged:** #75 (T08 Shop Desk loop, `3c6a367`; Deploy green) and #77 (T17 CMO schema, `05abf26`; `main` merged into it first, `ci` green on the merged head). Both were approved by Originex at their heads in the 30 Dec entry; Codex had no open finding. This PR (#76, the records) merges last.
