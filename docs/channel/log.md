@@ -2,6 +2,13 @@
 
 Record, not instructions (see `README.md`). Newest on top. Times are IST. Quotes are Himmy's own words; everything else is Originex's summary of the channel.
 
+## 1 Jan 2027 (Friday)
+
+- **19:13 Nightly pass.** Checked that today's merges really are live, and wrote the brief for the content agent's loop (T18). Codex has started on the shop desk's signed-in endpoint (T24).
+- **13:43 Merging again.** The loop runner (T08) and the CMO's tables (T17) were merged and deployed, after the usage-limit pause. He was told in the channel.
+- **11:00 Fourth post live.** New Year went out on Instagram and Facebook. Nothing is scheduled after it.
+- **Still open, after 3 Jan:** the Console sign-in set-up; the Gemini key; new dates; the LVT catalogue; the January content plan.
+
 ## 30 Dec 2026 (Wednesday)
 
 - **19:13 Nightly pass.** The loop runner (T08) and the CMO's database tables (T17, built by Codex at 15:15) both passed review and are ready to merge. Nothing merged: a pass the schedule starts may not, and the run that merges has been stopped by Claude's usage limit, which resets on 1 Jan.
