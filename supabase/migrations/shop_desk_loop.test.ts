@@ -5,6 +5,7 @@ import { PGlite } from "@electric-sql/pglite";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { createRpcLoopStore, defineLoopTool, executeLoopTool, requestLoopApproval } from "../functions/_shared/loopRunner.ts";
 import { createRpcShopDesk, SHOP_DESK_PROMPT_VERSION, type DeskResult } from "../functions/_shared/shopDesk.ts";
+import { createShopDeskHandler } from "../functions/_shared/shopDeskEndpoint.ts";
 import { createRpcLedger, inputHash, type RpcClient } from "../functions/_shared/toolLayer.ts";
 
 const db = new PGlite();
@@ -76,6 +77,50 @@ const expireTurn = (requestId: string) => db.query(
   "update loop_turns set started_at = clock_timestamp() - interval '65 seconds' where request_id = $1", [requestId],
 );
 
+function serveDesk(provider: typeof fetch) {
+  const project = "https://example.test";
+  const email = "fictional-operator@example.test";
+  const env: Record<string, string> = {
+    SUPABASE_URL: project, SUPABASE_ANON_KEY: "FICTIONAL-public-key",
+    SUPABASE_SERVICE_ROLE_KEY: "FICTIONAL-service-key",
+    GEMINI_API_KEY: "FICTIONAL-model-key",
+    SHOP_DESK_MODELS: JSON.stringify({
+      [model]: { inputInrPerMillion: 0, outputInrPerMillion: 0, maxInputTokens: 120 },
+    }),
+  };
+  const handler = createShopDeskHandler(name => env[name], async (input, init) => {
+    const url = new URL(String(input));
+    if (url.host === "generativelanguage.googleapis.com") return provider(input, init);
+    expect(url.origin).toBe(project);
+    if (url.pathname === "/auth/v1/user") {
+      return Response.json({ id: operator, email, email_confirmed_at: "2027-01-01T00:00:00Z" });
+    }
+    if (url.pathname === "/rest/v1/operators") {
+      expect(new Headers(init?.headers).get("apikey")).toBe(env.SUPABASE_ANON_KEY);
+      await db.query("select set_config('request.jwt.claims', $1, true)", [JSON.stringify({ email, sub: operator })]);
+      await db.exec("set local role authenticated");
+      try {
+        const rows = await db.query("select id, org_id, email, role from operators where lower(email) = lower($1)", [email]);
+        return Response.json(rows.rows);
+      } finally {
+        await db.exec("reset role");
+      }
+    }
+    expect(url.pathname).toMatch(/^\/rest\/v1\/rpc\//);
+    const args = JSON.parse(String(init?.body));
+    expect(args.p_org_id).toBe(0);
+    if ("p_operator_id" in args) expect(args.p_operator_id).toBe(operator);
+    const rpc = await client.rpc(url.pathname.split("/").at(-1)!, args);
+    if (rpc.error) return Response.json({ error: "FICTIONAL database failure" }, { status: 500 });
+    return rpc.data == null ? new Response(null, { status: 204 }) : Response.json(rpc.data);
+  });
+  return (body: object) => handler(new Request(project + "/functions/v1/shop-desk", {
+    method: "POST",
+    headers: { authorization: "Bearer FICTIONAL-session", "content-type": "application/json" },
+    body: JSON.stringify(body),
+  }));
+}
+
 async function seedOpportunity() {
   const contact = await one<{ id: string }>(
     "insert into contacts (org_id, phone, name) values (0, '+910000000012', 'Ravi') returning id",
@@ -129,6 +174,54 @@ afterEach(async () => { await db.exec("rollback"); });
 afterAll(async () => { await db.close(); });
 
 describe("T08 Shop Desk loop", () => {
+  it("T24: routes confirmed HTTP replays through the scoped active version and saves once", async () => {
+    const provider = httpFor(walkIn);
+    const post = serveDesk(provider);
+    const command = begin("FICTIONAL: Ravi enquiry");
+    const draft = await post({ ...command, org_id: 1, operator_id: other, model: "unapproved",
+      maxTokens: 2000, inputInrPerMillion: 100 });
+    expect(draft.status).toBe(200);
+    expect(await draft.json()).toMatchObject({ status: "waiting_review", proposal: walkIn });
+    expect(await recordCount()).toEqual({ count: 0 });
+    const [url, options] = provider.mock.calls[0];
+    expect(String(url)).toContain("/models/" + model);
+    expect(JSON.parse(String(options?.body)).generationConfig.maxOutputTokens).toBe(200);
+
+    const save = approve(command.requestId);
+    const first = await post({ ...save, org_id: 1 });
+    const second = await post(save);
+    expect(first.status).toBe(200);
+    expect(second.status).toBe(200);
+    const answer = await first.json();
+    expect(answer).toMatchObject({ status: "done", outcome: "saved" });
+    expect(await second.json()).toEqual(answer);
+    expect(await toolCount("shop_desk_save")).toEqual({ count: 1 });
+    expect(await recordCount()).toEqual({ count: 1 });
+    expect(await one("select count(*)::int as count from opportunities where org_id = 1")).toEqual({ count: 0 });
+    expect(await one("select cost_inr::text from usage where org_id = 0")).toEqual({ cost_inr: "0.0000" });
+    expect(provider).toHaveBeenCalledTimes(1);
+  });
+
+  it("T24: returns the last checked fields through HTTP when rejections reach the cap", async () => {
+    const provider = httpFor(walkIn);
+    const post = serveDesk(provider);
+    const command = begin("FICTIONAL: Ravi enquiry");
+    expect(await (await post(command)).json()).toMatchObject({ status: "waiting_review", proposal: walkIn });
+    const reject = (reviewId: string) => ({
+      kind: "reject" as const, runId: command.requestId, reviewId, requestId: crypto.randomUUID(),
+    });
+    const first = reject(command.requestId);
+    const second = reject(first.requestId);
+    expect(await (await post(first)).json()).toMatchObject({ roundsUsed: 1 });
+    expect(await (await post(second)).json()).toMatchObject({ roundsUsed: 2 });
+    const third = reject(second.requestId);
+    const answer = await (await post(third)).json();
+    expect(answer).toMatchObject({ status: "stopped", roundsUsed: 3, lastCheckedFields: walkIn.fields });
+    expect(await (await post(third)).json()).toEqual(answer);
+    expect(await recordCount()).toEqual({ count: 0 });
+    expect(provider).toHaveBeenCalledTimes(1);
+  });
+
   it("T1: proposes the complete FICTIONAL card, then saves once after the operator confirms", async () => {
     const http = httpFor(walkIn);
     const run = desk(http);
