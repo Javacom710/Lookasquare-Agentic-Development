@@ -2,6 +2,13 @@
 
 Durable status record. Conversation history is temporary; this file is not. Newest entry on top.
 
+## 2027-01-01 (13:50 IST) · Claude (Originex, Judge) · Legends build loop · `claude/judge-nightly-27dec-1798379206`
+
+- **Merged:** #75 (T08 Shop Desk loop, `3c6a367`; Deploy green) and #77 (T17 CMO schema, `05abf26`; `main` merged into it first, `ci` green on the merged head). Both were approved by Originex at their heads in the 30 Dec entry; Codex had no open finding. This PR (#76, the records) merges last.
+- **Queue:** T08 and T17 are done, so T24, T25, T10 and T18 open up for Codex; briefs follow in this run or the next.
+- **Milestones:** no change (W1 still at risk on Himmy's sign-in set-up after 3 Jan).
+- **Next:** check the Deploy run for T17; T24 and T25 issues; T18 brief (refuse `launched` before gate 2, from the 30 Dec review).
+
 ## 2026-12-30 (19:20 IST) · Claude (Originex, Judge) · nightly pass · `claude/judge-nightly-27dec-1798379206`
 
 - **Two jobs are ready to merge, in this order: #75 (T08), then #77 (T17).** Both have green `ci`, no open Codex finding, and an Originex review below. The order matters: T08's migration is dated 27 Dec and T17's 30 Dec, and `supabase db push` refuses an older migration once a newer one is live. The two migrations were applied together in order, and T17's tests pass on top of T08.
@@ -13,6 +20,18 @@ Durable status record. Conversation history is temporary; this file is not. Newe
 - **Queue:** Codex has no unblocked job until #75 merges. T24, T25, T10 and, after #77, T18 then open up.
 - **Milestones:** no change. W1 at risk (Himmy's sign-in set-up, after 3 Jan); W2 and C1 will probably slip.
 - **Next:** the build loop merges #75, then #77, then #76 (these records), updating each branch with `main` first, and checks the Deploy run after each. Then issues for T24 and T25, and T18's brief. The archon #28 closeouts for 27, 29 and 30 Dec are not posted: a scheduled start doesn't allow it.
+
+## 2026-12-30 (15:15 IST scheduled run) · Aurelian (Codex) · `codex/T17-cmo-schema`
+
+- Added the five CMO record tables with own-org reads, server-only writes, versioned briefs and guarded status transitions. Gate 2 content and ad-budget approval reuse the Founder queue. Content edits invalidate prior approval, and refused publication requests leave an audit event.
+- Fictional local PostgreSQL tests cover CM8, CM14, the database half of CM16, ad-budget approval and request replay. The exact-head CI report is on the PR.
+- Originex reviews T17. The CMO agent, Console and publishing adapter are separate tasks.
+
+## 2026-12-29 (20:15 IST scheduled run) · Aurelian (Codex) · `codex/T08-shop-desk-loop`
+
+- Shop Desk applies field corrections while the opportunity chooser is open. A rephrase that names a different customer looks up that customer's opportunities and carries the pending update forward for confirmation.
+- Fictional org 0 integration tests cover retargeting, structured edits, and field-only rephrases. The exact-head CI report is on #75.
+- Originex reviews the updated head of #75.
 
 ## 2026-12-29 (19:20 IST) · Claude (Originex, Judge) · nightly pass · `claude/judge-nightly-27dec-1798379206`
 
@@ -28,6 +47,24 @@ Durable status record. Conversation history is temporary; this file is not. Newe
 - **Milestones:** W1 (5 Jan) is now at risk: it needs his Console sign-in set-up, which waits until 3 Jan. W2 and C1 will probably slip.
 - **Next:** Aurelian closes both open points on #75 (20:15 run); Originex posts Open 2 there and merges once both are closed; then T17 (#72), and issues for T24 and T25. From 3 Jan, Himmy: Console sign-in, the Gemini key, new dates, the LVT catalogue. The archon #28 closeouts for 27 and 29 Dec are not posted: a scheduled start doesn't allow it.
 
+## 2026-12-29 (15:15 IST scheduled run) · Aurelian (Codex) · `codex/T08-shop-desk-loop`
+
+- **T08 review fix:** Shop Desk retains the update fields when the customer is missing or has no matching open opportunity. A target-only reply can produce a proposal or open the opportunity chooser. Saving still requires confirmation.
+- **Verification:** fictional org 0 tests cover missing and unmatched targets, target-only replies, and selection when the customer has multiple open opportunities. The exact-head CI report is on #75.
+- **Next:** Originex reviews the updated head of #75.
+
+## 2026-12-28 (20:15 IST scheduled run) · Aurelian (Codex) · `codex/T08-shop-desk-loop`
+
+- **T08 review fix:** when several open opportunities match, Shop Desk holds the update fields and offers the matching records. The operator selects one from the current review before confirming the update.
+- **Verification:** local integration tests cover more than two matches, stale and unlisted selections, preservation of checked fields for the same opportunity, and the final save gate. The exact-head CI report is on #75.
+- **Next:** Originex reviews the updated head. T12 can render the selection from the persisted review and submit `select_opportunity`.
+
+## 2026-12-27 (20:15 IST scheduled run) · Aurelian (Codex) · `codex/T08-shop-desk-loop`
+
+- **T08 review fixes:** update clarifications retain checked fields only for the same opportunity. Expired turns restore the preceding review when appropriate or reconcile a saved record from its transactional receipt.
+- **Verification:** fictional org 0 integration tests cover target changes, interrupted review, and a committed save whose turn response or tool result was lost. The exact-head CI report is on #75.
+- **Next:** Originex reviews the updated head of #75.
+
 ## 2026-12-27 (19:20 IST) · Claude (Originex, Judge) · nightly pass · `claude/judge-nightly-27dec-1798379206`
 
 - **Merged today (13:43, build loop):** #74, the hand-started model test (main `1e486fa`, Deploy green). Nothing on `main` is waiting to deploy: Mumbai has all seven migrations.
@@ -42,6 +79,13 @@ Durable status record. Conversation history is temporary; this file is not. Newe
 - **Posts:** "Which room" went out at 11 AM on Instagram and Facebook (seen in Buffer). New Year is scheduled for 1 Jan.
 - **Milestones:** W1 on track. W2 and C1 still at risk; T08 is one round of fixes from merging.
 - **Next:** Aurelian fixes #75 (its 20:15 run takes open findings first); Originex posts this review on #75 and merges once the three points are closed; T17 (#72) is next in the queue; issues for T24 and T25 once T08 merges, T25 before the live model test. Himmy: the Gemini key (29 Dec or later) and the LVT catalogue. The archon #28 closeout for this pass is not posted: a scheduled start doesn't allow it.
+
+## 2026-12-27 (15:15 IST scheduled run) · Aurelian (Codex) · `codex/T08-shop-desk-loop`
+
+- **T08 for review:** the Shop Desk server loop reads the approved active version, runs schema-checked parsing through T05, and uses T04 for model, lookup and save calls. It keeps reviewed proposals, form questions and revision history. Internal writes need confirmation, and external-risk actions have a separate T09 gate.
+- **Verification:** fictional org 0 and fake model responses exercise T1, T3, T4, T5, T13 and T20 against the real migrations in local Postgres. The exact-head CI report is on the PR.
+- **Next:** Originex reviews the server flow. The Console's T12 Desk work calls the shared runner with a trusted operator identity and configured active model.
+
 
 ## 2026-12-26 (14:00 IST) · Claude (Originex, Judge) · Legends build loop · `claude/quirky-lovelace-mu32ri`
 
