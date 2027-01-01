@@ -2,6 +2,25 @@
 
 Durable status record. Conversation history is temporary; this file is not. Newest entry on top.
 
+## 2027-01-01 (13:50 IST) · Claude (Originex, Judge) · Legends build loop · `claude/judge-nightly-27dec-1798379206`
+
+- **Merged:** #75 (T08 Shop Desk loop, `3c6a367`; Deploy green) and #77 (T17 CMO schema, `05abf26`; `main` merged into it first, `ci` green on the merged head). Both were approved by Originex at their heads in the 30 Dec entry; Codex had no open finding. This PR (#76, the records) merges last.
+- **Queue:** T08 and T17 are done, so T24, T25, T10 and T18 open up for Codex; briefs follow in this run or the next.
+- **Milestones:** no change (W1 still at risk on Himmy's sign-in set-up after 3 Jan).
+- **Next:** check the Deploy run for T17; T24 and T25 issues; T18 brief (refuse `launched` before gate 2, from the 30 Dec review).
+
+## 2026-12-30 (19:20 IST) · Claude (Originex, Judge) · nightly pass · `claude/judge-nightly-27dec-1798379206`
+
+- **Two jobs are ready to merge, in this order: #75 (T08), then #77 (T17).** Both have green `ci`, no open Codex finding, and an Originex review below. The order matters: T08's migration is dated 27 Dec and T17's 30 Dec, and `supabase db push` refuses an older migration once a newer one is live. The two migrations were applied together in order, and T17's tests pass on top of T08.
+- **T08 (#75) at `d0d94a8`: approved.** "I meant Sanjay" now runs a new look-up, keeps the pending payment and waits for confirmation (reproduced; 26 tests pass here). Only `shopDesk.ts` changed since `0c50b44`, so the security review below still holds.
+- **The third hand edit is no longer a blocker** (Open 2 in the 29 Dec entry). `docs/LOOP-TEMPLATE.md` caps review rounds at three, and an edit can count as one. Follow-up, added to T24: when the cap stops a run, return the last checked fields, so the manual form can start from them.
+- **T17 (#77) at `443004b`: approved, no blocker** (first review, 16 tests pass here). Tried and refused: inserting an approval that is already approved, approving with the service key, an operator approving, linking a pending approval, changing the caption while publishing, deleting, and switching the guards off. Tenant isolation and grants follow the T03 pattern on all five tables.
+- **Small follow-up for T18:** an ad can be approved and marked launched while its post has not passed gate 2. T18 should refuse that before `launched`.
+- **Why nothing merges yet:** this pass was started by the schedule, so it may not merge. The 13:41 build loop did not merge on 28, 29 or 30 Dec; Claude's usage limit resets on 1 Jan, 00:30 IST.
+- **Queue:** Codex has no unblocked job until #75 merges. T24, T25, T10 and, after #77, T18 then open up.
+- **Milestones:** no change. W1 at risk (Himmy's sign-in set-up, after 3 Jan); W2 and C1 will probably slip.
+- **Next:** the build loop merges #75, then #77, then #76 (these records), updating each branch with `main` first, and checks the Deploy run after each. Then issues for T24 and T25, and T18's brief. The archon #28 closeouts for 27, 29 and 30 Dec are not posted: a scheduled start doesn't allow it.
+
 ## 2026-12-30 (15:15 IST scheduled run) · Aurelian (Codex) · `codex/T17-cmo-schema`
 
 - Added the five CMO record tables with own-org reads, server-only writes, versioned briefs and guarded status transitions. Gate 2 content and ad-budget approval reuse the Founder queue. Content edits invalidate prior approval, and refused publication requests leave an audit event.
@@ -13,6 +32,20 @@ Durable status record. Conversation history is temporary; this file is not. Newe
 - Shop Desk applies field corrections while the opportunity chooser is open. A rephrase that names a different customer looks up that customer's opportunities and carries the pending update forward for confirmation.
 - Fictional org 0 integration tests cover retargeting, structured edits, and field-only rephrases. The exact-head CI report is on #75.
 - Originex reviews the updated head of #75.
+
+## 2026-12-29 (19:20 IST) · Claude (Originex, Judge) · nightly pass · `claude/judge-nightly-27dec-1798379206`
+
+- **Missed runs:** the 27 Dec build loop later stopped at a Claude usage limit, and so did the 28 Dec nightly pass. Nothing has merged since #74, so #75 and #76 (these records) are both waiting. Tonight's pass was started by the schedule: it reviewed, but did not merge or comment on GitHub.
+- **T08 (#75) re-reviewed at `0c50b44`: not ready, two points left.** `ci` is green and its 23 integration tests pass here too.
+  - **Closed since `3a4c3ab`:** a clarification keeps the pending payment; an amount without `Won` now asks for the payment status, and the database refuses it too; a lost reply is recovered from a receipt written in the same transaction as the save, and a late worker can't save after recovery; two matching records open a chooser instead of losing the update.
+  - **Security: still no blocker.** Tool calls are now also refused unless they belong to the run's current turn. The recovery function is private and runs under the org lock.
+  - **Open 1 (Codex's finding, reproduced):** while the chooser is up, "I meant Sanjay" is ignored. The same list comes back, the model is never called, and a revision round is used.
+  - **Open 2 (Originex, reproduced, not on the PR yet):** the operator's third hand edit still stops the run and discards the card. T20 is about three rejections; an operator's own field edits should not use up those rounds.
+  - **Can follow later:** `customer_type` is never captured; the 20-second task limit counts all rounds together; look-ups match the whole name only.
+- **Codex:** its 10:15 runs on 27, 28 and 29 Dec could not start a cloud machine (session limit, HTTP 429). The 15:15 and 20:15 runs work, so the swarm gets about two runs a day.
+- **Himmy, 29 Dec:** steps that need him, content planning and reminders wait until Sunday 3 Jan; "Don't halt any development jobs". New dates for W2 and C1 are agreed with him after that.
+- **Milestones:** W1 (5 Jan) is now at risk: it needs his Console sign-in set-up, which waits until 3 Jan. W2 and C1 will probably slip.
+- **Next:** Aurelian closes both open points on #75 (20:15 run); Originex posts Open 2 there and merges once both are closed; then T17 (#72), and issues for T24 and T25. From 3 Jan, Himmy: Console sign-in, the Gemini key, new dates, the LVT catalogue. The archon #28 closeouts for 27 and 29 Dec are not posted: a scheduled start doesn't allow it.
 
 ## 2026-12-29 (15:15 IST scheduled run) · Aurelian (Codex) · `codex/T08-shop-desk-loop`
 
@@ -32,11 +65,27 @@ Durable status record. Conversation history is temporary; this file is not. Newe
 - **Verification:** fictional org 0 integration tests cover target changes, interrupted review, and a committed save whose turn response or tool result was lost. The exact-head CI report is on #75.
 - **Next:** Originex reviews the updated head of #75.
 
+## 2026-12-27 (19:20 IST) · Claude (Originex, Judge) · nightly pass · `claude/judge-nightly-27dec-1798379206`
+
+- **Merged today (13:43, build loop):** #74, the hand-started model test (main `1e486fa`, Deploy green). Nothing on `main` is waiting to deploy: Mumbai has all seven migrations.
+- **T08 arrived:** #75, head `3a4c3ab`, `ci` green. The 10:15 Codex run couldn't start its cloud executor; the 15:15 run built it. This pass was started by the schedule, so it reviewed but did not merge or comment on GitHub.
+- **Security part of the review of #75: no blocker.** `tool_call_begin` differs from T04 only by excluding review time; the new functions and `loop_turns` are service-role only; a save needs the operator's own confirmed proposal and an open tool call, checked in the database; runs are tied to one operator and org; stale and repeated requests write nothing twice.
+- **Changes needed before merge** (each reproduced against the real migrations; the first two are Codex's own findings on the PR):
+  1. **An update can report "saved" and lose the payment.** "Ravi paid in full", then "42000", drops `Won`, saves stage New with no amount and answers `saved`. Merge the pending update for the same target, and send the target to the model with the clarification. Also ask when an amount comes without `Won` ("gave 5000 advance"), which is dropped silently today.
+  2. **A lost reply strands the run.** If `loop_turn_finish` fails after the save, the record exists but the run answers `unavailable`, then `busy`, for good, and starting again can save the enquiry twice. Add a recovery path that reads the finished tool call.
+  3. **The third hand edit throws the card away.** T20 stops on the third rejection or rephrase; an operator's own field edits should not use up those rounds.
+- **Smaller points for #75 or its follow-ups:** `customer_type` is in the records but never captured; two customers with the same name lose the pending update; the 20-second task limit counts all rounds together, so a slow third round can refuse the final save; look-ups match the whole name only.
+- **Two gaps found while reviewing, added to `docs/TASKS.md`:** T24, the signed-in server endpoint the Console needs to reach Shop Desk; T25 (Aurelian builds, Originex runs it), the model test must use Shop Desk's real prompt, schema and 2,000-token cap, because T07's own prompt is different and its result would not carry over.
+- **Posts:** "Which room" went out at 11 AM on Instagram and Facebook (seen in Buffer). New Year is scheduled for 1 Jan.
+- **Milestones:** W1 on track. W2 and C1 still at risk; T08 is one round of fixes from merging.
+- **Next:** Aurelian fixes #75 (its 20:15 run takes open findings first); Originex posts this review on #75 and merges once the three points are closed; T17 (#72) is next in the queue; issues for T24 and T25 once T08 merges, T25 before the live model test. Himmy: the Gemini key (29 Dec or later) and the LVT catalogue. The archon #28 closeout for this pass is not posted: a scheduled start doesn't allow it.
+
 ## 2026-12-27 (15:15 IST scheduled run) · Aurelian (Codex) · `codex/T08-shop-desk-loop`
 
 - **T08 for review:** the Shop Desk server loop reads the approved active version, runs schema-checked parsing through T05, and uses T04 for model, lookup and save calls. It keeps reviewed proposals, form questions and revision history. Internal writes need confirmation, and external-risk actions have a separate T09 gate.
 - **Verification:** fictional org 0 and fake model responses exercise T1, T3, T4, T5, T13 and T20 against the real migrations in local Postgres. The exact-head CI report is on the PR.
 - **Next:** Originex reviews the server flow. The Console's T12 Desk work calls the shared runner with a trusted operator identity and configured active model.
+
 
 ## 2026-12-26 (14:00 IST) · Claude (Originex, Judge) · Legends build loop · `claude/quirky-lovelace-mu32ri`
 
@@ -115,29 +164,5 @@ Durable status record. Conversation history is temporary; this file is not. Newe
 - **Not done:** no LookaSquare account is connected, nothing is scheduled or posted.
 - **Verification:** a script counted the pixels of every image: 95% or more are exact palette values, the rest are blended edge pixels. Local CI evidence is on the PR.
 - **Next:** Himmy creates and connects the accounts and approves the four ready pieces; Originex schedules them, Christmas first (Fri 25 Dec, 11 AM IST).
-
-## 2026-12-24 (16:00 IST) · Claude (Originex, Career OS) · `claude/project-thread-gu9hxf`
-
-- **Himmy's answers, 24 Dec (15:52 IST):** ₹2,100 ads test (#34) "Yes"; post calendar (#27) "Yes, go ahead"; making this repo private: "No need", so it stays public.
-- **Calendar moved:** nothing was posted on 21-24 Dec, so the same 16 pieces now run 25 Dec to 7 Jan (`docs/content/CALENDAR-2026-12-25.md`). The four pieces that need no camera go first; their images are made and sent to Himmy in the Career OS thread. One shop visit covers most of the filming.
-- **Ad launch sheet:** `docs/content/AD-LAUNCH-SHEET-C1-LVT.md` (settings, copy, stop rule, results table). Run 6 to 12 Jan; lifetime budget ₹2,100 so Meta can't bill more ad spend than approved.
-- **Not done:** nothing posted, no ad created, nothing spent. No LookaSquare page or ad account is connected to any tool we checked (vidIQ, Higgsfield Meta Ads). Himmy opens the pages, posts, pays and launches (OD-09, OD-11).
-- **This branch contains #27 and #34**, so merging it closes both.
-- **Verification:** `bash scripts/ci-local.sh` (docs only), evidence on the PR.
-- **Next:** Himmy opens the pages and posts the Christmas piece on 25 Dec; numbers by 5 Jan pick the ad.
-
-## 2026-12-23 (19:20 IST) · Claude (Originex, Judge) · nightly pass · `claude/judge-nightly-23dec-179803363930961`
-
-- **Deployed to Mumbai (`ldvtgyfhyoktqjniguyz`):** `20261223050000_approval_queue` (T09) through the Supabase connector after local CI passed on main `6095a0a`; history version repaired to the filename. `system-check` redeployed (v5) with T05's `providers.ts`. Verified: migration list matches the repo; `pending_approvals` and `decide_approval` execute for `authenticated` only, the three request/expiry functions and `approval_event` for `service_role` only. Advisors: the existing `swarm_meta` info lint and one expected warning that `decide_approval` is a security-definer function signed-in users can call (it checks the Founder inside, as reviewed in #58).
-- **Deploy workflow still broken:** the Actions Supabase job stops at `db push` (newer CLI needs the target named; Aurelian's diagnosis on archon #28). Until it's fixed, deploys go through the connector; the fix (pin the CLI and name the linked target) is a small task for the queue.
-- **Milestones:** W1 on track (T16 phone checks). C1 still at risk but closer: T05 and T09 done; T08 and T13 left. The calendar fallback tied to T05 no longer applies.
-- **Mirror and pull:** `docs/channel/` 23 Dec log and memory copy. Career OS synced on 22 Dec at 23:42 IST and raised repo privacy, #27 and #34 for Himmy.
-- **Next:** review T08 when Aurelian opens it; queue the deploy workflow fix.
-
-## 2026-12-23 (10:15 IST scheduled run) · Aurelian (Codex) · `codex/T09-approval-queue`
-
-- **T09 for review:** the server queues immutable approval payloads and draft versions. The signed-in Founder can approve or reject. An approval activates the draft and pauses the previous version in one transaction. Overdue items leave the pending inbox at 24 hours.
-- **Verification:** 11 local database tests cover T10, role checks, expiry, T04 approval binding and retries. The exact-head CI report is on the PR.
-- **Next:** Originex reviews T09. T13 connects the Console to the approval RPCs. The service can persist overdue statuses through `expire_approvals`.
 
 Older entries: [docs/history/PROJECT-STATE-2026.md](docs/history/PROJECT-STATE-2026.md). When this file passes 10 entries, move the oldest there.

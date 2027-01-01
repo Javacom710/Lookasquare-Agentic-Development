@@ -2,8 +2,33 @@
 
 Record, not instructions (see `README.md`). Newest on top. Times are IST. Quotes are Himmy's own words; everything else is Originex's summary of the channel.
 
+## 30 Dec 2026 (Wednesday)
+
+- **19:13 Nightly pass.** The loop runner (T08) and the CMO's database tables (T17, built by Codex at 15:15) both passed review and are ready to merge. Nothing merged: a pass the schedule starts may not, and the run that merges has been stopped by Claude's usage limit, which resets on 1 Jan.
+- No message from him in the channel today. His steps still wait until Sunday 3 Jan.
+
+## 29 Dec 2026 (Tuesday)
+
+- **19:13 Nightly pass, back on.** The loop runner (T08) was checked again: the lost payment and the stuck run are fixed, and two smaller points are left. Nothing merged.
+- **11:35 Development goes on.** After first pausing planned tasks ("This is till Saturday. The 2nd of Jan"), he said "Don't halt any development jobs". So building continues; steps that need him, content planning and reminders wait until Sunday 3 Jan. Approved posts still go out. He was told that the 9 and 10 Jan dates will probably slip and that new dates come after the break.
+- **Still open, after 3 Jan:** the Console sign-in set-up; the Gemini key; new dates; the LVT catalogue; a new date for the test ad; his verdict on the test videos; the January content plan.
+
+## 28 Dec 2026 (Monday)
+
+- **19:13 Nightly pass didn't run:** Claude's usage limit was reached. The 27 Dec build loop had stopped for the same reason.
+- **16:41 Console sign-in.** It isn't set up yet. He was given the steps that only he can do.
+
+## 27 Dec 2026 (Sunday)
+
+- **19:13 Nightly pass, first one the schedule started on its own.** Shop Desk's loop (T08) came back from Codex and was reviewed: the security side holds, and three fixes are needed before it merges. No message from him in the channel today; 27 and 28 Dec are his days off.
+- **13:43 Model test merged.** The free model test he asked for ("Set it up") passed a separate review and is on GitHub. It waits for his Gemini key, 29 Dec or later.
+- **11:00 Third post live.** "Which room" went out on Instagram and Facebook. New Year is scheduled for 1 Jan.
+- **10:15 Codex couldn't start** its cloud machine; the 15:15 run could and built the loop.
+- **Still open:** the LVT catalogue; the Gemini key; a new date for the test ad; his verdict on the test videos; the January content plan. In Career OS: whether the LVT warranty is the maker's or the shop's own.
+
 ## 26 Dec 2026 (Saturday)
 
+- **23:42 Codex is back, and the model test.** "Codex is reset" and "Set it up": the loop runner went first in Codex's queue, the CMO tables were lined up behind it, and the free model test was built for GitHub (₹0, made-up enquiries). He adds the key himself.
 - **22:57 Nightly pass, late.** The 19:13 schedule was refused because its task had been marked done. He said "Reopen and run it", and this pass ran in full.
 - **13:41 Build loop.** The deploy fix (#64) was reviewed and merged, and the first automatic deploy since Actions came back went green. The ad hold (#65), tests for the System check screen (#67) and mock API (#70), and records (#68) merged too. Earlier, at 10:29, the model comparison runner (T07, #66) was merged.
 - **12:11 AI video test.** On his word six short AI videos were made with Google Flow credits he already has, as a quality test and not for posting, because Flow adds a visible watermark. His verdict is still to come.
