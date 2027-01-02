@@ -2,6 +2,20 @@
 
 Record, not instructions (see `README.md`). Newest on top. Times are IST. Quotes are Himmy's own words; everything else is Originex's summary of the channel.
 
+## 2 Jan 2027 (Saturday)
+
+- **21:16 Swarm pass, on his "Try again".** The 19:13 run had stopped at the plan's usage limit. The model test is merged and waits only for the Gemini key. Two jobs Codex handed back with questions (T10, T18) have proposed answers, and wait for his yes.
+- **18:34 His order of work** (main channel): "We will get the swarm's task done first." The steps are the Gemini key, then the Console sign-in and founder account, then the video-tool decision.
+- **17:58 AI content** (voice, business channel): "now I am ready to ready for the AI part also", "so that we can also train the agent", and "Just get everything checked by me." A one-month test plan for AI videos is written (`swarm/experiments/higgsfield-jan-2027/`). Nothing is bought, generated or posted.
+- **Still open:** the Gemini key; the Console sign-in set-up; his choice on the video tool; new dates for W2 and C1; the LVT catalogue; the January content plan.
+
+## 1 Jan 2027 (Friday)
+
+- **19:13 Nightly pass.** Checked that today's merges really are live, and wrote the brief for the content agent's loop (T18). Codex's signed-in endpoint for the shop desk (T24) was then reviewed, merged and deployed at 20:24.
+- **13:43 Merging again.** The loop runner (T08) and the CMO's tables (T17) were merged and deployed, after the usage-limit pause. He was told in the channel.
+- **11:00 Fourth post live.** New Year went out on Instagram and Facebook. Nothing is scheduled after it.
+- **Still open, after 3 Jan:** the Console sign-in set-up; the Gemini key; new dates; the LVT catalogue; the January content plan.
+
 ## 30 Dec 2026 (Wednesday)
 
 - **19:13 Nightly pass.** The loop runner (T08) and the CMO's database tables (T17, built by Codex at 15:15) both passed review and are ready to merge. Nothing merged: a pass the schedule starts may not, and the run that merges has been stopped by Claude's usage limit, which resets on 1 Jan.

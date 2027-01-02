@@ -19,7 +19,7 @@ Review: A↔G cross-review · **O reviews every task marked 🔒**
 | T09 | A | Approval queue + agent version flow: draft → approved → active → paused; Founder-only approval; 24 h expiry | T04 | T10 | 🔒 |
 | T10 | A | Nightly database dump to private storage (from T01); digests and numbers: 09:00 IST morning digest, Monday 09:00 numbers (pg_cron), fixed query tools, CSV export (daily + on demand) | T08 | T11, T15 | |
 | T11 | G | Console shell: installable web app (React + Vite + TS), Google sign-in via Supabase Auth, blocked-account screen, 4-tab navigation, 360 px phone-first layout; works against mocked API until T08 lands | T01 | T7, T17 | |
-| T12 | G | Desk screen: chat to Shop Desk, record cards ✅ / ✏️ / ❌, edits send before/after + comment to `feedback`, offline "not saved — retry" | T08, T11, T24 | T18, T19 | |
+| T12 | A (from G, 2 Jan) | Desk screen: chat to Shop Desk, record cards ✅ / ✏️ / ❌, edits send before/after + comment to `feedback`, offline "not saved — retry" | T08, T11, T24 | T18, T19 | |
 | T13 | G | Records, Approvals and Today screens (search/edit through the same checks; approve/reject; digest, numbers card, spend vs cap) | T09, T10, T11 | — | |
 | T14 | G | Web Push for digest and approvals; Android first, iPhone after home-screen install | T10, T11 | T16 | |
 | T15 | G | README: architecture diagram, loop template, approval gate, test results (demo data only) | T13 | — | |
