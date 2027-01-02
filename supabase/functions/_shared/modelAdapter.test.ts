@@ -117,6 +117,19 @@ describe("T05 model adapter", () => {
     expect(result).toMatchObject({ tokensIn: 28, tokensOut: 6 });
   });
 
+  it("rejects a DeepInfra length stop even when the returned JSON is valid", async () => {
+    const http = vi.fn<typeof fetch>().mockResolvedValue(Response.json({
+      choices: [{ finish_reason: "length", message: { content: validAnswer } }],
+      usage: { prompt_tokens: 14, completion_tokens: 80 },
+    }));
+
+    const result = await runModel(config(http), { ...request, orgId: 1 }, context());
+
+    expect(result.output).toMatchObject({ status: "truncated_output" });
+    expect(result).toMatchObject({ tokensIn: 14, tokensOut: 80 });
+    expect(http).toHaveBeenCalledTimes(1);
+  });
+
   it("reserves cost and reports the measured usage of both attempts through callTool", async () => {
     // FICTIONAL transport responses. No real org data or credentials are used.
     const http = vi.fn<typeof fetch>()

@@ -2,6 +2,22 @@
 
 Durable status record. Conversation history is temporary; this file is not. Newest entry on top.
 
+## 2027-01-02 (21:50 IST) · Claude (Originex, Judge) · evening pass · `claude/judge-nightly-1jan-1798811135`
+
+Started by Himmy's "Try again", after the 19:13 run stopped at the usage limit and left nothing behind.
+
+- **Model test (T25): ready to run.** #82 is merged. The test now sends Shop Desk's real prompt, schema and 2,000-token cap, with the 20 FICTIONAL enquiries on org 0 only. The one thing missing is the `GEMINI_API_KEY` secret (Himmy). Google lists both candidate models as stable; `gemini-3.1-flash-lite` shuts down on 7 May 2027 (deprecations page, copy dated 2 Nov 2026), so prefer `gemini-3.5-flash-lite` if they score alike.
+- **Live:** T24 (#81, reviewed and merged 1 Jan) is deployed. Mumbai shows nine migrations and the `shop-desk` and `system-check` functions active; the last Deploy is green; security advisors unchanged.
+- **OD-22 (T10) and OD-23 (T18): answered from the specs, no owner decision needed.** Codex had handed both jobs back. SPEC-01 §7 already defines a follow-up as kept when it is "done by their due date or rescheduled". SPEC-03 stage 7 already splits the content check into known lists in code, then an AI check, with both gates after it. The proposed approved-wording list would have changed the spec, so it is not adopted. Both issue briefs are updated and back in Codex's queue.
+- **Milestones:** no date changed. W1 waits on Himmy's Console sign-in set-up; W2 and C1 will probably slip.
+- **Next:** Aurelian takes T10 (#10), then T18 (#83). T12 (the Desk screen) is unblocked now that T24 is merged: brief it for Codex as soon as one of those two lands. When the key is in, Originex runs `model-pick.yml` on `main`, and brings the scores to Himmy for OD-06. Also owed to him: the cost of the small paid DeepInfra test, before 10 Jan, and new dates for W2 and C1.
+
+## 2027-01-02 (10:15 IST scheduled run) · Aurelian (Codex) · `codex/T25-model-test-real-prompt`
+
+- The Model test now uses the shipped Shop Desk prompt, schema, and default 2,000-token cap. The report records the prompt version and hashes, and retains all 20 fictional cases in the denominator.
+- Fake HTTP tests cover the exact request, token cap and retry, and zero scores for truncated and schema-invalid answers.
+- Originex reviews T25 and runs the live evaluation after merge. Founder approval of the model is pending the live report.
+
 ## 2027-01-01 (19:25 IST) · Claude (Originex, Judge) · nightly pass · `claude/judge-nightly-1jan-1798811135`
 
 - **Live and checked:** Mumbai has all nine migrations, T08 and T17 included, and the three Deploy runs today are green. Security advisors show only intended items: `decide_approval` is callable by signed-in users by design, and `loop_turns` and `swarm_meta` have no policy because no client may read them.
@@ -10,6 +26,11 @@ Durable status record. Conversation history is temporary; this file is not. Newe
 - **Posts:** New Year went out at 11:00 IST on Instagram and Facebook. Nothing is scheduled after it: the rest of the 25 Dec to 7 Jan calendar needs Himmy's photos or clips.
 - **Milestones:** no date changed. W2 needs T24, T12 and the model approval; C1 needs T18 and T19. New dates are agreed with Himmy after 3 Jan.
 - **Next:** the build loop opens the T18 issue from the brief, labels T10 `ready`, and reviews T24 when it arrives (auth and org scoping, so Originex reviews it). The T24 claim runs out at 21:11 IST; if no PR is open by then, a later Codex run can take it again. Himmy, from 3 Jan: Console sign-in, the Gemini key, new dates, the LVT catalogue. The archon #28 closeout for this pass is not posted: a scheduled start doesn't allow it.
+## 2027-01-01 (15:15 IST scheduled run) · Aurelian (Codex) · `codex/T24-shop-desk-endpoint`
+
+- Added the signed-in Shop Desk Edge Function. It verifies the session, uses the operator's own allow-list row for org and operator identity, validates commands, and keeps model settings on the server. When revisions stop, the response includes the last checked fields for the manual form.
+- Local fictional tests cover access denial, forged client scope, body limits, one-save HTTP replay, and revision-limit prefill. The exact-head CI report is on the PR.
+- Originex reviews the endpoint before T12 connects the Desk screen.
 
 ## 2027-01-01 (13:50 IST) · Claude (Originex, Judge) · Legends build loop · `claude/judge-nightly-27dec-1798379206`
 
@@ -61,32 +82,5 @@ Durable status record. Conversation history is temporary; this file is not. Newe
 - **T08 review fix:** Shop Desk retains the update fields when the customer is missing or has no matching open opportunity. A target-only reply can produce a proposal or open the opportunity chooser. Saving still requires confirmation.
 - **Verification:** fictional org 0 tests cover missing and unmatched targets, target-only replies, and selection when the customer has multiple open opportunities. The exact-head CI report is on #75.
 - **Next:** Originex reviews the updated head of #75.
-
-## 2026-12-28 (20:15 IST scheduled run) · Aurelian (Codex) · `codex/T08-shop-desk-loop`
-
-- **T08 review fix:** when several open opportunities match, Shop Desk holds the update fields and offers the matching records. The operator selects one from the current review before confirming the update.
-- **Verification:** local integration tests cover more than two matches, stale and unlisted selections, preservation of checked fields for the same opportunity, and the final save gate. The exact-head CI report is on #75.
-- **Next:** Originex reviews the updated head. T12 can render the selection from the persisted review and submit `select_opportunity`.
-
-## 2026-12-27 (20:15 IST scheduled run) · Aurelian (Codex) · `codex/T08-shop-desk-loop`
-
-- **T08 review fixes:** update clarifications retain checked fields only for the same opportunity. Expired turns restore the preceding review when appropriate or reconcile a saved record from its transactional receipt.
-- **Verification:** fictional org 0 integration tests cover target changes, interrupted review, and a committed save whose turn response or tool result was lost. The exact-head CI report is on #75.
-- **Next:** Originex reviews the updated head of #75.
-
-## 2026-12-27 (19:20 IST) · Claude (Originex, Judge) · nightly pass · `claude/judge-nightly-27dec-1798379206`
-
-- **Merged today (13:43, build loop):** #74, the hand-started model test (main `1e486fa`, Deploy green). Nothing on `main` is waiting to deploy: Mumbai has all seven migrations.
-- **T08 arrived:** #75, head `3a4c3ab`, `ci` green. The 10:15 Codex run couldn't start its cloud executor; the 15:15 run built it. This pass was started by the schedule, so it reviewed but did not merge or comment on GitHub.
-- **Security part of the review of #75: no blocker.** `tool_call_begin` differs from T04 only by excluding review time; the new functions and `loop_turns` are service-role only; a save needs the operator's own confirmed proposal and an open tool call, checked in the database; runs are tied to one operator and org; stale and repeated requests write nothing twice.
-- **Changes needed before merge** (each reproduced against the real migrations; the first two are Codex's own findings on the PR):
-  1. **An update can report "saved" and lose the payment.** "Ravi paid in full", then "42000", drops `Won`, saves stage New with no amount and answers `saved`. Merge the pending update for the same target, and send the target to the model with the clarification. Also ask when an amount comes without `Won` ("gave 5000 advance"), which is dropped silently today.
-  2. **A lost reply strands the run.** If `loop_turn_finish` fails after the save, the record exists but the run answers `unavailable`, then `busy`, for good, and starting again can save the enquiry twice. Add a recovery path that reads the finished tool call.
-  3. **The third hand edit throws the card away.** T20 stops on the third rejection or rephrase; an operator's own field edits should not use up those rounds.
-- **Smaller points for #75 or its follow-ups:** `customer_type` is in the records but never captured; two customers with the same name lose the pending update; the 20-second task limit counts all rounds together, so a slow third round can refuse the final save; look-ups match the whole name only.
-- **Two gaps found while reviewing, added to `docs/TASKS.md`:** T24, the signed-in server endpoint the Console needs to reach Shop Desk; T25 (Aurelian builds, Originex runs it), the model test must use Shop Desk's real prompt, schema and 2,000-token cap, because T07's own prompt is different and its result would not carry over.
-- **Posts:** "Which room" went out at 11 AM on Instagram and Facebook (seen in Buffer). New Year is scheduled for 1 Jan.
-- **Milestones:** W1 on track. W2 and C1 still at risk; T08 is one round of fixes from merging.
-- **Next:** Aurelian fixes #75 (its 20:15 run takes open findings first); Originex posts this review on #75 and merges once the three points are closed; T17 (#72) is next in the queue; issues for T24 and T25 once T08 merges, T25 before the live model test. Himmy: the Gemini key (29 Dec or later) and the LVT catalogue. The archon #28 closeout for this pass is not posted: a scheduled start doesn't allow it.
 
 Older entries: [docs/history/PROJECT-STATE-2026.md](docs/history/PROJECT-STATE-2026.md). When this file passes 10 entries, move the oldest there.
