@@ -29,6 +29,11 @@ export interface ModelRequest {
   schema: Schema | boolean;
 }
 
+/** The complete text sent to the provider, also used for token checks. */
+export function buildModelPrompt(prompt: string, schema: ModelRequest["schema"]): string {
+  return `${prompt}\n\nReturn only JSON conforming to this JSON Schema:\n${JSON.stringify(schema)}`;
+}
+
 type Failure =
   | "route_refused"
   | "model_unconfigured"
@@ -36,6 +41,7 @@ type Failure =
   | "invalid_output"
   | "token_budget_exhausted"
   | "token_limit_exceeded"
+  | "truncated_output"
   | "usage_unavailable"
   | "rate_limited"
   | "provider_unavailable"
@@ -55,6 +61,7 @@ const messages: Record<Failure, string> = {
   invalid_output: "Please rephrase your request or use the manual Add form.",
   token_budget_exhausted: "The model call does not fit within the token budget.",
   token_limit_exceeded: "The provider exceeded the configured token bound.",
+  truncated_output: "The model answer was cut off at the token limit.",
   usage_unavailable: "The provider did not report usable token counts.",
   rate_limited: "The model provider is rate limited.",
   provider_unavailable: "The model provider is temporarily unavailable.",
@@ -157,7 +164,7 @@ export async function runModel(
   let prompt: string;
   try {
     validator = new Validator(request.schema, "2020-12", true);
-    prompt = `${request.prompt}\n\nReturn only JSON conforming to this JSON Schema:\n${JSON.stringify(request.schema)}`;
+    prompt = buildModelPrompt(request.prompt, request.schema);
   } catch {
     return fail("invalid_schema");
   }
@@ -194,6 +201,7 @@ export async function runModel(
     if (!response.usage) {
       costInr += unknownUsageCost;
       if (signal.aborted) return fail(providerFailure(signal.reason, signal));
+      if (response.truncated) return fail("truncated_output");
       return fail(response.text.trim() ? "usage_unavailable" : "empty_output");
     }
     tokensIn += response.usage.tokensIn;
@@ -204,6 +212,7 @@ export async function runModel(
     if (response.usage.tokensIn > inputBound || response.usage.tokensOut > maxOutputTokens) {
       return fail("token_limit_exceeded");
     }
+    if (response.truncated) return fail("truncated_output");
     if (!response.text.trim()) return fail("empty_output");
 
     let value: unknown;

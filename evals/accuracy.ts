@@ -1,6 +1,7 @@
 // T06 accuracy harness: scores model output against the FICTIONAL test enquiries
 // (SPEC-01 §6 accuracy gate: >= 90% of fields correct on 20 cases). Pure TypeScript:
 // no model calls and no network. T07 feeds it real model output later.
+import type { ShopDeskPlan } from "../supabase/functions/_shared/shopDesk.ts";
 
 export type FieldValue = string | number | boolean | null;
 export type Fields = Record<string, FieldValue | undefined>;
@@ -109,6 +110,36 @@ export function scoreCase(testCase: EvalCase, output: Fields | null | undefined)
     .map((field) => ({ field, expected: testCase.expected[field], actual: actual[field] }));
   const correct = fields.length - mismatches.length;
   return { id: testCase.id, correct, total: fields.length, percent: round(100 * correct / fields.length), mismatches };
+}
+
+/** Keep all checks in the denominator when the parser produced no usable plan. */
+export function scoreUnusableCase(testCase: EvalCase): CaseScore {
+  const expected = Object.entries(testCase.expected);
+  const checks = expected.length ? expected : [["no_action", null] as const];
+  return {
+    id: testCase.id, correct: 0, total: checks.length, percent: 0,
+    mismatches: checks.map(([field, value]) => ({ field, expected: value, actual: undefined })),
+  };
+}
+
+/** Map a schema-checked Shop Desk plan to the unchanged fictional fixture fields. */
+export function scoreShopDeskPlan(testCase: EvalCase, plan: ShopDeskPlan): CaseScore {
+  if (testCase.kind === "none" && plan.kind === "ignore") return scoreCase(testCase, {});
+  if (testCase.kind === "new" && plan.kind === "capture") {
+    const { name, phone, source, category, need, qty, unit, installNeeded, area, nextAction, nextActionDue } = plan.fields;
+    return scoreCase(testCase, {
+      contact_name: name, phone, source, category, need, qty, unit, install_needed: installNeeded,
+      area, next_action: nextAction, next_action_due: nextActionDue,
+    });
+  }
+  if (testCase.kind === "update" && plan.kind === "update") {
+    const { stage, amount, nextAction, nextActionDue, parkedUntil, lostReason } = plan.fields ?? {};
+    return scoreCase(testCase, {
+      contact_name: plan.target, stage, won_amount_inr: amount, next_action: nextAction,
+      next_action_due: nextActionDue, parked_until: parkedUntil, lost_reason: lostReason,
+    });
+  }
+  return scoreUnusableCase(testCase);
 }
 
 /** Scores every case; a missing output counts as all fields wrong (or, for T13, as correct). */

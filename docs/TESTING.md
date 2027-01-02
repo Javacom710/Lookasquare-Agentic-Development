@@ -9,7 +9,7 @@
 
 ## T07 model-pick report
 
-Run `npm test -- evals/modelPick.test.ts` to test the comparison locally with fake HTTP responses. It exercises the same T05 adapter as the live evaluation.
+Run `npm test -- evals/modelPick.test.ts evals/accuracy.test.ts` to check the comparison locally with fake HTTP responses. The harness imports the shipped Shop Desk parser prompt and JSON schema and uses the same T05 adapter. It renders the prompt with the date in India from the fictional fixture clock.
 
 **Live run (OD-21):** the `Model test` workflow (`.github/workflows/model-pick.yml`) runs the 20 FICTIONAL enquiries on the models in `evals/model-pick.json`. It starts only by hand or from the Judge loop, only on `main`, and needs the `GEMINI_API_KEY` GitHub secret (docs/SETUP.md, #8). It takes about four minutes:
 
@@ -21,10 +21,10 @@ This repo is public, so the run page and its log are public too. They show score
 
 - **Models:** `gemini-3.5-flash-lite` and `gemini-3.1-flash-lite`, both free of charge on [Google's price list](https://ai.google.dev/gemini-api/docs/pricing) (read 26 Dec 2026).
 - **Pace:** one call every 5 seconds. Google no longer publishes free limits for these models; two independent readings (2 Sep and 21 Oct 2026) give 15 calls a minute and 500 a day. The Flash models are left out because the same readings give them 20 a day, which one retry would exceed.
-- **Token limits:** `maxInputTokens` covers the longest prompt with its schema; `maxTokens` covers both attempts of a case, thinking included.
+- **Token limits.** Set `maxInputTokens` to an upper bound for the complete prompt, schema, and provider framing. The total cap for a case defaults to Shop Desk's 2,000 tokens for demo org 0. Set `maxTokens` for each candidate to the active version's effective cap if it differs. The adapter deducts input, output, and thinking tokens already used before an invalid-response retry. A truncated or schema-invalid final answer scores zero for every field in that case.
 - **INCOMPLETE** means the service failed, so the score proves nothing: run it again. `provider_error` on every case usually means the key was pasted wrong.
 
-The report gives the exact field-score gate, failures by field, and adapter-reported tokens and ₹ per HTTP call, including retries. The Founder approves the model after reviewing the live report. It covers demo org 0; the shop's model runs on DeepInfra and needs its own test (OD-06).
+The report records `SHOP_DESK_PROMPT_VERSION`, SHA-256 hashes of the schema and rendered prompts, and each candidate's configured cap. It gives the exact field-score gate, failures by field, and adapter-reported tokens and ₹ per HTTP call, including retries. All 20 cases count toward the gate. Expected values the shipped schema cannot represent still count as missed fields. The Founder approves the model after reviewing the live report. The report covers demo org 0. The shop's DeepInfra model needs its own test (OD-06).
 
 ## T24 Shop Desk endpoint
 

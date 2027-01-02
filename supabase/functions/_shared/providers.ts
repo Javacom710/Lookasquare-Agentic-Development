@@ -36,7 +36,7 @@ interface ProviderRequest {
 }
 
 interface GeminiResponse {
-  candidates?: { content?: { parts?: { text?: unknown; thought?: boolean }[] } }[];
+  candidates?: { finishReason?: string; content?: { parts?: { text?: unknown; thought?: boolean }[] } }[];
   usageMetadata?: {
     promptTokenCount?: number;
     candidatesTokenCount?: number;
@@ -46,7 +46,7 @@ interface GeminiResponse {
 }
 
 interface DeepInfraResponse {
-  choices?: { message?: { content?: unknown } }[];
+  choices?: { finish_reason?: string; message?: { content?: unknown } }[];
   usage?: { prompt_tokens?: number; completion_tokens?: number; total_tokens?: number };
 }
 
@@ -80,7 +80,7 @@ export async function requestCompletion(
   model: string,
   prompt: string,
   { signal, maxOutputTokens, http = fetch }: ProviderRequest,
-): Promise<{ text: string; usage: TokenUsage | null }> {
+): Promise<{ text: string; usage: TokenUsage | null; truncated: boolean }> {
   signal.throwIfAborted();
 
   if (provider === "gemini") {
@@ -109,7 +109,7 @@ export async function requestCompletion(
       (counts.candidatesTokenCount ?? 0) + (counts.thoughtsTokenCount ?? 0),
       counts.totalTokenCount,
     );
-    return { text, usage: usage ?? null };
+    return { text, usage: usage ?? null, truncated: data?.candidates?.[0]?.finishReason === "MAX_TOKENS" };
   }
 
   const res = await http("https://api.deepinfra.com/v1/openai/chat/completions", {
@@ -126,5 +126,6 @@ export async function requestCompletion(
   return {
     text: typeof content === "string" ? content : "",
     usage: tokenUsage(counts?.prompt_tokens, counts?.completion_tokens, counts?.total_tokens),
+    truncated: data?.choices?.[0]?.finish_reason === "length",
   };
 }
