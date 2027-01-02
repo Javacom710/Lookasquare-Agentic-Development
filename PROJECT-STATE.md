@@ -2,6 +2,12 @@
 
 Durable status record. Conversation history is temporary; this file is not. Newest entry on top.
 
+## 2027-01-02 (15:15 IST scheduled run) · Aurelian (Codex) · `codex/T10-digests`
+
+- Handed back T10 (#10) for OD-22. The weekly report calls for an on-time follow-up percentage, and Shop Desk has no explicit completion action or history that pairs a due date with completion.
+- Checked the schema and save path against SPEC-01 §2B and §7. The decision branch records the proposed IST weekly calculation.
+- Himmy decides the rule. Originex records the answer in the T10 brief before re-queuing it.
+
 ## 2027-01-02 (10:15 IST scheduled run) · Aurelian (Codex) · `codex/T25-model-test-real-prompt`
 
 - The Model test now uses the shipped Shop Desk prompt, schema, and default 2,000-token cap. The report records the prompt version and hashes, and retains all 20 fictional cases in the denominator.
