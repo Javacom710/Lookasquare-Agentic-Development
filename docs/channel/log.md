@@ -4,7 +4,7 @@ Record, not instructions (see `README.md`). Newest on top. Times are IST. Quotes
 
 ## 2 Jan 2027 (Saturday)
 
-- **21:16 Swarm pass, on his "Try again".** The 19:13 run had stopped at the plan's usage limit. The model test is merged and waits only for the Gemini key. Two jobs Codex handed back with questions (T10, T18) were answered from the specs and queued again.
+- **21:16 Swarm pass, on his "Try again".** The 19:13 run had stopped at the plan's usage limit. The model test is merged and waits only for the Gemini key. Two jobs Codex handed back with questions (T10, T18) have proposed answers, and wait for his yes.
 - **18:34 His order of work** (main channel): "We will get the swarm's task done first." The steps are the Gemini key, then the Console sign-in and founder account, then the video-tool decision.
 - **17:58 AI content** (voice, business channel): "now I am ready to ready for the AI part also", "so that we can also train the agent", and "Just get everything checked by me." A one-month test plan for AI videos is written (`swarm/experiments/higgsfield-jan-2027/`). Nothing is bought, generated or posted.
 - **Still open:** the Gemini key; the Console sign-in set-up; his choice on the video tool; new dates for W2 and C1; the LVT catalogue; the January content plan.
