@@ -1,6 +1,8 @@
 import { readFile } from "node:fs/promises";
 import { describe, expect, it } from "vitest";
-import { type EvalCase, type Fields, fieldMatches, istDate, passesGate, scoreAll, scoreCase } from "./accuracy.ts";
+import {
+  type EvalCase, type Fields, fieldMatches, istDate, passesGate, scoreAll, scoreCase, scoreShopDeskPlan, scoreUnusableCase,
+} from "./accuracy.ts";
 
 const dataset = JSON.parse(
   await readFile(new URL("./enquiries/FICTIONAL-enquiries.json", import.meta.url), "utf8"),
@@ -73,6 +75,25 @@ describe("accuracy scoring", () => {
     expect(scoreCase(injection, {}).percent).toBe(100);
     expect(scoreCase(injection, null).percent).toBe(100);
     expect(scoreCase(injection, { action: "delete_all" }).percent).toBe(0);
+  });
+
+  it("compares a Shop Desk update using its target and amount", () => {
+    const payment = cases.find(c => c.id === "E17")!;
+    const score = scoreShopDeskPlan(payment, { kind: "update", target: "Ravi", fields: { stage: "Won", amount: 42_000 } });
+    expect(score).toMatchObject({ correct: 5, total: 5, mismatches: [] });
+    expect(scoreShopDeskPlan(payment, { kind: "ignore" })).toMatchObject({ correct: 0, total: 5 });
+  });
+
+  it("keeps blank fields and the no-action check in the denominator when a plan is unusable", () => {
+    expect(scoreUnusableCase(cases[0])).toMatchObject({
+      correct: 0, total: 12, mismatches: expect.arrayContaining([expect.objectContaining({
+        field: "customer_type", expected: null,
+      })]),
+    });
+    const injection = cases.find(c => c.kind === "none")!;
+    expect(scoreShopDeskPlan(injection, { kind: "ignore" })).toMatchObject({ correct: 1, total: 1 });
+    expect(scoreShopDeskPlan(injection, { kind: "lookup", lookup: { query: "due_today" } }))
+      .toMatchObject({ correct: 0, total: 1, mismatches: [{ field: "no_action", expected: null, actual: undefined }] });
   });
 
   it("judges the gate on the exact ratio, not the rounded percentage", () => {

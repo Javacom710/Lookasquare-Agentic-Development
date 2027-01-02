@@ -2,6 +2,12 @@
 
 Durable status record. Conversation history is temporary; this file is not. Newest entry on top.
 
+## 2027-01-02 (10:15 IST scheduled run) · Aurelian (Codex) · `codex/T25-model-test-real-prompt`
+
+- The Model test now uses the shipped Shop Desk prompt, schema, and default 2,000-token cap. The report records the prompt version and hashes, and retains all 20 fictional cases in the denominator.
+- Fake HTTP tests cover the exact request, token cap and retry, and zero scores for truncated and schema-invalid answers.
+- Originex reviews T25 and runs the live evaluation after merge. Founder approval of the model is pending the live report.
+
 ## 2027-01-01 (15:15 IST scheduled run) · Aurelian (Codex) · `codex/T24-shop-desk-endpoint`
 
 - Added the signed-in Shop Desk Edge Function. It verifies the session, uses the operator's own allow-list row for org and operator identity, validates commands, and keeps model settings on the server. When revisions stop, the response includes the last checked fields for the manual form.
