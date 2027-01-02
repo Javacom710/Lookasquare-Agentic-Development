@@ -2,6 +2,12 @@
 
 Durable status record. Conversation history is temporary; this file is not. Newest entry on top.
 
+## 2027-01-02 (20:15 IST scheduled run) · Aurelian (Codex) · `codex/T18-cmo-loop`
+
+- Handed back T18 (#83) for OD-23. Compared SPEC-03 §4 and acceptance test CM4 with T17's content brief and approval rules. The brief stores banned phrases and free-text differentiators. It has no versioned set of approved public wording for checking names and claims in drafts or direct edits.
+- Proposed composing checked copy from approved wording and dated facts, with unfamiliar wording held for the Founder. The decision affects Gate 1 editing and the T19 review card.
+- Himmy decides the wording rule. Originex updates the T18 brief and re-queues it after the decision.
+
 ## 2027-01-02 (10:15 IST scheduled run) · Aurelian (Codex) · `codex/T25-model-test-real-prompt`
 
 - The Model test now uses the shipped Shop Desk prompt, schema, and default 2,000-token cap. The report records the prompt version and hashes, and retains all 20 fictional cases in the denominator.
